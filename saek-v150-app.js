@@ -1,0 +1,1964 @@
+const EXTRA={
+ "animals": [
+  [
+   "안녕 곰돌이",
+   "easy"
+  ],
+  [
+   "복슬복슬 꼬리 여우",
+   "easy"
+  ],
+  [
+   "코를 올린 아기 코끼리",
+   "easy"
+  ],
+  [
+   "낙엽 옆 고슴도치",
+   "easy"
+  ],
+  [
+   "동글 귀 코알라",
+   "easy"
+  ],
+  [
+   "방긋 웃는 판다",
+   "easy"
+  ],
+  [
+   "구름 같은 아기 양",
+   "easy"
+  ],
+  [
+   "털실을 만난 고양이",
+   "medium"
+  ],
+  [
+   "꽃밭 나들이 병아리",
+   "medium"
+  ],
+  [
+   "연잎 위 개구리",
+   "medium"
+  ],
+  [
+   "강아지의 소풍 가방",
+   "medium"
+  ],
+  [
+   "다람쥐의 도토리 세 알",
+   "medium"
+  ],
+  [
+   "꿀단지 곁 아기 곰",
+   "medium"
+  ],
+  [
+   "호박을 고른 아기 돼지",
+   "medium"
+  ],
+  [
+   "달밤 지킴이 부엉이",
+   "medium"
+  ],
+  [
+   "편지를 받은 생쥐",
+   "medium"
+  ],
+  [
+   "뛰어노는 아기 염소",
+   "medium"
+  ],
+  [
+   "동물들의 숲속 도시락",
+   "hard"
+  ],
+  [
+   "여우와 다람쥐의 버섯 다리",
+   "hard"
+  ],
+  [
+   "고양이와 강아지의 별밤 캠핑",
+   "hard"
+  ],
+  [
+   "개구리의 연못 배 타기",
+   "hard"
+  ],
+  [
+   "판다와 코알라의 연날리기",
+   "hard"
+  ],
+  [
+   "부엉이 우체국의 아침",
+   "hard"
+  ],
+  [
+   "병아리와 아기 양의 음악회",
+   "hard"
+  ],
+  [
+   "돼지 마을의 가을 수확",
+   "hard"
+  ],
+  [
+   "코끼리와 염소의 꽃가게",
+   "hard"
+  ]
+ ],
+ "sea": [
+  [
+   "웃는 바다표범",
+   "easy"
+  ],
+  [
+   "별 모양 불가사리",
+   "easy"
+  ],
+  [
+   "춤추는 해파리",
+   "easy"
+  ],
+  [
+   "아기 상어의 미소",
+   "easy"
+  ],
+  [
+   "집게를 든 꽃게",
+   "easy"
+  ],
+  [
+   "꼬리를 만 해마",
+   "easy"
+  ],
+  [
+   "볼이 빵빵한 복어",
+   "easy"
+  ],
+  [
+   "물뱀의 숨바꼭질",
+   "medium"
+  ],
+  [
+   "모래 위의 가오리",
+   "medium"
+  ],
+  [
+   "점프하는 돌고래",
+   "medium"
+  ],
+  [
+   "소라의 둥근 집",
+   "medium"
+  ],
+  [
+   "반짝이는 진주",
+   "medium"
+  ],
+  [
+   "바닷가재 산책",
+   "medium"
+  ],
+  [
+   "뿔이 있는 고래",
+   "medium"
+  ],
+  [
+   "오징어의 물방울",
+   "medium"
+  ],
+  [
+   "리본을 단 나비고기",
+   "medium"
+  ],
+  [
+   "모래 동전과 조개",
+   "medium"
+  ],
+  [
+   "난파선의 보물방",
+   "hard"
+  ],
+  [
+   "잠수함과 숨은 해저 동굴",
+   "hard"
+  ],
+  [
+   "산호성의 물고기 행진",
+   "hard"
+  ],
+  [
+   "빛을 켜는 심해 친구들",
+   "hard"
+  ],
+  [
+   "소라게와 바다의 편지",
+   "hard"
+  ],
+  [
+   "바다 아래의 선물 상자",
+   "hard"
+  ],
+  [
+   "조개 왕관을 찾는 해마",
+   "hard"
+  ],
+  [
+   "꽃게가 안내하는 산호 정원",
+   "hard"
+  ],
+  [
+   "등불 따라 바다 탐험",
+   "hard"
+  ]
+ ],
+ "dino": [
+  [
+   "목이 긴 디플로",
+   "easy"
+  ],
+  [
+   "등판이 멋진 스테고",
+   "easy"
+  ],
+  [
+   "갑옷을 입은 안킬로",
+   "easy"
+  ],
+  [
+   "볏이 멋진 파라",
+   "easy"
+  ],
+  [
+   "동글 머리 파키",
+   "easy"
+  ],
+  [
+   "깃털 달린 오비",
+   "easy"
+  ],
+  [
+   "날개 펼친 프테라",
+   "easy"
+  ],
+  [
+   "큰 발자국을 따라",
+   "medium"
+  ],
+  [
+   "엄지 척 이구아노",
+   "medium"
+  ],
+  [
+   "바람 타고 달리기",
+   "medium"
+  ],
+  [
+   "나뭇잎 간식 시간",
+   "medium"
+  ],
+  [
+   "버섯 사이 스테고",
+   "medium"
+  ],
+  [
+   "솔방울 같은 돌멩이",
+   "medium"
+  ],
+  [
+   "잠자리와 만난 파라",
+   "medium"
+  ],
+  [
+   "화산을 보러 간 파키",
+   "medium"
+  ],
+  [
+   "오비의 포근한 둥지",
+   "medium"
+  ],
+  [
+   "하늘을 한 바퀴",
+   "medium"
+  ],
+  [
+   "폭포 아래 소풍",
+   "hard"
+  ],
+  [
+   "달빛 발자국 탐정",
+   "hard"
+  ],
+  [
+   "아기 공룡을 기다려요",
+   "hard"
+  ],
+  [
+   "암모나이트 화석 찾기",
+   "hard"
+  ],
+  [
+   "갈대숲 잠자리 소동",
+   "hard"
+  ],
+  [
+   "용암 산 옆의 산책",
+   "hard"
+  ],
+  [
+   "비가 그친 공룡 섬",
+   "hard"
+  ],
+  [
+   "숲속 열매 장터",
+   "hard"
+  ],
+  [
+   "바위 언덕을 넘어서",
+   "hard"
+  ]
+ ],
+ "rides": [
+  [
+   "명랑한 꼬마 택시",
+   "easy"
+  ],
+  [
+   "별빛 스케이트보드",
+   "easy"
+  ],
+  [
+   "하늘을 나는 열기구",
+   "easy"
+  ],
+  [
+   "바람을 타는 돛단배",
+   "easy"
+  ],
+  [
+   "동글동글 나들이 버스",
+   "easy"
+  ],
+  [
+   "바다를 보는 잠수정",
+   "easy"
+  ],
+  [
+   "씽씽 발차기 킥보드",
+   "easy"
+  ],
+  [
+   "출동하는 구급차",
+   "medium"
+  ],
+  [
+   "상자를 옮기는 지게차",
+   "medium"
+  ],
+  [
+   "흙더미 미는 불도저",
+   "medium"
+  ],
+  [
+   "밭에 나온 트랙터",
+   "medium"
+  ],
+  [
+   "도움을 주는 견인차",
+   "medium"
+  ],
+  [
+   "마을을 지나는 전차",
+   "medium"
+  ],
+  [
+   "하늘을 도는 헬리콥터",
+   "medium"
+  ],
+  [
+   "파도를 가르는 구조선",
+   "medium"
+  ],
+  [
+   "상자를 싣는 배달 자전거",
+   "medium"
+  ],
+  [
+   "산을 오르는 케이블카",
+   "medium"
+  ],
+  [
+   "역으로 들어오는 지하철",
+   "hard"
+  ],
+  [
+   "비행기 옆 공항 버스",
+   "hard"
+  ],
+  [
+   "얼음을 헤치는 배",
+   "hard"
+  ],
+  [
+   "동네를 돌며 쓰레기를 줍는 차",
+   "hard"
+  ],
+  [
+   "과일을 파는 이동 가게",
+   "hard"
+  ],
+  [
+   "눈길을 여는 제설차",
+   "hard"
+  ],
+  [
+   "공사장의 레미콘",
+   "hard"
+  ],
+  [
+   "물 위로 내리는 수상 비행기",
+   "hard"
+  ],
+  [
+   "자동차를 실어 나르는 차",
+   "hard"
+  ]
+ ],
+ "space": [
+  [
+   "달에게 인사해",
+   "easy"
+  ],
+  [
+   "꼬리가 긴 혜성",
+   "easy"
+  ],
+  [
+   "방긋 웃는 태양",
+   "easy"
+  ],
+  [
+   "빙글빙글 우주 로봇",
+   "easy"
+  ],
+  [
+   "구르르 작은 운석",
+   "easy"
+  ],
+  [
+   "내 첫 우주 장화",
+   "easy"
+  ],
+  [
+   "꽃잎 닮은 작은 위성",
+   "easy"
+  ],
+  [
+   "달에서 사진 한 장",
+   "medium"
+  ],
+  [
+   "별빛 사진기",
+   "medium"
+  ],
+  [
+   "반짝이는 인공위성",
+   "medium"
+  ],
+  [
+   "둥근 비행 접시",
+   "medium"
+  ],
+  [
+   "전파를 듣는 접시",
+   "medium"
+  ],
+  [
+   "달 흙을 살피는 차",
+   "medium"
+  ],
+  [
+   "푸른 별과 쌍둥이 달",
+   "medium"
+  ],
+  [
+   "혜성을 따라가는 탐사선",
+   "medium"
+  ],
+  [
+   "우주 정원에 핀 꽃",
+   "medium"
+  ],
+  [
+   "별을 나르는 우주선",
+   "medium"
+  ],
+  [
+   "고요한 달 기상대",
+   "hard"
+  ],
+  [
+   "별빛 우체통",
+   "hard"
+  ],
+  [
+   "달 기지의 유리 정원",
+   "hard"
+  ],
+  [
+   "별똥별을 만난 구조대",
+   "hard"
+  ],
+  [
+   "우주 호텔에 도착했어요",
+   "hard"
+  ],
+  [
+   "달 창고의 보급 날",
+   "hard"
+  ],
+  [
+   "별빛 캠프의 밤",
+   "hard"
+  ],
+  [
+   "바람개비 행성 축제",
+   "hard"
+  ],
+  [
+   "우주 캡슐 수리소",
+   "hard"
+  ]
+ ],
+ "treats": [
+  [
+   "줄무늬 사탕",
+   "easy"
+  ],
+  [
+   "별빛 컵케이크",
+   "easy"
+  ],
+  [
+   "딸기 얼음과자",
+   "easy"
+  ],
+  [
+   "체리 젤리",
+   "easy"
+  ],
+  [
+   "딸기 푸딩",
+   "easy"
+  ],
+  [
+   "왕 마카롱",
+   "easy"
+  ],
+  [
+   "갓 구운 빵",
+   "easy"
+  ],
+  [
+   "가을 사과 타르트",
+   "medium"
+  ],
+  [
+   "꿀 뿌린 팬케이크",
+   "medium"
+  ],
+  [
+   "그물무늬 파이",
+   "medium"
+  ],
+  [
+   "마시멜로 코코아",
+   "medium"
+  ],
+  [
+   "딸기 롤케이크",
+   "medium"
+  ],
+  [
+   "과일 격자 와플",
+   "medium"
+  ],
+  [
+   "소금 프레첼",
+   "medium"
+  ],
+  [
+   "과일 요거트 그릇",
+   "medium"
+  ],
+  [
+   "생강 과자 친구",
+   "medium"
+  ],
+  [
+   "크림 파르페",
+   "medium"
+  ],
+  [
+   "휴일 빵 굽는 주방",
+   "hard"
+  ],
+  [
+   "따끈한 우유 간식",
+   "hard"
+  ],
+  [
+   "딸기잼 만드는 날",
+   "hard"
+  ],
+  [
+   "세 가지 여름 간식",
+   "hard"
+  ],
+  [
+   "생강 과자와 쿠키 포장",
+   "hard"
+  ],
+  [
+   "소풍 도시락의 달콤한 빵",
+   "hard"
+  ],
+  [
+   "과일 잔치의 접시",
+   "hard"
+  ],
+  [
+   "아침 와플과 모닝빵",
+   "hard"
+  ],
+  [
+   "눈 오는 날 아이스크림 가게",
+   "hard"
+  ]
+ ]
+};
+
+const NEW_ART={
+ "animals": [
+  [
+   "animals-r01",
+   "도토리를 안은 다람쥐",
+   "easy"
+  ],
+  [
+   "animals-r02",
+   "사과를 안은 고슴도치",
+   "easy"
+  ],
+  [
+   "animals-r03",
+   "당근 뒤의 아기 토끼",
+   "easy"
+  ],
+  [
+   "animals-r04",
+   "바위 위의 아기 염소",
+   "easy"
+  ],
+  [
+   "animals-r05",
+   "고구마를 캐는 아기 돼지",
+   "easy"
+  ],
+  [
+   "animals-r06",
+   "울타리에 기댄 아기 양",
+   "easy"
+  ],
+  [
+   "animals-r07",
+   "통나무를 안은 비버",
+   "easy"
+  ],
+  [
+   "animals-r08",
+   "냇가에서 목도리를 빠는 너구리",
+   "medium"
+  ],
+  [
+   "animals-r09",
+   "연꽃에 손을 뻗는 수달",
+   "medium"
+  ],
+  [
+   "animals-r10",
+   "개울물을 마시는 아기 사슴",
+   "medium"
+  ],
+  [
+   "animals-r11",
+   "빵집 창가의 오소리",
+   "medium"
+  ],
+  [
+   "animals-r12",
+   "호박을 나르는 고슴도치",
+   "medium"
+  ],
+  [
+   "animals-r13",
+   "의자를 칠하는 아기 판다",
+   "medium"
+  ],
+  [
+   "animals-r14",
+   "해바라기씨를 모으는 생쥐",
+   "medium"
+  ],
+  [
+   "animals-r15",
+   "편지를 배달하는 강아지",
+   "medium"
+  ],
+  [
+   "animals-r16",
+   "애벌레를 만난 닭과 병아리",
+   "medium"
+  ],
+  [
+   "animals-r17",
+   "종이배를 띄우는 생쥐 형제",
+   "medium"
+  ],
+  [
+   "animals-r18",
+   "다람쥐와 생쥐의 도자기 공방",
+   "hard"
+  ],
+  [
+   "animals-r19",
+   "오소리와 부엉이의 숲속 우체국",
+   "hard"
+  ],
+  [
+   "animals-r20",
+   "수달이 지키는 연못의 아기 오리",
+   "hard"
+  ],
+  [
+   "animals-r21",
+   "토끼와 너구리의 딸기잼 가게",
+   "hard"
+  ],
+  [
+   "animals-r22",
+   "나무 위 숲속 악단",
+   "hard"
+  ],
+  [
+   "animals-r23",
+   "고양이와 고슴도치의 빨래 날",
+   "hard"
+  ],
+  [
+   "animals-r24",
+   "왜가리를 바라보는 여우",
+   "hard"
+  ],
+  [
+   "animals-r25",
+   "숲속 기차가 지나가는 날",
+   "hard"
+  ],
+  [
+   "animals-r26",
+   "온실을 기웃거리는 고양이",
+   "hard"
+  ]
+ ],
+ "sea": [
+  [
+   "sea-r01",
+   "조개 곁의 가오리",
+   "easy"
+  ],
+  [
+   "sea-r02",
+   "돌을 안은 아기 물범",
+   "easy"
+  ],
+  [
+   "sea-r03",
+   "춤추는 물결 해파리",
+   "easy"
+  ],
+  [
+   "sea-r04",
+   "집게를 든 왕게",
+   "easy"
+  ],
+  [
+   "sea-r05",
+   "다시마에 숨은 해마",
+   "easy"
+  ],
+  [
+   "sea-r06",
+   "소라가 반가운 바다뱀",
+   "easy"
+  ],
+  [
+   "sea-r07",
+   "톡톡 물방울 복어",
+   "easy"
+  ],
+  [
+   "sea-r08",
+   "물방울을 통과하는 돌고래",
+   "medium"
+  ],
+  [
+   "sea-r09",
+   "춤추는 리본 물고기",
+   "medium"
+  ],
+  [
+   "sea-r10",
+   "동굴 밖을 보는 곰치",
+   "medium"
+  ],
+  [
+   "sea-r11",
+   "보물 동전 위의 문어",
+   "medium"
+  ],
+  [
+   "sea-r12",
+   "말미잘을 만난 일각고래",
+   "medium"
+  ],
+  [
+   "sea-r13",
+   "편지병을 주운 소라게",
+   "medium"
+  ],
+  [
+   "sea-r14",
+   "등을 켠 아귀",
+   "medium"
+  ],
+  [
+   "sea-r15",
+   "쥐가오리와 작은 길잡이들",
+   "medium"
+  ],
+  [
+   "sea-r16",
+   "조개를 지키는 줄무늬 바다뱀",
+   "medium"
+  ],
+  [
+   "sea-r17",
+   "가재와 부채 조개",
+   "medium"
+  ],
+  [
+   "sea-r18",
+   "해저 협곡을 찾은 잠수함",
+   "hard"
+  ],
+  [
+   "sea-r19",
+   "난파선과 숨은 보물",
+   "hard"
+  ],
+  [
+   "sea-r20",
+   "진주를 찾은 심해 친구들",
+   "hard"
+  ],
+  [
+   "sea-r21",
+   "산호 왕국 물고기 행진",
+   "hard"
+  ],
+  [
+   "sea-r22",
+   "바다에 띄운 두 친구의 편지",
+   "hard"
+  ],
+  [
+   "sea-r23",
+   "새우가 꾸민 조개 도서관",
+   "hard"
+  ],
+  [
+   "sea-r24",
+   "소라게와 가오리의 찻자리",
+   "hard"
+  ],
+  [
+   "sea-r25",
+   "진주를 발견한 해달",
+   "hard"
+  ],
+  [
+   "sea-r26",
+   "바다에 잠긴 별빛 관측소",
+   "hard"
+  ]
+ ],
+ "dino": [
+  [
+   "dino-r01",
+   "큰 꽃 향기를 맡는 디플로",
+   "easy"
+  ],
+  [
+   "dino-r02",
+   "발을 살짝 든 스테고",
+   "easy"
+  ],
+  [
+   "dino-r03",
+   "꼬리를 돌아보는 안킬로",
+   "easy"
+  ],
+  [
+   "dino-r04",
+   "커다란 잎을 든 트리케라",
+   "easy"
+  ],
+  [
+   "dino-r05",
+   "하품하는 파라",
+   "easy"
+  ],
+  [
+   "dino-r06",
+   "알을 꼭 안은 오비",
+   "easy"
+  ],
+  [
+   "dino-r07",
+   "구름 위 프테라",
+   "easy"
+  ],
+  [
+   "dino-r08",
+   "커다란 발자국을 만난 티라노",
+   "medium"
+  ],
+  [
+   "dino-r09",
+   "통나무를 두드리는 파키",
+   "medium"
+  ],
+  [
+   "dino-r10",
+   "둥지에 잎을 덮는 오비",
+   "medium"
+  ],
+  [
+   "dino-r11",
+   "징검돌을 건너는 디플로",
+   "medium"
+  ],
+  [
+   "dino-r12",
+   "버섯을 살펴보는 스테고",
+   "medium"
+  ],
+  [
+   "dino-r13",
+   "잠자리를 만난 파라",
+   "medium"
+  ],
+  [
+   "dino-r14",
+   "웅덩이를 건너는 트리케라",
+   "medium"
+  ],
+  [
+   "dino-r15",
+   "발자국을 쫓는 랩터",
+   "medium"
+  ],
+  [
+   "dino-r16",
+   "돌 아치에 내려앉는 프테라",
+   "medium"
+  ],
+  [
+   "dino-r17",
+   "야자 잎을 나누는 형제",
+   "medium"
+  ],
+  [
+   "dino-r18",
+   "폭포 앞 소풍",
+   "hard"
+  ],
+  [
+   "dino-r19",
+   "암모나이트를 찾았어요",
+   "hard"
+  ],
+  [
+   "dino-r20",
+   "갈대숲에서 만난 친구들",
+   "hard"
+  ],
+  [
+   "dino-r21",
+   "숲속 열매 따기",
+   "hard"
+  ],
+  [
+   "dino-r22",
+   "알에서 만나는 첫 인사",
+   "hard"
+  ],
+  [
+   "dino-r23",
+   "비가 그친 공룡 섬",
+   "hard"
+  ],
+  [
+   "dino-r24",
+   "거대한 발자국을 만난 두 친구",
+   "hard"
+  ],
+  [
+   "dino-r25",
+   "따뜻한 돌 온천",
+   "hard"
+  ],
+  [
+   "dino-r26",
+   "바위를 오르는 안킬로 형제",
+   "hard"
+  ]
+ ],
+ "rides": [
+  [
+   "rides-r01",
+   "명랑한 꼬마 택시",
+   "easy"
+  ],
+  [
+   "rides-r02",
+   "리본 달린 킥보드",
+   "easy"
+  ],
+  [
+   "rides-r03",
+   "곰돌이 열기구",
+   "easy"
+  ],
+  [
+   "rides-r04",
+   "바람을 타는 돛단배",
+   "easy"
+  ],
+  [
+   "rides-r05",
+   "보글보글 잠수정",
+   "easy"
+  ],
+  [
+   "rides-r06",
+   "캠핑 가는 작은 밴",
+   "easy"
+  ],
+  [
+   "rides-r07",
+   "토끼의 눈썰매",
+   "easy"
+  ],
+  [
+   "rides-r08",
+   "편지를 전하는 우편차",
+   "medium"
+  ],
+  [
+   "rides-r09",
+   "상자를 옮기는 지게차",
+   "medium"
+  ],
+  [
+   "rides-r10",
+   "호박밭 트랙터",
+   "medium"
+  ],
+  [
+   "rides-r11",
+   "꼬마 차를 싣는 견인차",
+   "medium"
+  ],
+  [
+   "rides-r12",
+   "곰 조종사의 헬리콥터",
+   "medium"
+  ],
+  [
+   "rides-r13",
+   "오리를 돕는 구조선",
+   "medium"
+  ],
+  [
+   "rides-r14",
+   "빵을 나르는 자전거",
+   "medium"
+  ],
+  [
+   "rides-r15",
+   "숲 위를 지나는 케이블카",
+   "medium"
+  ],
+  [
+   "rides-r16",
+   "돌을 미는 불도저",
+   "medium"
+  ],
+  [
+   "rides-r17",
+   "여우의 여행 자동차",
+   "medium"
+  ],
+  [
+   "rides-r18",
+   "토끼가 기다리는 지하철",
+   "hard"
+  ],
+  [
+   "rides-r19",
+   "비행기 앞 공항 버스",
+   "hard"
+  ],
+  [
+   "rides-r20",
+   "펭귄과 쇄빙선",
+   "hard"
+  ],
+  [
+   "rides-r21",
+   "동네 재활용 수거차",
+   "hard"
+  ],
+  [
+   "rides-r22",
+   "과일 시장 트럭",
+   "hard"
+  ],
+  [
+   "rides-r23",
+   "눈길을 여는 제설차",
+   "hard"
+  ],
+  [
+   "rides-r24",
+   "놀이터를 짓는 레미콘",
+   "hard"
+  ],
+  [
+   "rides-r25",
+   "숲속 호수의 수상 비행기",
+   "hard"
+  ],
+  [
+   "rides-r26",
+   "자동차를 싣는 운반차",
+   "hard"
+  ]
+ ],
+ "space": [
+  [
+   "space-r01",
+   "별을 안은 초승달",
+   "easy"
+  ],
+  [
+   "space-r02",
+   "우주인 헬멧",
+   "easy"
+  ],
+  [
+   "space-r03",
+   "꼬리가 긴 혜성",
+   "easy"
+  ],
+  [
+   "space-r04",
+   "별무늬 달 장화",
+   "easy"
+  ],
+  [
+   "space-r05",
+   "작은 비행 접시",
+   "easy"
+  ],
+  [
+   "space-r06",
+   "달팽이 우주인",
+   "easy"
+  ],
+  [
+   "space-r07",
+   "별을 안은 로봇",
+   "easy"
+  ],
+  [
+   "space-r08",
+   "별빛 등불 견인선",
+   "medium"
+  ],
+  [
+   "space-r09",
+   "서로 이어진 우주선",
+   "medium"
+  ],
+  [
+   "space-r10",
+   "우주 강아지의 망원경",
+   "medium"
+  ],
+  [
+   "space-r11",
+   "달 관측 풍선",
+   "medium"
+  ],
+  [
+   "space-r12",
+   "달의 발자국 사진",
+   "medium"
+  ],
+  [
+   "space-r13",
+   "달에서 코코아 한 잔",
+   "medium"
+  ],
+  [
+   "space-r14",
+   "월면 탐사차와 바위",
+   "medium"
+  ],
+  [
+   "space-r15",
+   "캡슐을 살피는 정비사",
+   "medium"
+  ],
+  [
+   "space-r16",
+   "유리병 속 우주 식물",
+   "medium"
+  ],
+  [
+   "space-r17",
+   "소포를 배달하는 로봇",
+   "medium"
+  ],
+  [
+   "space-r18",
+   "초승달 연을 탄 탐험선",
+   "hard"
+  ],
+  [
+   "space-r19",
+   "외계 친구 구출 작전",
+   "hard"
+  ],
+  [
+   "space-r20",
+   "달 발자국 속 돌 친구들",
+   "hard"
+  ],
+  [
+   "space-r21",
+   "달 바위 사이 해먹",
+   "hard"
+  ],
+  [
+   "space-r22",
+   "달 마을의 축제",
+   "hard"
+  ],
+  [
+   "space-r23",
+   "달 정비소의 하루",
+   "hard"
+  ],
+  [
+   "space-r24",
+   "달 기지의 점심시간",
+   "hard"
+  ],
+  [
+   "space-r25",
+   "혜성을 관찰하는 밤",
+   "hard"
+  ],
+  [
+   "space-r26",
+   "달 기지의 꽃 온실",
+   "hard"
+  ]
+ ],
+ "treats": [
+  [
+   "treats-r01",
+   "딸기 얼음과자",
+   "easy"
+  ],
+  [
+   "treats-r02",
+   "곰돌이 슈크림",
+   "easy"
+  ],
+  [
+   "treats-r03",
+   "체리 젤리",
+   "easy"
+  ],
+  [
+   "treats-r04",
+   "왕 리본 사탕",
+   "easy"
+  ],
+  [
+   "treats-r05",
+   "버터 크루아상",
+   "easy"
+  ],
+  [
+   "treats-r06",
+   "초콜릿에 찍은 딸기",
+   "easy"
+  ],
+  [
+   "treats-r07",
+   "사과 조각 타르트",
+   "easy"
+  ],
+  [
+   "treats-r08",
+   "생강 쿠키 친구",
+   "medium"
+  ],
+  [
+   "treats-r09",
+   "꿀벌의 팬케이크",
+   "medium"
+  ],
+  [
+   "treats-r10",
+   "토끼의 과일 롤케이크",
+   "medium"
+  ],
+  [
+   "treats-r11",
+   "베리 치즈케이크",
+   "medium"
+  ],
+  [
+   "treats-r12",
+   "목도리와 따뜻한 코코아",
+   "medium"
+  ],
+  [
+   "treats-r13",
+   "생쥐의 사탕 상자",
+   "medium"
+  ],
+  [
+   "treats-r14",
+   "여우 쿠키 만들기",
+   "medium"
+  ],
+  [
+   "treats-r15",
+   "바나나 와플",
+   "medium"
+  ],
+  [
+   "treats-r16",
+   "과일 파르페",
+   "medium"
+  ],
+  [
+   "treats-r17",
+   "잼을 곁들인 스콘",
+   "medium"
+  ],
+  [
+   "treats-r18",
+   "고양이의 딸기 케이크 공방",
+   "hard"
+  ],
+  [
+   "treats-r19",
+   "토끼의 아이스크림 자전거",
+   "hard"
+  ],
+  [
+   "treats-r20",
+   "눈 오는 날 찐빵 가게",
+   "hard"
+  ],
+  [
+   "treats-r21",
+   "레서판다의 월병 잔치",
+   "hard"
+  ],
+  [
+   "treats-r22",
+   "고슴도치의 사과 파이 소풍",
+   "hard"
+  ],
+  [
+   "treats-r23",
+   "바닷가 레모네이드 소풍",
+   "hard"
+  ],
+  [
+   "treats-r24",
+   "너구리네 디저트 진열대",
+   "hard"
+  ],
+  [
+   "treats-r25",
+   "꽃시장의 페이스트리 손수레",
+   "hard"
+  ],
+  [
+   "treats-r26",
+   "코알라의 생일 케이크",
+   "hard"
+  ]
+ ]
+};
+
+const asset=p=>globalThis.__SAEK_ASSETS?.[p]||p;
+const $=(q,el=document)=>el.querySelector(q);
+const app=$("#app"), dialog=$("#modal"), toast=$("#toast");
+const N=640, PAPER="#fffaf0";
+const LEVELS=[["easy","쉬움"],["medium","보통"],["hard","어려움"]];
+// Newly drawn pages may be listed only after the owner approves the actual rendered proof.
+const APPROVED_ADDITIONS = Object.freeze([]);
+const THEMES=[
+ ["animals","동물 마을",["우산 쓴 오리","토끼의 당근밭","고양이 빵집","숲속 소풍"]],
+ ["sea","바닷속",["산호 속 흰동가리","풀 사이 바다거북","고래의 물기둥","문어와 바닷속 친구들"]],
+ ["dino","공룡 섬",["알에서 쏙!","뿔 셋 공룡","화산 옆 공룡","공룡들의 정글"]],
+ ["rides","탈것 마을",["사다리 소방차","땅을 파는 굴착기","구름 위 비행기","칙칙폭폭 증기기관차"]],
+ ["space","우주 탐험",["달에 내린 로켓","고리가 예쁜 토성","달 탐사 자동차","별 사이 우주 정거장"]],
+ ["treats","디저트 가게",["아이스크림 한 컵","딸기 케이크","알록달록 도넛","디저트 파티"]]
+].map(([id,name,ts])=>({id,name,pages:[
+ ...ts.map((title,index)=>({id:id+"-"+(index+1),title,level:index===3?"hard":"easy",theme:id})),
+ ...(EXTRA[id]||[]).map(([title,level],i)=>({id:id+"-"+(i+5),title,level,theme:id,approved:APPROVED_ADDITIONS.includes(id+"-"+(i+5))})),
+ ...(NEW_ART[id]||[]).map(([drawing,title,level])=>({id:drawing,title,level,theme:id}))
+ ]}));
+const PAGES=new Map(THEMES.flatMap(t=>t.pages).map(p=>[p.id,p]));
+const PALETTE=[
+ ["하양","#ffffff"],["바닐라","#fff0c6"],["살구","#f4bb97"],["카멜","#b47750"],["진한 갈색","#644443"],["짙은 회색","#384449"],
+ ["빨강","#df5b58"],["코랄","#f18477"],["주황","#ef994b"],["노랑","#f6d64d"],["연두","#b5cc63"],["잎사귀","#77b465"],["초록","#408d64"],["민트","#70cbbb"],
+ ["하늘","#87c9e8"],["파랑","#478fc5"],["남색","#555c9c"],["라벤더","#ae91d7"],["딸기우유","#ed9cbe"],["진분홍","#ce679f"]
+];
+const icons={
+ back:'<path d="m14 5-7 7 7 7M7 12h13"/>',
+ sound:'<path d="M4 10v4h4l5 4V6l-5 4zM16 9c1.8 1.6 1.8 4.4 0 6M19 6c3 3 3 9 0 12"/>',
+ mute:'<path d="M4 10v4h4l5 4V6l-5 4zM17 9l5 6m0-6-5 6"/>',
+ undo:'<path d="m10 5-6 6 6 6M4 11h9a6 6 0 0 1 6 6v2"/>',
+ redo:'<path d="m14 5 6 6-6 6M20 11h-9a6 6 0 0 0-6 6v2"/>'
+};
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
+const memory={drafts:new Map(),works:new Map()};
+let db=null, toastTimer=0, entered=false, view="intro", key=null, visit=0, editor=null, modalCallback=null;
+let muted=false, lastCustom=null;
+try{lastCustom=JSON.parse(localStorage.getItem("saek7-custom")||"null");}catch{}
+try{muted=localStorage.getItem("saek7-muted")==="1"}catch{}
+const music=new Audio(); music.loop=true; music.preload="none"; music.volume=.33;
+let track=null;
+function playMusic(which){
+ if(which!==track){track=which;music.src=asset("assets/bgm/"+which+".mp3");}
+ if(entered&&!muted)music.play().catch(()=>{});
+}
+function setMute(){
+ muted=!muted;try{localStorage.setItem("saek7-muted",muted?"1":"0")}catch{}
+ if(muted) music.pause(); else if(track) playMusic(track);
+ updateSound();
+}
+function updateSound(){
+ document.querySelectorAll('[data-action="sound"]').forEach(b=>{
+  b.innerHTML=svg(muted?"mute":"sound"); b.setAttribute("aria-label",muted?"소리 켜기":"소리 끄기");
+  b.setAttribute("aria-pressed",String(muted));
+ });
+}
+function tell(s){clearTimeout(toastTimer);toast.textContent=s;toastTimer=setTimeout(()=>toast.textContent="",2800);}
+function openDB(){
+ return new Promise(resolve=>{
+  if(!window.indexedDB){resolve(null);return}
+  let req;
+  try{req=indexedDB.open("saek7nol2",1);}catch{resolve(null);return}
+  req.onupgradeneeded=()=>{for(const n of ["drafts","works"])req.result.createObjectStore(n,{keyPath:"id"});};
+  req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>resolve(null);
+ });
+}
+const dbReady=openDB().then(x=>db=x);
+async function io(store,method,value){
+ await dbReady;
+ if(!db){
+  const m=memory[store];
+  if(method==="get")return m.get(value);
+  if(method==="getAll")return [...m.values()];
+  if(method==="put"){m.set(value.id,value);return value.id;}
+  if(method==="delete"){m.delete(value);return;}
+ }
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(store,method==="put"||method==="delete"?"readwrite":"readonly");
+  const os=tx.objectStore(store),req=method==="getAll"?os.getAll():os[method](value);
+  tx.oncomplete=()=>resolve(req.result);
+  tx.onerror=tx.onabort=()=>reject(tx.error||req.error||new Error("저장공간 오류"));
+ });
+}
+function heading(title,back=true){
+ return '<header class="header">'+(back?'<button type="button" class="wood icon" data-action="back" aria-label="뒤로">'+svg("back")+'</button>':'<span class="spacer"></span>')+
+ '<h1>'+title+'</h1><button type="button" class="wood icon" data-action="sound" aria-label="소리 끄기">'+svg("sound")+'</button></header>';
+}
+function mount(html){app.innerHTML=html;updateSound();window.scrollTo(0,0);}
+function page(title,body,more="",back=true,footer=""){
+ const scrollable=more==="theme-list"||more==="gallery-list"||more==="work-detail";
+ const content=scrollable?'<div class="page-content" role="region" aria-label="내용" tabindex="0">'+body+'</div>':body;
+ const controls=footer?'<footer class="page-footer">'+footer+'</footer>':"";
+ mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
+}
+function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
+function go(v,k=null,push=true){
+ if(editor?.stroke)cancelStroke();
+ resetDialog(); editor=null; view=v; key=k; const serial=++visit;
+ if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
+ if(v==="intro"){
+  if(entered)music.pause();
+  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="색칠놀이">색<b>7</b>놀<em>2</em></h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
+ }
+ if(!entered){entered=true;}
+ playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
+ if(v==="shelf"){
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="shelf">'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" aria-label="'+t.name+'"><img draggable="false" src="'+asset("assets/ui/book-"+t.id+".webp")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
+ }else if(v==="theme"){
+  const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
+  showReader(t);
+ }else if(v==="paint"){
+  const p=PAGES.get(k);if(!p||p.approved===false){go("shelf",null,false);return;} showPaint(p,serial);
+ }else if(v==="gallery"){showGallery(serial);}
+ else if(v==="work"){showWork(k,serial);}
+}
+const readerSpread=matchMedia("(orientation:landscape) and (min-width:720px) and (min-height:500px)");
+const readerReduced=matchMedia("(prefers-reduced-motion:reduce)");
+const readerPositions=new Map(), readerLevels=new Map();
+const levelOf=theme=>readerLevels.get(theme.id)||"easy";
+const readerKey=theme=>theme.id+":"+levelOf(theme);
+const readerPages=(theme,level=levelOf(theme))=>theme.pages.filter(p=>p.approved!==false&&p.level===level);
+function evictLRU(cache,key,value,max){
+ cache.delete(key);cache.set(key,value);
+ if(cache.size>max)cache.delete(cache.keys().next().value);
+ return value;
+}
+const liveDraftOps=new Map(), readerDraftPictures=new Map();
+const historicalMasks=new Set(["animals-2","rides-2"]);
+function previousWork(id,record){
+ return historicalMasks.has(id)&&record?.format!==2;
+}
+function readOps(id,record){
+ const ops=Array.isArray(record?.ops)?record.ops:[];
+ return previousWork(id,record)?ops.map(op=>op.type==="fill"?{...op,legacy:true}:op):ops;
+}
+async function paintingDraft(id){
+ if(liveDraftOps.has(id))return liveDraftOps.get(id);
+ const saved=await io("drafts","get",id).catch(()=>null);
+ if(!liveDraftOps.has(id))liveDraftOps.set(id,readOps(id,saved));
+ return liveDraftOps.get(id);
+}
+function addPaintLayer(ink,src){
+ if(!src?.startsWith("data:image/png;base64,"))return;
+ const image=new Image();image.className="leaf-paint";image.alt="";image.draggable=false;
+ image.dataset.currentDraft="true";image.src=src;ink.before(image);
+}
+function refreshReaderDraft(img){
+ const id=img.closest("[data-key]").dataset.key;
+ paintingDraft(id).then(async ops=>{
+  if(!ops.length||!img.isConnected||view!=="theme")return;
+  let cached=readerDraftPictures.get(id);
+  if(cached?.ops!==ops){
+   const picture=await scene(id);
+   if(liveDraftOps.get(id)!==ops||!img.isConnected||view!=="theme")return;
+   // Keep the paper texture visible through unpainted areas in the book preview.
+   const paint=canvas(),preview=canvas(400,400);
+   let url;
+   try{
+    renderOps(paint.getContext("2d"),picture,ops);
+    preview.getContext("2d").drawImage(paint,0,0,400,400);
+    url=preview.toDataURL("image/png");
+   }finally{
+    paint.width=paint.height=1;preview.width=preview.height=1;
+   }
+   if(!url?.startsWith("data:image/png;base64,"))return;
+   cached={ops,url};evictLRU(readerDraftPictures,id,cached,16);
+  }
+  if(img.isConnected&&view==="theme"&&liveDraftOps.get(id)===ops){
+   addPaintLayer(img,cached.url);
+  }
+ }).catch(()=>{ /* A preview error must not interrupt paging or editing. */ });
+}
+let readerLastSwipe=0,readerPointer=null;
+function readerBase(theme){
+ const i=Math.max(0,Math.min(readerPages(theme).length-1,readerPositions.get(readerKey(theme))||0));
+ return readerSpread.matches?Math.floor(i/2)*2:i;
+}
+function readerLeaf(p){
+ return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'"><img class="leaf-ink" src="'+asset("assets/art/"+p.id+"-ink.png")+'" alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
+}
+function showReader(theme){
+ readerPointer=null;
+ const list=readerPages(theme),i=readerBase(theme),n=list.length,step=readerSpread.matches?2:1;
+ const pages=list.slice(i,i+step).map(readerLeaf).join("")+(step===2&&i+1>=n?'<div class="leaf-page is-idle" aria-hidden="true"></div>':"");
+ const pageNum=step===2&&i+1<n?(i+1)+"–"+(i+2):i+1;
+ const levels='<nav class="reader-levels" aria-label="난이도">'+LEVELS.filter(([level])=>readerPages(theme,level).length).map(([level,label])=>'<button type="button" data-action="reader-level" data-key="'+level+'" aria-pressed="'+(level===levelOf(theme))+'">'+label+'</button>').join("")+'</nav>';
+ page(theme.name,'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader");
+ document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(refreshReaderDraft);
+}
+function turnReader(dir,retainFocus=false){
+ if(view!=="theme"||dialog.open||![-1,1].includes(dir))return;
+ const theme=THEMES.find(t=>t.id===key);
+ if(!theme)return;
+ const list=readerPages(theme),step=readerSpread.matches?2:1,i=readerBase(theme),next=i+dir*step;
+ if(next<0||next>=list.length)return;
+ const old=list[Math.min(list.length-1,i+(step===2&&dir>0?1:0))];
+ const previousPicture=$('.open-leaves>.leaf-page[data-key="'+old.id+'"] .leaf-paint')?.getAttribute("src");
+ readerPositions.set(readerKey(theme),next);showReader(theme);
+ if(retainFocus){
+  const desired=$('.reader-nav [data-key="'+dir+'"]');
+  (desired?.disabled?$(".reader-nav button:not([disabled])"):desired)?.focus({preventScroll:true});
+ }
+ if(readerReduced.matches)return;
+ const overlay=document.createElement("div");overlay.className="flip-overlay"+(dir<0?" reversed":"");overlay.setAttribute("aria-hidden","true");overlay.inert=true;overlay.innerHTML=readerLeaf(old);
+ if(previousPicture)addPaintLayer($(".leaf-ink",overlay),previousPicture);
+ $(".open-leaves").append(overlay);overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
+}
+function openBook(b,id){
+ const first=b.getBoundingClientRect(),src=b.querySelector("img")?.src;
+ go("theme",id);
+ if(!src||readerReduced.matches||view!=="theme")return;
+ const book=$(".open-leaves"),final=book.getBoundingClientRect(),wide=readerSpread.matches;
+ const cover=document.createElement("div");cover.className="fly-cover";cover.setAttribute("aria-hidden","true");
+ const im=new Image();im.src=src;im.alt="";cover.append(im);app.append(cover);
+ const width=final.width/(wide?2:1);
+ Object.assign(cover.style,{left:final.x+"px",top:final.y+"px",width:width+"px",height:final.height+"px"});
+ const x=first.x-final.x,y=first.y-final.y;
+ const fx=cover.animate([{transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/final.height+") rotateY(0deg)",opacity:1},
+  {transform:"translate(0,0) scale(1) rotateY(0deg)",opacity:1,offset:.53},
+  {transform:"translate(0,0) scale(1) rotateY(-107deg)",opacity:0}],{duration:560,easing:"cubic-bezier(.23,.61,.37,1)",fill:"both"});
+ book.animate([{opacity:.26},{opacity:.8,offset:.52},{opacity:1}],{duration:560});
+ fx.onfinish=()=>cover.remove();
+}
+readerSpread.addEventListener("change",()=>{if(view==="theme"&&key){const t=THEMES.find(t=>t.id===key);if(t)showReader(t);}});
+app.addEventListener("pointerdown",e=>{if(e.isPrimary&&view==="theme"&&e.target.closest(".book-stage"))readerPointer=[e.pointerId,e.clientX,e.clientY];});
+window.addEventListener("pointerup",e=>{
+ if(!readerPointer||readerPointer[0]!==e.pointerId)return;
+ const dx=e.clientX-readerPointer[1],dy=e.clientY-readerPointer[2];readerPointer=null;
+ if(view==="theme"&&Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.25){readerLastSwipe=Date.now();turnReader(dx<0?1:-1);}
+});
+window.addEventListener("pointercancel",()=>readerPointer=null);
+window.addEventListener("keydown",e=>{if(view!=="theme"||dialog.open)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();turnReader(e.key==="ArrowRight"?1:-1,true);}});
+function back(){
+ if(dialog.open){resetDialog();return;}
+ if(view==="work")go("gallery");
+ else if(view==="gallery"||view==="theme")go("shelf");
+ else if(view==="paint"){
+  const p=PAGES.get(key), t=THEMES.find(t=>t.id===p?.theme);
+  if(t){readerLevels.set(t.id,p.level);readerPositions.set(readerKey(t),readerPages(t).indexOf(p));go("theme",t.id);}
+  else go("shelf");
+ }
+ else go("intro");
+}
+function action(e){
+ const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
+ const a=b.dataset.action,k=b.dataset.key;
+ if(a==="enter"){entered=true;go("shelf");dbReady.then(()=>{if(!db)tell("이 브라우저에서는 이번에 연 동안만 저장돼요.");});}
+ if(a==="sound")setMute();if(a==="back")back();
+ if(a==="theme"){openBook(b,k);}
+ if(a==="reader-level"&&view==="theme"){
+  const t=THEMES.find(t=>t.id===key);
+  if(t&&readerPages(t,k).length&&levelOf(t)!==k){
+   readerLevels.set(t.id,k);showReader(t);
+   if(e.detail===0)$('[data-action="reader-level"][data-key="'+k+'"]')?.focus({preventScroll:true});
+  }
+ }
+ if(a==="reader-turn")turnReader(Number(k),e.detail===0);
+ if(a==="paint"&&Date.now()-readerLastSwipe>360){
+  const picked=PAGES.get(k);if(picked&&picked.approved!==false){const t=THEMES.find(t=>t.id===picked.theme);readerLevels.set(t.id,picked.level);readerPositions.set(readerKey(t),readerPages(t).indexOf(picked));go(a,k);}
+ }
+ if(a==="work")go(a,k);
+ if(a==="gallery"||a==="shelf")go(a);
+ if(a==="mode"&&editor){editor.mode=k;syncTools();}
+ if(a==="color"&&editor){editor.color=PALETTE[Number(k)]?.[1]||PALETTE[0][1];syncTools();}
+ if(a==="size"&&editor){editor.size=Number(k);syncTools();}
+ if(a==="undo"||a==="redo")stepHistory(a==="undo");
+ if(a==="save")openSave();
+ if(a==="new-color")openPicker();
+ if(a==="edit-text")editCaption();
+ if(a==="export")exportArt();
+ if(a==="delete")deleteArt();
+ if(a==="modal-cancel")resetDialog();
+ if(a==="modal-ok"||a==="modal-skip")modalCallback?.(a==="modal-skip");
+}
+app.addEventListener("click",action);dialog.addEventListener("click",action);
+// Static game surfaces should never trigger browser selection/copy on long presses.
+function blockStaticSelection(ev){
+ if(!ev.target.closest('input, textarea, [contenteditable="true"]'))ev.preventDefault();
+}
+for(const root of [app,dialog])for(const type of ["selectstart","contextmenu","dragstart"]){
+ root.addEventListener(type,blockStaticSelection);
+}
+// Some iOS browser versions ignore the viewport zoom limit on their own.
+function blockPinch(ev){
+ if((ev.touches?.length||0)>1||ev.type.startsWith("gesture")){
+  readerPointer=null;
+  if(editor){editor.pendingFill=null;if(editor.stroke)cancelStroke();}
+  if(ev.cancelable)ev.preventDefault();
+ }
+}
+for(const type of ["touchstart","touchmove","gesturestart","gesturechange"]){
+ document.addEventListener(type,blockPinch,{passive:false});
+}
+dialog.addEventListener("close",()=>modalCallback=null);
+window.addEventListener("popstate",e=>go(e.state?.v||"intro",e.state?.k||null,false));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)music.pause();else if(entered&&view!=="intro"&&!muted&&track)playMusic(track);});
+function canvas(w=N,h=N){const c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
+function regionMasks(map){
+  const c=canvas(),cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(map,0,0);
+  const rgba=cx.getImageData(0,0,N,N).data,ids=new Uint16Array(N*N),bounds=new Map();
+  for(let i=0;i<ids.length;i++){
+   const value=ids[i]=rgba[i*4]+256*rgba[i*4+1];if(!value)continue;
+   const x=i%N,y=(i/N)|0,b=bounds.get(value);
+   if(b){if(x<b.x)b.x=x;if(x>b.r)b.r=x;if(y<b.y)b.y=y;if(y>b.b)b.b=y;}
+   else bounds.set(value,{x,y,r:x,b:y});
+  }
+  for(const [value,b] of bounds){
+   const m=canvas(b.r-b.x+1,b.b-b.y+1),cc=m.getContext("2d"),d=cc.createImageData(m.width,m.height);
+   for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(ids[(b.y+y)*N+b.x+x]===value)d.data[(y*m.width+x)*4+3]=255;
+   cc.putImageData(d,0,0);b.mask=m;
+  }
+  return {ids,bounds};
+}
+const sceneCache=new Map();
+function scene(id){
+ if(sceneCache.has(id))return evictLRU(sceneCache,id,sceneCache.get(id),8);
+ const promise=Promise.all([
+  loadImage(asset("assets/art/"+id+"-ink.png")),
+  loadImage(asset("assets/art/"+id+"-map.png")),
+  historicalMasks.has(id)?loadImage(asset("assets/legacy/"+id+"-map.png")):null,
+  id==="animals-2"?loadImage(asset("assets/legacy/animals-2-ink.png")):null
+ ]).then(([ink,map,previous,legacyInk])=>({ink,legacyInk,...regionMasks(map),legacy:previous?regionMasks(previous).bounds:null
+ })).catch(e=>{if(sceneCache.get(id)===promise)sceneCache.delete(id);throw e;});
+ return evictLRU(sceneCache,id,promise,8);
+}
+const tint=canvas(), tc=tint.getContext("2d");
+function fillOp(ctx,s,op){
+ const b=(op.legacy?s.legacy:s.bounds)?.get(op.region);if(!b)return;
+ const {width:w,height:h}=b.mask;
+ if(tint.width!==w)tint.width=w;if(tint.height!==h)tint.height=h;
+ tc.globalCompositeOperation="source-over";tc.clearRect(0,0,w,h);tc.drawImage(b.mask,0,0);
+ tc.globalCompositeOperation="source-in";tc.fillStyle=op.color;tc.fillRect(0,0,w,h);
+ ctx.drawImage(tint,b.x,b.y);
+}
+function brushSegment(ctx,color,size,a,b){
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineJoin=ctx.lineCap="round";
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){ctx.arc(b[0],b[1],size/2,0,Math.PI*2);ctx.fill();}
+ else {ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+}
+function renderOps(ctx,s,ops){
+ ctx.clearRect(0,0,N,N);
+ for(const op of ops){
+  if(op.type==="fill")fillOp(ctx,s,op);
+  else if(op.type==="brush"&&op.points.length){
+   brushSegment(ctx,op.color,op.size,op.points[0],op.points[0]);
+   for(let i=1;i<op.points.length;i++)brushSegment(ctx,op.color,op.size,op.points[i-1],op.points[i]);
+  }
+ }
+}
+function showPaint(p,serial){
+ page(p.title,'<div class="paint-grid"><div class="modes"><button class="mode" data-action="mode" data-key="fill">채우기</button><button class="mode" data-action="mode" data-key="brush">붓으로</button></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false" src="'+asset("assets/art/"+p.id+"-ink.png")+'"></div></div><div class="palette" aria-label="색과 붓 굵기">'+PALETTE.map(([name,color],i)=>'<button class="swatch" data-action="color" data-key="'+i+'" aria-label="'+name+'" style="--color:'+color+'"></button>').join("")+
+ '<button class="custom-color" type="button" data-action="new-color" aria-label="내 색 만들기"><span aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M20 3C10 2 4 7 3 14c-2 8 5 16 14 17 6 1 8-2 8-5 0-3 2-4 5-4 7 1 9-5 7-10C34 6 28 3 20 3Z" fill="#eac38a" stroke="#996840" stroke-width="1.4"/><path d="M7 17c1 6 6 11 12 11m-9-18c2-2 6-4 11-4" stroke="#ffe2aa" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="12" rx="3.3" ry="2.8" fill="#fff1d1" stroke="#af7a47" stroke-width=".8"/><path d="M15 10c2-1 5 0 5 2 0 2-3 3-5 2-2 0-2-3 0-4Z" fill="#d27463"/><path d="M11 17c2-1 4 0 4 2 0 2-2 3-4 2-2-1-2-3 0-4Z" fill="#e0a849"/><path class="mixed-paint" d="M18 21c3-1 6 1 5 3-1 2-5 3-7 1-2-1 0-3 2-4Z"/><path d="M23 7q3 2 1 4" stroke="#fff1d4" fill="none" opacity=".8"/></svg></span><b>내 색</b></button><div class="brush-controls" aria-label="붓 굵기">'+[[12,"가는 붓"],[28,"보통 붓"],[55,"굵은 붓"]].map(([n,name])=>'<button class="brush-size" data-action="size" data-key="'+n+'" aria-label="'+name+'"><span style="width:'+Math.round(5+n/4)+'px;height:'+Math.round(5+n/4)+'px"></span></button>').join("")+'</div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
+ const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,stroke:null,pointer:null};
+ syncTools();
+ Promise.all([scene(p.id),paintingDraft(p.id)]).then(([s,ops])=>{
+  if(serial!==visit||editor!==e)return;
+  e.scene=s;e.ops=ops.slice();
+  renderOps(e.ctx,e.scene,e.ops);syncTools();
+ }).catch(()=>tell("그림을 불러오지 못했어요. 뒤로 갔다가 다시 열어 주세요."));
+ for(const [event,fn] of [["pointerdown",pointerDown],["pointermove",pointerMove],["pointerup",pointerUp],["pointercancel",cancelStroke],["lostpointercapture",cancelStroke]])el.addEventListener(event,fn);
+}
+function syncTools(){
+ const ed=editor;if(!ed)return;
+ for(const a of ["mode","color","size"]){
+  document.querySelectorAll('[data-action="'+a+'"]').forEach(b=>{
+   const v=a==="mode"?b.dataset.key===ed.mode:a==="color"?PALETTE[Number(b.dataset.key)][1]===ed.color:Number(b.dataset.key)===ed.size;
+   b.setAttribute("aria-pressed",String(v));
+  });
+ }
+ $(".brush-controls").hidden=ed.mode!=="brush";
+ const custom=$(".custom-color");
+ if(custom){custom.setAttribute("aria-pressed",String(!!lastCustom&&ed.color===lastCustom.color));custom.style.setProperty("--mixed-color",lastCustom?.color||"#739c6c");}
+ $('[data-action="undo"]').disabled=!ed.scene||ed.ops.length===0;
+ $('[data-action="redo"]').disabled=!ed.scene||ed.redo.length===0;
+ $('[data-action="save"]').disabled=!ed.scene;
+}
+function coord(el,e){const r=el.getBoundingClientRect();return [Math.max(0,Math.min(N-1,Math.round((e.clientX-r.left)*N/r.width))),Math.max(0,Math.min(N-1,Math.round((e.clientY-r.top)*N/r.height)))];}
+function pointerDown(ev){
+ const e=editor;if(!e?.scene||e.pointer!==null||ev.button!==0||ev.isPrimary===false)return;
+ const pt=coord(e.el,ev);
+ if(e.mode==="fill"){
+  const id=e.scene.ids[pt[1]*N+pt[0]];
+  if(!id)return;
+  const op={type:"fill",region:id,color:e.color};
+  if(ev.pointerType==="touch"){e.pendingFill={id:ev.pointerId,op};return;}
+  fillOp(e.ctx,e.scene,op);commit(op);return;
+ }
+ e.pointer=ev.pointerId;e.el.setPointerCapture(ev.pointerId);e.stroke={type:"brush",color:e.color,size:e.size,points:[pt]};
+ brushSegment(e.ctx,e.color,e.size,pt,pt);
+}
+function pointerMove(ev){
+ const e=editor;if(!e?.stroke||ev.pointerId!==e.pointer)return;
+ const op=e.stroke;
+ const samples=ev.getCoalescedEvents?.();
+ for(const x of samples?.length?samples:[ev]){
+  const p=coord(e.el,x),prev=op.points.at(-1);
+  if(p[0]!==prev[0]||p[1]!==prev[1]){op.points.push(p);brushSegment(e.ctx,op.color,op.size,prev,p);}
+ }
+}
+function pointerUp(ev){
+ const ed=editor;
+ if(ed?.pendingFill?.id===ev.pointerId){const op=ed.pendingFill.op;ed.pendingFill=null;fillOp(ed.ctx,ed.scene,op);commit(op);return;}
+ if(!ed?.stroke||ed.pointer!==ev.pointerId)return;
+ pointerMove(ev);const op=ed.stroke;ed.stroke=null;ed.pointer=null;commit(op);
+}
+function cancelStroke(ev){const e=editor;if(e&&(!ev||e.pendingFill?.id===ev.pointerId))e.pendingFill=null;if(!e?.stroke||(ev&&e.pointer!==ev.pointerId))return;e.stroke=null;e.pointer=null;renderOps(e.ctx,e.scene,e.ops);}
+function commit(op){const e=editor;if(!e)return;e.ops.push(op);e.redo=[];persist(e);syncTools();}
+function persist(e){
+ const ops=e.ops.slice();liveDraftOps.set(e.p.id,ops);readerDraftPictures.delete(e.p.id);
+ io("drafts","put",{id:e.p.id,ops,format:2}).catch(()=>tell("이 기기에 색칠을 자동 저장하지 못했어요."));
+}
+function stepHistory(undo){
+ const e=editor;if(!e?.scene||e.stroke)return;
+ if(undo&&e.ops.length)e.redo.push(e.ops.pop());else if(!undo&&e.redo.length)e.ops.push(e.redo.pop());else return;
+ renderOps(e.ctx,e.scene,e.ops);persist(e);syncTools();
+}
+function art(s,ops,side=N,previousInk=false){
+ const p=canvas(),ctx=p.getContext("2d");renderOps(ctx,s,ops);
+ const result=canvas(side,side),r=result.getContext("2d");r.fillStyle=PAPER;r.fillRect(0,0,side,side);r.drawImage(p,0,0,side,side);r.drawImage(previousInk&&s.legacyInk?s.legacyInk:s.ink,0,0,side,side);return result;
+}
+function openCaption(head,initial,preview,allowBlank,ok){
+ resetDialog();dialog.innerHTML='<div class="caption-sheet"><div class="caption-heading"><h2 id="modal-title" tabindex="-1" autofocus>'+head+'</h2><button class="sheet-x" type="button" data-action="modal-cancel" aria-label="저장 창 닫기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div><div class="sheet-grid"><div class="sheet-art"><div class="sheet-image"></div><p class="art-caption" hidden></p></div><div><label class="caption-label" for="caption">그림 아래에 쓸 한마디'+(allowBlank?' <small>(선택)</small>':'')+'</label><input id="caption" maxlength="42" autocomplete="off" placeholder="글씨를 써 볼까요?"><div class="dialog-actions"><button class="sheet-cancel" type="button" data-action="modal-cancel">닫기</button><button class="sheet-save'+(allowBlank?" sheet-save-gallery":"")+'" type="button" data-action="modal-ok">'+(allowBlank?'내 그림책에 저장':'변경 저장')+'</button></div></div></div></div>';
+ $(".sheet-image",dialog).append(preview);
+ const input=$("#caption",dialog),capt=$(".art-caption",dialog);input.value=initial;
+ function previewCaption(){capt.textContent=input.value.trim();capt.hidden=!capt.textContent;}
+ input.addEventListener("input",previewCaption);previewCaption();
+ modalCallback=async skip=>{
+  const text=skip?"":input.value.trim();const bs=dialog.querySelectorAll("button");bs.forEach(b=>b.disabled=true);
+  try{await ok(text);resetDialog();}catch{bs.forEach(b=>b.disabled=false);tell("저장하지 못했어요. 기기의 저장 공간을 확인해 주세요.");}
+ };
+ dialog.showModal();
+ $("#modal-title",dialog).focus({preventScroll:true});
+}
+function openSave(){
+ const e=editor;if(!e?.scene||e.stroke)return;const ops=e.ops.slice();
+ openCaption("그림 저장","",art(e.scene,ops,300),true,async caption=>{
+  const id=globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
+  await io("works","put",{id,page:e.p.id,ops,caption,created:Date.now(),format:2});
+  tell(db?"내 그림책에 담았어요!":"이번에 연 동안 내 그림책에 담았어요!");
+ });
+}
+let shownWork=null; const thumbs=new Map();
+function showGallery(serial){
+ page("내 그림책",'<div class="gallery-grid" aria-busy="true"></div>',"gallery-list");
+ io("works","getAll").then(list=>{
+  if(serial!==visit)return;
+  const grid=$(".gallery-grid");grid.removeAttribute("aria-busy");
+  list.sort((a,b)=>b.created-a.created);
+  if(!list.length){grid.outerHTML='<div class="empty"><p>아직 담은 그림이 없어요.</p><button class="wood" data-action="shelf">그림 고르기</button></div>';return;}
+  for(const w of list){
+   const p=PAGES.get(w.page);if(!p)continue;
+   const el=document.createElement("button");el.className="tile";el.dataset.action="work";el.dataset.key=w.id;el.setAttribute("aria-label",w.caption||p.title);
+   const img=new Image();img.alt="";img.className="work-thumb";el.append(img);
+   if(w.caption){const c=document.createElement("span");c.className="work-caption";c.textContent=w.caption;el.append(c);}
+   grid.append(el);
+   const cache=thumbs.get(w.id);
+   if(cache)img.src=cache;
+   else scene(w.page).then(s=>{if(serial!==visit)return;const data=art(s,readOps(w.page,w),200,previousWork(w.page,w)).toDataURL("image/jpeg",.82);thumbs.set(w.id,data);img.src=data;}).catch(()=>{});
+  }
+ }).catch(()=>tell("내 그림책을 열지 못했어요."));
+}
+function showWork(id,serial){
+ shownWork=null;
+ page("내 그림책",'<div class="drawing-view"><div class="work-art"></div><p class="art-caption" hidden></p></div>',"work-detail",true,'<div class="detail-controls"><button class="wood" data-action="edit-text" disabled>글씨 수정</button><button class="wood" data-action="export" disabled>기기에 저장</button></div><button class="delete-link" data-action="delete" disabled>그림 삭제</button>');
+ io("works","get",id).then(async w=>{
+  if(serial!==visit)return;if(!w||!PAGES.has(w.page)){go("gallery",null,false);return;}
+  const s=await scene(w.page);if(serial!==visit)return;shownWork={w,s};
+  $(".work-art").append(art(s,readOps(w.page,w),N,previousWork(w.page,w)));const c=$(".drawing-view .art-caption");c.textContent=w.caption;c.hidden=!w.caption;
+  for(const a of ["edit-text","export","delete"])$('[data-action="'+a+'"]').disabled=false;
+ }).catch(()=>tell("그림을 열지 못했어요."));
+}
+function editCaption(){if(!shownWork)return;const {w,s}=shownWork;
+ openCaption("글씨 수정",w.caption,art(s,readOps(w.page,w),300,previousWork(w.page,w)),false,async caption=>{
+  await io("works","put",{...w,caption});go("work",w.id,false);tell("글씨를 바꿨어요.");
+ });
+}
+function deleteArt(){
+ if(!shownWork)return;const {w}=shownWork;resetDialog();dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>이 그림을 지울까요?</h2><p class="dialog-message">내 그림책에서 이 그림만 지워져요.</p><div class="dialog-actions"><button class="wood" data-action="modal-cancel">그대로 두기</button><button class="wood" data-action="modal-ok">삭제</button></div>';
+ modalCallback=async()=>{try{await io("works","delete",w.id);thumbs.delete(w.id);go("gallery");tell("그림을 지웠어요.");}catch{tell("그림을 지우지 못했어요.");}};
+ dialog.showModal();$('#modal-title',dialog).focus({preventScroll:true});
+}
+let exporting=false;
+async function exportArt(){
+ if(!shownWork||exporting)return;const {w,s}=shownWork;exporting=true;
+ try{
+  const im=art(s,readOps(w.page,w),N,previousWork(w.page,w)),h=w.caption?88:0,out=canvas(N,N+h),ctx=out.getContext("2d");ctx.fillStyle=PAPER;ctx.fillRect(0,0,N,N+h);ctx.drawImage(im,0,0);
+  if(w.caption){
+   await document.fonts?.load("40px Gamja",w.caption).catch(()=>{});
+   let size=41;ctx.font=size+"px Gamja, sans-serif";while(ctx.measureText(w.caption).width>588&&size>15){size--;ctx.font=size+"px Gamja, sans-serif";}
+   ctx.fillStyle="#405939";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(w.caption,N/2,N+h/2,588);
+  }
+  const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error("PNG")), "image/png"));
+  const name="색7놀2-"+PAGES.get(w.page).title.replace(/[!/?]/g,"")+".png";
+  const f=new File([blob],name,{type:"image/png"});
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)){
+   if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==="AbortError")return;}}
+  }
+  const u=URL.createObjectURL(blob),link=document.createElement("a");link.href=u;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+ }catch{tell("PNG로 저장하지 못했어요. 다시 눌러 주세요.");}finally{exporting=false;}
+}
+function fitCoverToVisibleViewport(){
+ const vv=window.visualViewport;
+ const visible=vv&&Math.abs(vv.scale-1)<.05?Math.min(window.innerHeight,vv.height):window.innerHeight;
+ if(visible>0)document.documentElement.style.setProperty("--shown-height",Math.floor(visible)+"px");
+}
+window.addEventListener("resize",fitCoverToVisibleViewport,{passive:true});
+window.visualViewport?.addEventListener("resize",fitCoverToVisibleViewport,{passive:true});
+fitCoverToVisibleViewport();
+history.replaceState({v:"intro",k:null},"",location.pathname+location.search);
+go("intro",null,false);
+
+function openPicker(){
+ resetDialog(); dialog.classList.add("picker-concept");
+ dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>내 색 만들기</h2><p class="picker-hint">색을 고르고 마음에 드는 톤을 찾아봐요.</p><div class="picker-plane" tabindex="0" role="slider" aria-label="색의 진하기" aria-valuemin="0" aria-valuemax="100"><span></span></div><input class="picker-hue" aria-label="색상" type="range" min="0" max="359" value="174"><div class="picker-this"><i></i>고른 색</div><div class="dialog-actions"><button class="wood" data-action="modal-cancel">닫기</button><button class="wood" data-action="modal-ok">이 색 쓸래요</button></div>';
+ const plane=$(".picker-plane",dialog),dot=$("span",plane),hue=$(".picker-hue",dialog),sample=$(".picker-this i",dialog);
+ let x=Number(lastCustom?.x??.47),y=Number(lastCustom?.y??.28),color="#65bdb4";
+ if(lastCustom)hue.value=String(lastCustom.h);
+ function show(){
+  plane.setAttribute("aria-valuenow",String(Math.round(x*100)));
+  const val=1-y,L=val*(1-x/2),SL=L===0||L===1?0:(val-L)/Math.min(L,1-L);
+  color="hsl("+hue.value+" "+Math.round(SL*100)+"% "+Math.round(L*100)+"%)";
+  plane.style.setProperty("--hue",hue.value);dot.style.left=(x*100)+"%";dot.style.top=(y*100)+"%";sample.style.background=color;
+ }
+ function choose(e){const b=plane.getBoundingClientRect();x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));show();}
+ plane.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();x=Math.max(0,Math.min(1,x+(e.key==="ArrowLeft"?-.04:e.key==="ArrowRight"?.04:0)));y=Math.max(0,Math.min(1,y+(e.key==="ArrowUp"?-.04:e.key==="ArrowDown"?.04:0)));show();});
+ plane.addEventListener("pointerdown",e=>{plane.setPointerCapture(e.pointerId);choose(e);});plane.addEventListener("pointermove",e=>{if(plane.hasPointerCapture(e.pointerId))choose(e);});hue.addEventListener("input",show);show();
+ modalCallback=()=>{if(editor){editor.color=color;lastCustom={h:Number(hue.value),x,y,color};try{localStorage.setItem("saek7-custom",JSON.stringify(lastCustom));}catch{}syncTools();}resetDialog();};
+ dialog.addEventListener("close",()=>dialog.classList.remove("picker-concept"),{once:true});dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
+}
