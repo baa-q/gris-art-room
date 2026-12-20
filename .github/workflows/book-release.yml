@@ -11,3 +11,17 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-book-release.mjs --self-test .
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8814 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8814/ -o /dev/null
+          node scripts/check-gri-ui.cjs http://127.0.0.1:8814/

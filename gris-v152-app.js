@@ -1535,9 +1535,42 @@ async function io(store,method,value){
   tx.onerror=tx.onabort=()=>reject(tx.error||req.error||new Error("저장공간 오류"));
  });
 }
+const GRI_HELP={
+ shelf:{
+  title:"책 고르기",
+  tips:[["책 한 권을 골라요","책 표지를 톡 누르면 그 책이 열려요."],["다른 책도 봐요","책장 아래 ‘책 더 보기’나 이전·다음 버튼을 눌러요."],["내 그림책","전에 담아 둔 그림을 다시 볼 수 있어요."]]
+ },
+ theme:{
+  title:"책 들여다보기",
+  tips:[["그림을 골라요","마음에 드는 그림을 톡 누르면 색칠할 수 있어요."],["책장을 넘겨요","책을 옆으로 쓸거나 아래 화살표를 눌러요."],["난이도를 골라요","책 옆의 쉬움, 보통, 어려움 탭을 눌러요."]]
+ },
+ paint:{
+  title:"같이 색칠해요",
+  tips:[["채우기","색을 고른 뒤 그림을 톡 누르면 그 안이 채워져요."],["붓으로","손가락을 움직여 원하는 곳을 직접 칠해요."],["내 색","팔레트 옆 ‘내 색’에서 원하는 색을 만들어요."],["그림 저장","‘그림 저장’을 누르면 내 그림책에 담겨요."]]
+ },
+ gallery:{
+  title:"내 그림책",
+  tips:[["그림을 다시 봐요","담아 둔 그림을 톡 누르면 크게 볼 수 있어요."],["첫 그림을 담아요","색칠 화면에서 ‘그림 저장’을 누르면 여기 붙어요."]]
+ },
+ work:{
+  title:"내 그림 살펴보기",
+  tips:[["글씨 수정","그림 아래에 남긴 글을 고칠 수 있어요."],["기기에 저장","그림 파일을 지금 쓰는 기기에 저장할 수 있어요."]]
+ }
+};
+function showGriHelp(){
+ const help=GRI_HELP[view];if(!help||dialog.open)return;
+ const tips=help.tips.filter(([title])=>title!=="다른 책도 봐요"||shelfPageCount()>1);
+ dialog.innerHTML='<section class="gri-help-sheet"><header class="gri-help-heading">'+griFace()+
+ '<div><span>그리가 알려줄게!</span><h2 id="modal-title" tabindex="-1">'+help.title+'</h2></div></header>'+
+ '<ol class="gri-help-tips">'+tips.map(([title,body])=>'<li><strong>'+title+'</strong><span>'+body+'</span></li>').join("")+'</ol>'+
+ '<div class="gri-help-footer"><button type="button" class="wood" data-action="modal-cancel">알겠어!</button></div></section>';
+ dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
+}
+function griFace(){return '<span class="gri-face" aria-hidden="true"><img src="./apple-touch-icon-20261219.png" alt="" draggable="false"></span>';}
+
 function heading(title,back=true){
  return '<header class="header">'+(back?'<button type="button" class="wood icon" data-action="back" aria-label="뒤로">'+svg("back")+'</button>':'<span class="spacer"></span>')+
- '<h1>'+title+'</h1><button type="button" class="wood icon" data-action="sound" aria-label="소리 끄기">'+svg("sound")+'</button></header>';
+  '<h1>'+title+'</h1><span class="gri-tools"><button type="button" class="gri-help-button" data-action="help" aria-label="그리의 도움말" aria-haspopup="dialog">'+griFace()+'</button><button type="button" class="wood icon" data-action="sound" aria-label="소리 끄기">'+svg("sound")+'</button></span></header>';
 }
 function mount(html){app.innerHTML=html;updateSound();window.scrollTo(0,0);}
 function page(title,body,more="",back=true,footer=""){
@@ -1698,6 +1731,16 @@ function readerBase(theme){
 function readerLeaf(p){
  return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'"><img class="leaf-ink" src="'+asset("assets/art/"+p.id+"-ink.png")+'" alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
 }
+let readerWarmImages=[];
+function warmReaderNeighbors(list,index,step){
+ const pages=[...list.slice(Math.max(0,index-step),index),...list.slice(index+step,index+step*2)];
+ readerWarmImages=pages.map(p=>{
+  const image=new Image();image.fetchPriority="low";
+  image.src=asset("assets/art/"+p.id+"-ink.png");
+  image.decode().catch(()=>{});
+  return image;
+ });
+}
 function showReader(theme){
  readerPointer=null;
  const list=readerPages(theme),i=readerBase(theme),n=list.length,step=readerSpread.matches?2:1;
@@ -1706,6 +1749,7 @@ function showReader(theme){
  const levels='<nav class="reader-levels" aria-label="난이도">'+LEVELS.filter(([level])=>readerPages(theme,level).length).map(([level,label])=>'<button type="button" data-action="reader-level" data-key="'+level+'" aria-pressed="'+(level===levelOf(theme))+'">'+label+'</button>').join("")+'</nav>';
  page(theme.name,readerRoom(theme.id)+'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader in-painted-room");
  document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(refreshReaderDraft);
+ warmReaderNeighbors(list,i,step);
 }
 function turnReader(dir,retainFocus=false){
  if(view!=="theme"||dialog.open||![-1,1].includes(dir))return;
@@ -1740,10 +1784,11 @@ function turnReader(dir,retainFocus=false){
  book.inert=true;book.setAttribute("aria-busy","true");book.append(overlay);
  if(upcoming)refreshReaderDraft(book.querySelectorAll(":scope > .leaf-page")[side].querySelector(".leaf-ink"));
  const turn=overlay.animate([{transform:"rotateY(0deg)"},{transform:"rotateY("+(-dir*178)+"deg)"}],
-  {duration:520,easing:"cubic-bezier(.39,.04,.48,1)",fill:"both"});
+  {duration:BOOK_MOTION.turn,easing:"cubic-bezier(.39,.04,.48,1)",fill:"both"});
  turn.onfinish=turn.oncancel=commit;
 }
 
+const BOOK_MOTION={lift:400,settle:45,open:480,turn:420};
 async function openBook(b,id){
  const photo=b.querySelector("img");
  if(photo&&!photo.complete)await photo.decode().catch(()=>{});
@@ -1768,7 +1813,7 @@ async function openBook(b,id){
  const im=new Image();im.src=src;im.alt="";binding.append(depth,im);face.append(binding);cover.append(face);app.append(cover);
  // Reveal the page block during the lift, not when the book lands.
  depth.animate([{opacity:0,transform:"translate(0,-1px)"},{opacity:.20,transform:"translate(0,-.7px)",offset:.18},{opacity:.70,transform:"translate(0,-.15px)",offset:.56},{opacity:.92,transform:"translate(0,0)"}],
-  {duration:510,easing:"linear",fill:"both"});
+  {duration:BOOK_MOTION.lift,easing:"linear",fill:"both"});
  reader.classList.add("is-book-arriving");reader.inert=true;
  Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
  const x=first.x-left,y=first.y-top;
@@ -1776,7 +1821,7 @@ async function openBook(b,id){
  const grow=cover.animate([
   {transform:"translate("+x+"px,"+y+"px) scale("+Math.min(first.width,first.height)/width+")"},
   {transform:"translate(0,0) scale(1)"}
- ],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
+ ],{duration:BOOK_MOTION.lift,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
  grow.oncancel=reveal;
  grow.onfinish=()=>{
   if(!reader.isConnected){reveal();return;}
@@ -1784,11 +1829,11 @@ async function openBook(b,id){
   setTimeout(()=>{
    if(!reader.isConnected){reveal();return;}
    reader.classList.add("is-cover-opening");
-   book.animate([{opacity:0},{opacity:1,offset:.85},{opacity:1}],{duration:640,fill:"backwards"});
+   book.animate([{opacity:.22},{opacity:1,offset:.65},{opacity:1}],{duration:BOOK_MOTION.open,fill:"backwards"});
    const turn=face.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-105deg)"}],
-    {duration:640,easing:"cubic-bezier(.36,.13,.62,1)",fill:"both"});
+    {duration:BOOK_MOTION.open,easing:"cubic-bezier(.36,.13,.62,1)",fill:"both"});
    turn.onfinish=turn.oncancel=reveal;
-  },105);
+  },BOOK_MOTION.settle);
  };
 }
 readerSpread.addEventListener("change",()=>{if(view==="theme"&&key){const t=THEMES.find(t=>t.id===key);if(t)showReader(t);}});
@@ -1814,6 +1859,7 @@ function back(){
 function action(e){
  const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
  const a=b.dataset.action,k=b.dataset.key;
+ if(a==="help"){showGriHelp();return;}
  if(a==="shelf-turn"){turnShelf(Number(k),e.detail===0);return;}
  if(a==="enter"){entered=true;go("shelf");dbReady.then(()=>{if(!db)tell("이 브라우저에서는 이번에 연 동안만 저장돼요.");});}
  if(a==="sound")setMute();if(a==="back")back();
