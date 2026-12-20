@@ -1,3 +1,4 @@
+import {canDisplayBook} from "./book-release.js";
 const EXTRA={
  "animals": [
   [
@@ -1454,18 +1455,22 @@ const N=640, PAPER="#fffaf0";
 const LEVELS=[["easy","쉬움"],["medium","보통"],["hard","어려움"]];
 // Newly drawn pages may be listed only after the owner approves the actual rendered proof.
 const APPROVED_ADDITIONS = Object.freeze([]);
+const SPORTS_ART=[["sports-e01","축구공과 축구화","easy"],["sports-e02","통통 농구 골대","easy"],["sports-e03","테니스 라켓과 공","easy"],["sports-e04","킥판 잡고 둥둥","easy"],["sports-e05","자전거와 헬멧","easy"],["sports-e06","볼링공과 볼링 핀","easy"],["sports-e07","탁구 라켓 두 개","easy"],["sports-e08","토끼의 줄넘기","easy"],["sports-e09","라켓과 셔틀콕","easy"],["sports-e10","야구 글러브와 공","easy"],["sports-m01","토끼의 슛","medium"],["sports-m02","곰돌이 수영 연습","medium"],["sports-m03","킥보드 타고 쌩","medium"],["sports-m04","수달의 탁구 대결","medium"],["sports-m05","고양이의 균형 잡기","medium"],["sports-m06","코끼리 볼링 선수","medium"],["sports-m07","너구리의 롤러스케이트","medium"],["sports-m08","판다들의 배드민턴","medium"],["sports-m09","원반을 날려요","medium"],["sports-m10","오리들의 공 받기","medium"],["sports-h01","이어달리기 바통 전달","hard"],["sports-h02","우리 동네 축구 경기","hard"],["sports-h03","강변 자전거 나들이","hard"],["sports-h04","공원에서 배드민턴","hard"],["sports-h05","암벽에 오르는 여우","hard"],["sports-h06","스케이트보드 놀이터","hard"],["sports-h07","친구들의 수영 대회","hard"],["sports-h08","함께 넘는 긴 줄넘기","hard"],["sports-h09","힘을 합쳐 배구","hard"],["sports-h10","눈길을 달리는 스키","hard"]];
+const TRAVEL_ART=[["travel-e01","일본 · 종이학 접기","easy"],["travel-e02","벨기에 · 와플 한 접시","easy"],["travel-e03","네덜란드 · 나무 신발 클롬펜","easy"],["travel-e04","스위스 · 치즈 퐁뒤","easy"],["travel-e05","에콰도르 · 토키야 밀짚모자","easy"],["travel-e06","대한민국 · 한복의 고름","easy"],["travel-e07","스웨덴 · 달라 목각 말","easy"],["travel-e08","호주 · 시드니 오페라 하우스","easy"],["travel-e09","그리스 · 두 손잡이 암포라","easy"],["travel-e10","튀르키예 · 튤립 모양 찻잔","easy"],["travel-m01","이탈리아 · 나폴리 피자 굽기","medium"],["travel-m02","베트남 · 호이안의 등불","medium"],["travel-m03","인도네시아 · 바틱 무늬 그리기","medium"],["travel-m04","멕시코 · 탈라베라 꽃 접시","medium"],["travel-m05","아일랜드 · 헐링 경기 준비","medium"],["travel-m06","대한민국 · 한옥 마당","medium"],["travel-m07","쿠바 · 룸바의 리듬","medium"],["travel-m08","포르투갈 · 파두의 선율","medium"],["travel-m09","인도 · 디왈리의 디야","medium"],["travel-m10","남아프리카공화국 · 은데벨레 벽화","medium"],["travel-h01","과테말라 · 하늘로 띄우는 거대한 연","hard"],["travel-h02","캄보디아 · 앙코르와트 둘러보기","hard"],["travel-h03","모로코 · 함께 나누는 쿠스쿠스","hard"],["travel-h04","대한민국 · 경복궁 궁궐","hard"],["travel-h05","요르단 · 페트라의 바위문","hard"],["travel-h06","페루 · 마추픽추의 돌계단","hard"],["travel-h07","이집트 · 기자의 피라미드","hard"],["travel-h08","프랑스 · 골목의 빵집","hard"],["travel-h09","브라질 · 살바도르의 카포에이라","hard"],["travel-h10","중국 · 용등이 지나가는 거리","hard"]];
 const THEMES=[
  ["animals","동물 마을",["우산 쓴 오리","토끼의 당근밭","고양이 빵집","숲속 소풍"]],
  ["sea","바닷속",["산호 속 흰동가리","풀 사이 바다거북","고래의 물기둥","문어와 바닷속 친구들"]],
  ["space","우주 탐험",["달에 내린 로켓","고리가 예쁜 토성","달 탐사 자동차","별 사이 우주 정거장"]],
  ["dino","공룡 섬",["알에서 쏙!","뿔 셋 공룡","화산 옆 공룡","공룡들의 정글"]],
  ["rides","탈것 마을",["사다리 소방차","땅을 파는 굴착기","구름 위 비행기","칙칙폭폭 증기기관차"]],
- ["treats","디저트 가게",["아이스크림 한 컵","딸기 케이크","알록달록 도넛","디저트 파티"]]
+ ["treats","디저트 가게",["아이스크림 한 컵","딸기 케이크","알록달록 도넛","디저트 파티"]],
+ ["sports","운동 놀이터",[]],
+ ["travel","세계 문화 여행",[]]
 ].map(([id,name,ts])=>({id,name,pages:[
  ...ts.map((title,index)=>({id:id+"-"+(index+1),title,level:index===3?"hard":"easy",theme:id})),
  ...(EXTRA[id]||[]).map(([title,level],i)=>({id:id+"-"+(i+5),title,level,theme:id,approved:APPROVED_ADDITIONS.includes(id+"-"+(i+5))})),
- ...(NEW_ART[id]||[]).map(([drawing,title,level])=>({id:drawing,title,level,theme:id}))
- ]}));
+ ...(id==="travel"?TRAVEL_ART:id==="sports"?SPORTS_ART:(NEW_ART[id]||[])).map(([drawing,title,level])=>({id:drawing,title,level,theme:id}))
+ ]})).filter(t=>canDisplayBook(t.id));
 const PAGES=new Map(THEMES.flatMap(t=>t.pages).map(p=>[p.id,p]));
 const PALETTE=[
  ["하양","#ffffff"],["바닐라","#fff0c6"],["살구","#f4bb97"],["카멜","#b47750"],["진한 갈색","#644443"],["짙은 회색","#384449"],
@@ -1488,6 +1493,7 @@ try{muted=localStorage.getItem("saek7-muted")==="1"}catch{}
 const music=new Audio(); music.loop=true; music.preload="none"; music.volume=.33;
 let track=null;
 function playMusic(which){
+ if(which==="sports"||which==="travel")which="home";
  if(which!==track){track=which;music.src=asset("assets/bgm/"+which+".mp3");}
  if(entered&&!muted)music.play().catch(()=>{});
 }
@@ -1541,16 +1547,16 @@ function page(title,body,more="",back=true,footer=""){
  mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
-const paintedShelfHit={"animals":"--px:39.892344%;--py:32.745628%;--pw:9.270335%;--ph:14.225679%;--lx:31.399522%;--ly:27.948990%;--lw:13.157895%;--lh:20.191286%","sea":"--px:49.820574%;--py:30.499469%;--pw:8.612440%;--ph:16.471838%;--lx:45.275120%;--ly:27.842721%;--lw:12.380383%;--lh:20.297556%","space":"--px:38.995215%;--py:49.734325%;--pw:10.287081%;--ph:16.046759%;--lx:58.373206%;--ly:27.736451%;--lw:12.918660%;--lh:20.297556%","dino":"--px:49.342105%;--py:49.840595%;--pw:9.389952%;--ph:15.940489%;--lx:29.784689%;--ly:52.816153%;--lw:13.456938%;--lh:21.572795%","rides":"--px:37.918660%;--py:68.862912%;--pw:11.184211%;--ph:15.834219%;--lx:44.377990%;--ly:52.709883%;--lw:14.114833%;--lh:21.360255%","treats":"--px:49.641148%;--py:68.969182%;--pw:9.449761%;--ph:15.727949%;--lx:59.090909%;--ly:52.709883%;--lw:13.636364%;--lh:21.253985%"};
 
 function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-empty-l.webp"><img src="./assets/ui/gris-shelf-empty-p.webp" alt="" draggable="false"></picture>';}
+// One canonical square, alpha-transparent sprite per book. Slot geometry belongs to the empty shelf, not the artwork.
 function shelfBookPicture(id){
- const portrait=id==="animals"?"gris-shelf-bound-l-animals.png":"gris-shelf-bound-p-"+id+".png";
- return '<picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-bound-l-'+id+'.png"><img draggable="false" decoding="async" src="./assets/ui/'+portrait+'" alt=""></picture>';
+ const url=asset("assets/ui/gris-cover-"+encodeURIComponent(id)+".png");
+ return '<picture aria-hidden="true"><img draggable="false" decoding="async" width="448" height="448" src="'+shelfEscape(url)+'" alt=""></picture>';
 }
 const BOOKS_PER_SHELF=6;
 const shelfEscape=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
-const shelfSpots=Object.values(paintedShelfHit);
+const shelfSpots=["--px:39.563397%;--py:31.031767%;--pw:9.389952%;--ph:16.684378%;--lx:31.459330%;--ly:26.413770%;--lw:12.799043%;--lh:22.741764%","--px:49.372010%;--py:31.031767%;--pw:9.389952%;--ph:16.684378%;--lx:44.796651%;--ly:26.413770%;--lw:12.799043%;--lh:22.741764%","--px:39.563397%;--py:49.629004%;--pw:9.389952%;--ph:16.684378%;--lx:58.253589%;--ly:26.413770%;--lw:12.799043%;--lh:22.741764%","--px:49.372010%;--py:49.629004%;--pw:9.389952%;--ph:16.684378%;--lx:31.100478%;--ly:52.449901%;--lw:12.799043%;--lh:22.741764%","--px:39.563397%;--py:68.757591%;--pw:9.389952%;--ph:16.684378%;--lx:44.557416%;--ly:52.449901%;--lw:12.799043%;--lh:22.741764%","--px:49.372010%;--py:68.757591%;--pw:9.389952%;--ph:16.684378%;--lx:58.253589%;--ly:52.449901%;--lw:12.799043%;--lh:22.741764%"];
 let shelfPage=0;
 function shelfPageCount(){return Math.max(1,Math.ceil(THEMES.length/BOOKS_PER_SHELF));}
 function shelfEntries(p){
@@ -1738,19 +1744,6 @@ function turnReader(dir,retainFocus=false){
  turn.onfinish=turn.oncancel=commit;
 }
 
-const shelfCoverQuads={"animals":{"portrait":[0.07742,0.01282,0.97419,0.01282,0.9871,0.98718,0.0129,0.98718],"landscape":[0.08636,0.01053,0.92727,0.01053,0.99091,0.98947,0.00909,0.98947]},"sea":{"portrait":[0.04167,0.0129,0.95833,0.0129,0.98611,0.9871,0.01389,0.9871],"landscape":[0.07729,0.01047,0.91787,0.01047,0.99034,0.98953,0.00966,0.98953]},"space":{"portrait":[0.05233,0.01987,0.97093,0.01325,0.98837,0.98675,0.01163,0.98675],"landscape":[0.08333,0.01047,0.91204,0.01047,0.99074,0.98953,0.00926,0.98953]},"dino":{"portrait":[0.07643,0.01333,0.95541,0.01333,0.98726,0.98667,0.01274,0.98667],"landscape":[0.11111,0.01478,0.96889,0.00985,0.99111,0.98522,0.00889,0.99015]},"rides":{"portrait":[0.05882,0.02013,0.97861,0.01342,0.9893,0.98658,0.0107,0.98658],"landscape":[0.08051,0.01493,0.9322,0.00995,0.99153,0.99005,0.00847,0.99005]},"treats":{"portrait":[0.05696,0.01351,0.96835,0.01351,0.98734,0.98649,0.01266,0.98649],"landscape":[0.06579,0.01,0.92105,0.01,0.99123,0.99,0.00877,0.99]}};
-// Convert the selected printed cover's four painted corners to a frontal rectangle.
-function frontalCoverMatrix(q,w,h){
- if(!q)return "matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)";
- const [x0,y0,x1,y1,x2,y2,x3,y3]=q;
- const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
- const den=dx1*dy2-dx2*dy1;if(Math.abs(den)<1e-8)return "none";
- const g=(dx3*dy2-dx2*dy3)/den, k=(dx1*dy3-dx3*dy1)/den;
- const a=x1-x0+g*x1,b=x3-x0+k*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+k*y3,f=y0;
- const [A,B,C,D,E,F,G,H,I]=[e-f*k,c*k-b,b*f-c*e,f*g-d,a-c*g,c*d-a*f,d*k-e*g,b*g-a*k,a*e-b*d];
- if(Math.abs(I)<1e-8)return "none";
- return "matrix3d("+[A,D*h/w,0,G/w,B*w/h,E,0,H/h,0,0,I,0,C*w,F*h,0,I].map(v=>(v/I).toFixed(9)).join(",")+")";
-}
 async function openBook(b,id){
  const photo=b.querySelector("img");
  if(photo&&!photo.complete)await photo.decode().catch(()=>{});
@@ -1762,10 +1755,10 @@ async function openBook(b,id){
  const wide=readerSpread.matches;
  const pages=book.querySelectorAll(":scope > .leaf-page");
  const leaf=pages[wide?1:0]||pages[0];if(!leaf)return;
- const final=leaf.getBoundingClientRect(),{width,height,left,top}=final;
- if(!width||!height||!first.width||!first.height)return;
- const orientation=id==="animals"||wide?"landscape":"portrait";
- const ownArt=frontalCoverMatrix(shelfCoverQuads[id]?.[orientation],width,height);
+ const final=leaf.getBoundingClientRect();
+ const width=Math.min(final.width,final.height),height=width;
+ const left=final.left+(final.width-width)/2,top=final.top+(final.height-height)/2;
+ if(!width||!first.width||!first.height)return;
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
  const face=document.createElement("div");face.className="fly-cover-face from-shelf";
  const binding=document.createElement("div");binding.className="fly-binding";
@@ -1780,15 +1773,14 @@ async function openBook(b,id){
  Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
  const x=first.x-left,y=first.y-top;
  const reveal=()=>{cover.remove();reader.inert=false;reader.classList.remove("is-book-arriving","is-cover-opening");};
- const straighten=binding.animate([{transform:"none"},{transform:ownArt}],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
  const grow=cover.animate([
-  {transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/height+")"},
+  {transform:"translate("+x+"px,"+y+"px) scale("+Math.min(first.width,first.height)/width+")"},
   {transform:"translate(0,0) scale(1)"}
  ],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
  grow.oncancel=reveal;
  grow.onfinish=()=>{
   if(!reader.isConnected){reveal();return;}
-  binding.style.transform=ownArt;straighten.cancel();cover.dataset.phase="straight";
+  cover.dataset.phase="straight";
   setTimeout(()=>{
    if(!reader.isConnected){reveal();return;}
    reader.classList.add("is-cover-opening");
