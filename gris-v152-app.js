@@ -1542,18 +1542,21 @@ function page(title,body,more="",back=true,footer=""){
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
 const paintedShelfHit={"animals":"--px:17.5556%;--py:28.7968%;--pw:34.6667%;--ph:16.1736%;--lx:16.9634%;--ly:28.7968%;--lw:21.9306%;--lh:20.6114%","sea":"--px:55.1111%;--py:28.7968%;--pw:32.8889%;--ph:16.1736%;--lx:40.5811%;--ly:28.7968%;--lw:21.3683%;--lh:20.7101%","space":"--px:15.3333%;--py:48.6193%;--pw:36.4444%;--ph:16.1736%;--lx:63.4489%;--ly:28.7968%;--lw:22.0244%;--lh:20.6114%","dino":"--px:53.7778%;--py:48.6193%;--pw:35.7778%;--ph:16.1736%;--lx:14.9016%;--ly:54.5365%;--lw:23.5239%;--lh:21.5976%","rides":"--px:12.8889%;--py:68.5404%;--pw:39.7778%;--ph:16.075%;--lx:39.4564%;--ly:54.4379%;--lw:23.8051%;--lh:21.7949%","treats":"--px:54.0%;--py:68.5404%;--pw:37.3333%;--ph:16.075%;--lx:64.5736%;--ly:54.4379%;--lw:23.5239%;--lh:21.7949%"};
+function roomSurround(){return '<div class="room-surround" aria-hidden="true"></div>';}
+function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-room-landscape.webp"><img src="./assets/ui/gris-room-portrait.webp" alt="" draggable="false"></picture>';}
+function readerRoom(){return '<div class="room-scene" aria-hidden="true"><div class="room-focus">'+roomSurround()+'<div class="painted-shelf">'+paintedShelfScene()+'</div></div></div>';}
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="gris-intro" aria-label="그리네 그림방"><div class="gris-intro-art"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
+  mount('<section class="gris-intro" aria-label="그리네 그림방">'+roomSurround()+'<div class="gris-intro-art"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="painted-shelf"><picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-room-landscape.webp"><img src="./assets/ui/gris-room-portrait.webp" alt="" draggable="false"></picture>'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-selected-landscape-'+t.id+'.webp"><img draggable="false" decoding="async" src="./assets/ui/gris-selected-portrait-'+t.id+'.webp" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+roomSurround()+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-selected-landscape-'+t.id+'.webp"><img draggable="false" decoding="async" src="./assets/ui/gris-selected-portrait-'+t.id+'.webp" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1633,7 +1636,7 @@ function showReader(theme){
  const pages=list.slice(i,i+step).map(readerLeaf).join("")+(step===2&&i+1>=n?'<div class="leaf-page is-idle" aria-hidden="true"></div>':"");
  const pageNum=step===2&&i+1<n?(i+1)+"–"+(i+2):i+1;
  const levels='<nav class="reader-levels" aria-label="난이도">'+LEVELS.filter(([level])=>readerPages(theme,level).length).map(([level,label])=>'<button type="button" data-action="reader-level" data-key="'+level+'" aria-pressed="'+(level===levelOf(theme))+'">'+label+'</button>').join("")+'</nav>';
- page(theme.name,'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader");
+ page(theme.name,readerRoom()+'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader in-painted-room");
  document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(refreshReaderDraft);
 }
 function turnReader(dir,retainFocus=false){

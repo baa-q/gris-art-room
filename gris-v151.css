@@ -137,3 +137,82 @@ body:has(.illustrated-room){background:#efd8a0}
 .page.home.illustrated-room{width:100%;max-width:none;margin:0;height:100dvh;min-height:100svh}
 .illustrated-room .home-shelf-slot{width:100%;height:100%;min-height:100svh}
 .fly-cover-face.from-shelf img{object-fit:fill;transform-origin:0 0}
+
+/* Preserve the complete original illustration on its own responsive stage.
+   Only the painted surround fills the space outside the original. */
+.gris-intro{position:relative;isolation:isolate;overflow:hidden;height:100dvh;min-height:100svh}
+.gris-intro-art{max-width:none;width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))*2/3));z-index:0}
+.room-scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;pointer-events:none}
+.room-surround,.room-surround::before,.room-surround::after{position:absolute;inset:0;pointer-events:none;display:block}
+.room-surround{z-index:-1;background:#e3bf83}
+
+.illustrated-room .home-shelf-slot::before{content:none}
+.room-scene .painted-shelf{width:min(100%,44.3787dvh);aspect-ratio:450/1014}
+.room-scene .painted-shelf-scene img{object-fit:contain;-webkit-mask:none;mask:none}
+.illustrated-room .room-scene .painted-shelf{pointer-events:auto}
+@media(orientation:landscape){
+ .room-scene .painted-shelf{width:min(100%,105.2268dvh);aspect-ratio:1067/1014}
+}
+
+/* The book stays in the same room; shift focus only, not the backdrop. */
+.reader.page.in-painted-room{isolation:auto;background:transparent}
+.reader.page.in-painted-room::before{content:none}
+#app:has(.in-painted-room){position:relative;isolation:isolate}
+.reader .room-scene{position:fixed;z-index:-1;background:#e3bf83}
+.reader .room-scene .room-focus{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;filter:blur(5px) saturate(.87) brightness(.94);transition:filter 530ms ease}
+.reader .room-scene::after{content:"";position:absolute;inset:0;background:#fff1cc24;opacity:1;transition:opacity 530ms ease}
+.reader.is-book-arriving:not(.is-cover-opening) .room-focus{filter:none}
+.reader.is-book-arriving:not(.is-cover-opening) .room-scene::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.reader .room-scene .room-focus,.reader .room-scene::after{transition:none}}
+/* A thin cloth cover with unequal, slightly curved paper signatures. */
+.reader .open-leaves{
+ border:0;border-radius:1.4% 1.8% 1.1% 1.5% / 2.4% 3.1% 2% 2.8%;
+ box-shadow:0 2px 1px #69452285,0 10px 16px #3c261449;
+}
+.reader .open-leaves::before{
+ inset:5px 3px 3px 4px;
+ border-radius:1% 1.7% 1.9% 1.5% / 2.5% 4% 2% 3.1%;
+ background:#ead5ab;
+ box-shadow:0 1px 0 #9a7443,0 -2px 0 #b08a594f;
+}
+.reader .open-leaves::after{
+ content:"";position:absolute;z-index:-1;bottom:3px;left:6px;right:5px;height:7px;pointer-events:none;
+ background:linear-gradient(180deg,#e9d3aa 0 2px,#f5e6bf 2px 3px,#cab086 3px 4px,#f8e8c5 4px 6px,#ab825b 6px 7px);
+ border-radius:1% 1% 44% 27% / 12% 10% 74% 68%;
+}
+.reader .leaf-page{border-radius:1.2% 1.8% 2% 1.3% / 1.5% 2.8% 2.5% 1.9%;box-shadow:inset -5px -4px 21px #9d743522,inset 4px 0 13px #76522e28,0 1px 1px #64442241}
+.reader .leaf-page .fold{opacity:.6}
+/* The two painted wings meet the original illustration without overlay masks. */
+.room-surround{
+ --center-width:min(100%,44.3787dvh);
+ --wing-left:url(./assets/ui/gris-portrait-surround-left.webp);
+ --wing-right:url(./assets/ui/gris-portrait-surround-right.webp);
+ background:#e3bf83 url(./assets/ui/gris-room-wide-extension.webp) center/100% 100% no-repeat;
+}
+.room-surround::before,.room-surround::after{
+ content:"";width:max(0px,calc((100% - var(--center-width))/2 + .6px));height:100%;
+ background-repeat:no-repeat;background-size:max(100%,33dvh) 100%;
+}
+.room-surround::before{inset:0 auto 0 0;background-image:var(--wing-left);background-position:right top}
+.room-surround::after{inset:0 0 0 auto;background-image:var(--wing-right);background-position:left top}
+@media(orientation:landscape){
+ .room-scene .room-surround{
+  --center-width:min(100%,105.2268dvh);
+  --wing-left:url(./assets/ui/gris-landscape-surround-left.webp);
+  --wing-right:url(./assets/ui/gris-landscape-surround-right.webp);
+ }
+}
+.gris-intro .room-surround{
+ --center-width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))*2/3));
+ --wing-left:url(./assets/ui/gris-intro-surround-left.webp);
+ --wing-right:url(./assets/ui/gris-intro-surround-right.webp);
+}
+.reader.is-book-arriving:not(.is-cover-opening) .room-focus,
+.reader.is-book-arriving:not(.is-cover-opening) .room-scene::after{transition:none}
+/* A tiny overlap prevents a fractional-pixel seam. The picture is never sized to cover. */
+.room-surround::before,.room-surround::after{width:max(0px,calc((100% - var(--center-width))/2 + 3px))}
+.room-scene .painted-shelf-scene img{
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.6px,#000 calc(100% - 1.6px),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 1.6px,#000 calc(100% - 1.6px),transparent);
+}
+.reader .open-leaves{padding-top:2px}
