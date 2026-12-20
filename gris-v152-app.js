@@ -1657,17 +1657,24 @@ function openBook(b,id){
  const first=b.getBoundingClientRect(),src=b.querySelector("img")?.src;
  go("theme",id);
  if(!src||readerReduced.matches||view!=="theme")return;
- const book=$(".open-leaves"),final=book.getBoundingClientRect(),wide=readerSpread.matches;
+ const book=$(".open-leaves");if(!book)return;
+ const final=book.getBoundingClientRect(),wide=readerSpread.matches;
+ const width=final.width/(wide?2:1),left=final.x+(wide?width:0);
+ if(!width||!final.height)return;
  const cover=document.createElement("div");cover.className="fly-cover";cover.setAttribute("aria-hidden","true");
  const im=new Image();im.src=src;im.alt="";cover.append(im);app.append(cover);
- const width=final.width/(wide?2:1);
- Object.assign(cover.style,{left:final.x+"px",top:final.y+"px",width:width+"px",height:final.height+"px"});
- const x=first.x-final.x,y=first.y-final.y;
- const fx=cover.animate([{transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/final.height+") rotateY(0deg)",opacity:1},
-  {transform:"translate(0,0) scale(1) rotateY(0deg)",opacity:1,offset:.53},
-  {transform:"translate(0,0) scale(1) rotateY(-107deg)",opacity:0}],{duration:560,easing:"cubic-bezier(.23,.61,.37,1)",fill:"both"});
- book.animate([{opacity:.26},{opacity:.8,offset:.52},{opacity:1}],{duration:560});
- fx.onfinish=()=>cover.remove();
+ Object.assign(cover.style,{left:left+"px",top:final.y+"px",width:width+"px",height:final.height+"px"});
+ const x=first.x-left,y=first.y-final.y,duration=1120;
+ const flat="perspective(900px) translate(0,0) scale(1) rotateY(";
+ const fx=cover.animate([
+  {transform:"perspective(900px) translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/final.height+") rotateY(0deg)",opacity:1,easing:"cubic-bezier(.22,.62,.31,1)"},
+  {transform:flat+"0deg)",opacity:1,offset:.42},
+  {transform:flat+"0deg)",opacity:1,offset:.50,easing:"cubic-bezier(.38,.08,.69,.98)"},
+  {transform:flat+"-78deg)",opacity:1,offset:.90},
+  {transform:flat+"-104deg)",opacity:0}
+ ],{duration,fill:"both"});
+ book.animate([{opacity:.12},{opacity:.40,offset:.50},{opacity:1,offset:.94},{opacity:1}],{duration});
+ fx.onfinish=fx.oncancel=()=>cover.remove();
 }
 readerSpread.addEventListener("change",()=>{if(view==="theme"&&key){const t=THEMES.find(t=>t.id===key);if(t)showReader(t);}});
 app.addEventListener("pointerdown",e=>{if(e.isPrimary&&view==="theme"&&e.target.closest(".book-stage"))readerPointer=[e.pointerId,e.clientX,e.clientY];});
