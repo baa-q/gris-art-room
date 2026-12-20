@@ -98,3 +98,37 @@
  .painted-shelf{width:min(100%,960px,161.515cqh);aspect-ratio:1066/660}
  .home .painted-shelf .book{left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh)}
 }
+
+/* Only the new room is visible on this screen. Keep the whole painting in view. */
+body:has(.illustrated-room){background:#efd8a0}
+.page.home.illustrated-room{position:relative;isolation:isolate;overflow:hidden;background:#efd8a0}
+.illustrated-room::before{content:none}
+.illustrated-room .header{grid-row:1;position:relative;z-index:3}
+.illustrated-room .gallery-link{grid-row:3;position:relative;z-index:3}
+.illustrated-room .home-shelf-slot{position:absolute;inset:0;z-index:0;overflow:hidden}
+.illustrated-room .home-shelf-slot::before{
+ content:"";position:absolute;inset:-12%;z-index:-1;
+ background:url(./assets/ui/gris-room-portrait.webp) center/cover no-repeat;
+ filter:blur(clamp(42px,9vmin,90px));opacity:.9;pointer-events:none;
+}
+.illustrated-room .painted-shelf{width:min(100%,44.379cqh);aspect-ratio:450/1014}
+.illustrated-room .painted-shelf-scene img{object-fit:contain;-webkit-mask:none;mask:none}
+.fly-cover-face.from-shelf{background:none;border:0;border-radius:0;box-shadow:none}
+.fly-cover-face.from-shelf::before,.fly-cover-face.from-shelf::after{display:none}
+.fly-cover-face.from-shelf img{inset:0;width:100%;height:100%;object-fit:contain}
+@media(orientation:landscape){
+ .illustrated-room .painted-shelf{width:min(100%,105.227cqh);aspect-ratio:1067/1014}
+ .illustrated-room .home-shelf-slot::before{background-image:url(./assets/ui/gris-room-landscape.webp)}
+}
+/* Paint the extra sides to match, while preserving the whole interactive shelf image. */
+@media(orientation:landscape){
+ .illustrated-room .home-shelf-slot::before{
+  inset:0; background: #edd49f url(./assets/ui/gris-room-wide-extension.webp) center bottom/100% 126% no-repeat;
+  filter:none; opacity:1;
+ }
+ .illustrated-room .painted-shelf-scene img{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-composite:add;
+ }
+}

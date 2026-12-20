@@ -1541,7 +1541,7 @@ function page(title,body,more="",back=true,footer=""){
  mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
-const paintedShelfHit={"animals":"--px:17.778%;--py:18.333%;--pw:34.444%;--ph:21.154%;--lx:16.979%;--ly:12.879%;--lw:21.951%;--lh:32.121%","sea":"--px:54.889%;--py:18.333%;--pw:33.111%;--ph:21.154%;--lx:40.619%;--ly:12.879%;--lw:21.576%;--lh:32.121%","space":"--px:15.333%;--py:44.231%;--pw:36.444%;--ph:21.026%;--lx:63.415%;--ly:12.879%;--lw:22.233%;--lh:32.121%","dino":"--px:53.556%;--py:44.231%;--pw:36.000%;--ph:21.026%;--lx:14.728%;--ly:52.424%;--lw:23.921%;--lh:33.939%","rides":"--px:12.889%;--py:70.000%;--pw:39.778%;--ph:20.897%;--lx:39.400%;--ly:52.273%;--lw:24.109%;--lh:34.091%","treats":"--px:53.778%;--py:70.000%;--pw:37.333%;--ph:21.026%;--lx:64.353%;--ly:52.424%;--lw:23.827%;--lh:33.939%"};
+const paintedShelfHit={"animals":"--px:17.5556%;--py:28.7968%;--pw:34.6667%;--ph:16.1736%;--lx:16.9634%;--ly:28.7968%;--lw:21.9306%;--lh:20.6114%","sea":"--px:55.1111%;--py:28.7968%;--pw:32.8889%;--ph:16.1736%;--lx:40.5811%;--ly:28.7968%;--lw:21.3683%;--lh:20.7101%","space":"--px:15.3333%;--py:48.6193%;--pw:36.4444%;--ph:16.1736%;--lx:63.4489%;--ly:28.7968%;--lw:22.0244%;--lh:20.6114%","dino":"--px:53.7778%;--py:48.6193%;--pw:35.7778%;--ph:16.1736%;--lx:14.9016%;--ly:54.5365%;--lw:23.5239%;--lh:21.5976%","rides":"--px:12.8889%;--py:68.5404%;--pw:39.7778%;--ph:16.075%;--lx:39.4564%;--ly:54.4379%;--lw:23.8051%;--lh:21.7949%","treats":"--px:54.0%;--py:68.5404%;--pw:37.3333%;--ph:16.075%;--lx:64.5736%;--ly:54.4379%;--lw:23.5239%;--lh:21.7949%"};
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
@@ -1553,7 +1553,7 @@ function go(v,k=null,push=true){
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="painted-shelf"><picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-landscape.png"><img src="./assets/ui/gris-shelf-portrait.png" alt="" draggable="false"></picture>'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><img draggable="false" src="'+("./assets/ui/gris-book-"+t.id+".png")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="painted-shelf"><picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-room-landscape.webp"><img src="./assets/ui/gris-room-portrait.webp" alt="" draggable="false"></picture>'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-selected-landscape-'+t.id+'.webp"><img draggable="false" decoding="async" src="./assets/ui/gris-selected-portrait-'+t.id+'.webp" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1654,20 +1654,25 @@ function turnReader(dir,retainFocus=false){
  if(previousPicture)addPaintLayer($(".leaf-ink",overlay),previousPicture);
  $(".open-leaves").append(overlay);overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
 }
-function openBook(b,id){
- const first=b.getBoundingClientRect(),src=b.querySelector("img")?.src;
+async function openBook(b,id){
+ const photo=b.querySelector("img");
+ if(photo&&!photo.complete)await photo.decode().catch(()=>{});
+ if(!b.isConnected||view!=="shelf")return;
+ const first=b.getBoundingClientRect(),src=photo?.currentSrc||photo?.src;
  go("theme",id);
  if(!src||readerReduced.matches||view!=="theme")return;
  const book=$(".open-leaves"),reader=book?.closest(".reader");if(!reader)return;
  const final=book.getBoundingClientRect(),wide=readerSpread.matches;
  const pad=13, viewportW=document.documentElement.clientWidth, viewportH=document.documentElement.clientHeight;
- const width=Math.max(0,Math.min(final.width/(wide?2:1)-10,viewportW-2*pad));
- const height=Math.max(0,Math.min(final.height-12,viewportH-2*pad));
+ const ratio=photo?.naturalWidth&&photo?.naturalHeight?photo.naturalWidth/photo.naturalHeight:first.width/first.height;
+ const roomWidth=final.width/(wide?2:1)-10,roomHeight=Math.min(final.height-12,viewportH-2*pad);
+ const width=Math.max(0,Math.min(roomWidth,viewportW-2*pad,roomHeight*ratio));
+ const height=width/ratio;
  if(!width||!height||!first.width||!first.height)return;
- const left=Math.max(pad,Math.min(viewportW-width-pad,final.x+(wide?final.width/2:0)+5));
- const top=Math.max(pad,Math.min(viewportH-height-pad,final.y+6));
+ const left=Math.max(pad,Math.min(viewportW-width-pad,final.x+(wide?final.width/2:0)+5+(roomWidth-width)/2));
+ const top=Math.max(pad,Math.min(viewportH-height-pad,final.y+6+(roomHeight-height)/2));
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
- const face=document.createElement("div");face.className="fly-cover-face";
+ const face=document.createElement("div");face.className="fly-cover-face from-shelf";
  const im=new Image();im.src=src;im.alt="";face.append(im);cover.append(face);app.append(cover);
  reader.classList.add("is-book-arriving");reader.inert=true;
  Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
