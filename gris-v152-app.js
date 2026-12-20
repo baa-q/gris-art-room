@@ -1547,7 +1547,7 @@ function go(v,k=null,push=true){
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="그리네 그림방">그리네<br>그림방</h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
+  mount('<section class="gris-intro" aria-label="그리네 그림방"><div class="gris-intro-art"><img src="./assets/ui/gris-art-room-cover.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"><button type="button" data-action="enter" class="gris-intro-open" aria-label="문 열기"></button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
