@@ -1541,22 +1541,22 @@ function page(title,body,more="",back=true,footer=""){
  mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
-const paintedShelfHit={"animals":"--px:17.5556%;--py:28.7968%;--pw:34.6667%;--ph:16.1736%;--lx:16.9634%;--ly:28.7968%;--lw:21.9306%;--lh:20.6114%","sea":"--px:55.1111%;--py:28.7968%;--pw:32.8889%;--ph:16.1736%;--lx:40.5811%;--ly:28.7968%;--lw:21.3683%;--lh:20.7101%","space":"--px:15.3333%;--py:48.6193%;--pw:36.4444%;--ph:16.1736%;--lx:63.4489%;--ly:28.7968%;--lw:22.0244%;--lh:20.6114%","dino":"--px:53.7778%;--py:48.6193%;--pw:35.7778%;--ph:16.1736%;--lx:14.9016%;--ly:54.5365%;--lw:23.5239%;--lh:21.5976%","rides":"--px:12.8889%;--py:68.5404%;--pw:39.7778%;--ph:16.075%;--lx:39.4564%;--ly:54.4379%;--lw:23.8051%;--lh:21.7949%","treats":"--px:54.0%;--py:68.5404%;--pw:37.3333%;--ph:16.075%;--lx:64.5736%;--ly:54.4379%;--lw:23.5239%;--lh:21.7949%"};
-function roomSurround(){return '<div class="room-surround" aria-hidden="true"></div>';}
-function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-room-landscape.webp"><img src="./assets/ui/gris-room-portrait.webp" alt="" draggable="false"></picture>';}
-function readerRoom(){return '<div class="room-scene" aria-hidden="true"><div class="room-focus">'+roomSurround()+'<div class="painted-shelf">'+paintedShelfScene()+'</div></div></div>';}
+const paintedShelfHit={"animals":"--px:39.892344%;--py:29.968119%;--pw:9.270335%;--ph:16.578108%;--lx:31.399522%;--ly:27.948990%;--lw:13.157895%;--lh:20.191286%","sea":"--px:49.820574%;--py:30.074389%;--pw:8.612440%;--ph:16.471838%;--lx:45.275120%;--ly:27.842721%;--lw:12.380383%;--lh:20.297556%","space":"--px:38.995215%;--py:49.840595%;--pw:10.287081%;--ph:16.046759%;--lx:58.373206%;--ly:27.736451%;--lw:12.918660%;--lh:20.297556%","dino":"--px:49.342105%;--py:49.946865%;--pw:9.389952%;--ph:15.940489%;--lx:29.784689%;--ly:52.816153%;--lw:13.456938%;--lh:21.572795%","rides":"--px:37.918660%;--py:69.075452%;--pw:11.184211%;--ph:15.834219%;--lx:44.377990%;--ly:52.709883%;--lw:14.114833%;--lh:21.360255%","treats":"--px:49.641148%;--py:69.075452%;--pw:9.449761%;--ph:15.727949%;--lx:59.090909%;--ly:52.709883%;--lw:13.636364%;--lh:21.253985%"};
+
+function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-one-l.webp"><img src="./assets/ui/gris-shelf-one-p.webp" alt="" draggable="false"></picture>';}
+function readerRoom(){return '<div class="room-scene" aria-hidden="true"><div class="room-focus">'+'<div class="painted-shelf">'+paintedShelfScene()+'</div></div></div>';}
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="gris-intro" aria-label="그리네 그림방">'+roomSurround()+'<div class="gris-intro-art"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
+  mount('<section class="gris-intro" aria-label="그리네 그림방">'+'<div class="gris-intro-art"><picture><source media="(max-aspect-ratio:11/20)" srcset="./assets/ui/gris-start-one-tall.webp"><source media="(min-aspect-ratio:77/100)" srcset="./assets/ui/gris-start-one-wide.webp"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"></picture><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+roomSurround()+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-selected-landscape-'+t.id+'.webp"><img draggable="false" decoding="async" src="./assets/ui/gris-selected-portrait-'+t.id+'.webp" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-book-l-'+t.id+'.png"><img draggable="false" decoding="async" src="./assets/ui/gris-shelf-book-p-'+t.id+'.png" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1565,7 +1565,7 @@ function go(v,k=null,push=true){
  }else if(v==="gallery"){showGallery(serial);}
  else if(v==="work"){showWork(k,serial);}
 }
-const readerSpread=matchMedia("(orientation:landscape) and (min-width:720px) and (min-height:500px)");
+const readerSpread=matchMedia("(orientation:landscape)");
 const readerReduced=matchMedia("(prefers-reduced-motion:reduce)");
 const readerPositions=new Map(), readerLevels=new Map();
 const levelOf=theme=>readerLevels.get(theme.id)||"easy";
@@ -1676,7 +1676,7 @@ function turnReader(dir,retainFocus=false){
  turn.onfinish=turn.oncancel=commit;
 }
 
-const shelfCoverQuads={"animals":{"portrait":[0.05128,0.0,0.98077,0.0,0.99359,0.9939,0.00641,0.9939],"landscape":[0.05128,0.00478,0.94872,0.00478,0.99573,0.99522,0.00427,0.99522]},"sea":{"portrait":[0.03378,0.0061,0.97297,0.0061,0.99324,0.9939,0.0,0.9939],"landscape":[0.03947,0.00476,0.9386,0.00476,0.99561,0.99048,0.0,0.99524]},"space":{"portrait":[0.04878,0.0,0.95732,0.0,0.9939,0.9939,0.0,0.9939],"landscape":[0.01277,0.00957,0.90213,0.0,0.99574,0.99043,0.0,0.99522]},"dino":{"portrait":[0.02484,0.0,0.95652,0.0,0.99379,0.9939,0.0,0.9939],"landscape":[0.04781,0.0,0.95219,0.0,0.99602,0.99543,0.0,0.99543]},"rides":{"portrait":[0.03352,0.0,0.96648,0.0,0.99441,0.99387,0.00559,0.99387],"landscape":[0.03937,0.00452,0.94488,0.0,0.99606,0.99095,0.0,0.99548]},"treats":{"portrait":[0.02976,0.0,0.96429,0.0,0.99405,0.99387,0.0,0.99387],"landscape":[0.01594,0.00452,0.93227,0.0,0.99602,0.98643,0.0,0.99548]}};
+const shelfCoverQuads={"animals":{"portrait":[0.07742,0.01282,0.97419,0.01282,0.9871,0.98718,0.0129,0.98718],"landscape":[0.08636,0.01053,0.92727,0.01053,0.99091,0.98947,0.00909,0.98947]},"sea":{"portrait":[0.04167,0.0129,0.95833,0.0129,0.98611,0.9871,0.01389,0.9871],"landscape":[0.07729,0.01047,0.91787,0.01047,0.99034,0.98953,0.00966,0.98953]},"space":{"portrait":[0.05233,0.01987,0.97093,0.01325,0.98837,0.98675,0.01163,0.98675],"landscape":[0.08333,0.01047,0.91204,0.01047,0.99074,0.98953,0.00926,0.98953]},"dino":{"portrait":[0.07643,0.01333,0.95541,0.01333,0.98726,0.98667,0.01274,0.98667],"landscape":[0.11111,0.01478,0.96889,0.00985,0.99111,0.98522,0.00889,0.99015]},"rides":{"portrait":[0.05882,0.02013,0.97861,0.01342,0.9893,0.98658,0.0107,0.98658],"landscape":[0.08051,0.01493,0.9322,0.00995,0.99153,0.99005,0.00847,0.99005]},"treats":{"portrait":[0.05696,0.01351,0.96835,0.01351,0.98734,0.98649,0.01266,0.98649],"landscape":[0.06579,0.01,0.92105,0.01,0.99123,0.99,0.00877,0.99]}};
 // Convert the selected printed cover's four painted corners to a frontal rectangle.
 function frontalCoverMatrix(q,w,h){
  if(!q)return "matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)";
@@ -1702,7 +1702,7 @@ async function openBook(b,id){
  const leaf=pages[wide?1:0]||pages[0];if(!leaf)return;
  const final=leaf.getBoundingClientRect(),{width,height,left,top}=final;
  if(!width||!height||!first.width||!first.height)return;
- const orientation=src.includes("gris-selected-landscape-")?"landscape":"portrait";
+ const orientation=src.includes("gris-shelf-book-l-")?"landscape":"portrait";
  const ownArt=frontalCoverMatrix(shelfCoverQuads[id]?.[orientation],width,height);
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
  const face=document.createElement("div");face.className="fly-cover-face from-shelf";

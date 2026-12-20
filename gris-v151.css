@@ -238,3 +238,69 @@ body:has(.illustrated-room){background:#efd8a0}
 .timed-leaf .turn-sheet{position:absolute;inset:0;backface-visibility:hidden;border-radius:2% 4% 3% 1%;background:#fffaf0;box-shadow:0 2px 7px #5d3e2926}
 .timed-leaf .turn-sheet-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f0e0c2,#fffaf0 22%,#fffaf0 83%,#f8edd7)}
 .timed-leaf .turn-sheet .leaf-page{background:transparent;box-shadow:none}
+
+/* Reader format follows orientation, not viewport height. */
+@media (orientation:landscape){
+ .reader .book-with-index .open-leaves{
+  --precious-width:min(calc(100cqw - var(--index-space) - 8px),calc((100cqh - 7px)*1.62),1080px);
+  grid-template-columns:repeat(2,minmax(0,1fr));aspect-ratio:1.62;padding-inline:6px;
+ }
+}
+@media (orientation:landscape) and (max-height:499px){
+ .reader.page.in-painted-room{
+  grid-template-rows:auto minmax(0,1fr);gap:2px;
+  padding:calc(2px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right))
+   calc(24px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+ }
+ .reader .header h1{font-size:clamp(16px,6dvh,28px);line-height:1.05;padding-block:.16em}
+ .reader .book-stage{--index-space:clamp(48px,10vw,68px);padding:1px 50px 1px}
+ .reader .reader-levels{top:clamp(8px,7cqh,35px);gap:4px}
+ .reader .reader-levels>button{min-height:36px;font-size:clamp(13px,4.6dvh,17px)}
+ .reader .reader-nav{display:block;position:absolute;inset:0;pointer-events:none}
+ .reader .reader-nav button{
+  position:absolute;top:53%;translate:0 -50%;pointer-events:auto;width:44px;height:44px;
+ }
+ .reader .reader-nav button[data-nav="-1"]{left:max(7px,env(safe-area-inset-left))}
+ .reader .reader-nav button[data-nav="1"]{right:max(7px,env(safe-area-inset-right))}
+ .reader .reader-nav output{position:absolute;inset:auto 0 max(2px,env(safe-area-inset-bottom));font-size:18px}
+}
+
+/* One complete painting per viewport family: no duplicate background behind it. */
+.gris-intro{
+ --scene-height:min(100dvh,var(--shown-height,100dvh));
+ width:100%;height:var(--scene-height);min-height:0;padding:0;position:relative;overflow:hidden;
+}
+.gris-intro-art{
+ position:absolute;left:50%;top:0;transform:translateX(-50%);aspect-ratio:auto;
+ width:100%;height:100%;max-width:none;
+}
+.gris-intro-art picture,.gris-intro-art picture img{display:block;width:100%;height:100%;object-fit:fill}
+@media (max-aspect-ratio: 11/20){
+ .gris-intro-open{left:23.8%;top:76.25%;width:52.3%;height:8.85%}
+}
+@media (min-aspect-ratio: 77/100){
+ .gris-intro-art{width:max(100%,calc(var(--scene-height)*1.70))}
+ .gris-intro-open{left:39.5%;top:87.15%;width:21%;height:12.05%}
+}
+@media (min-aspect-ratio:77/100) and (max-height:440px){
+ .gris-intro-open{top:85.5%;height:13.6%}
+}
+
+.page.home.illustrated-room{
+ height:min(100dvh,var(--shown-height,100dvh));min-height:0;
+ padding-bottom:max(7px,env(safe-area-inset-bottom));
+}
+.room-scene .painted-shelf{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:auto;
+ width:min(calc(min(100dvh,var(--shown-height,100dvh))*1.777),355vw);
+}
+.room-scene .painted-shelf-scene img{object-fit:fill;-webkit-mask:none;mask:none}
+@media (orientation:landscape){
+ .room-scene .painted-shelf{width:max(100%,calc(min(100dvh,var(--shown-height,100dvh))*1.67))}
+}
+@media (orientation:landscape) and (max-height:499px){
+ .illustrated-room .header h1{font-size:clamp(15px,5.8dvh,26px)}
+ .home.illustrated-room .gallery-link{height:clamp(34px,10dvh,44px);margin:0}
+}
+/* During reading, blur a full copy of the same single scene. */
+.reader .room-scene{height:min(100dvh,var(--shown-height,100dvh))}
