@@ -1541,6 +1541,7 @@ function page(title,body,more="",back=true,footer=""){
  mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
+const paintedShelfHit={"animals":"--px:17.778%;--py:18.333%;--pw:34.444%;--ph:21.154%;--lx:16.979%;--ly:12.879%;--lw:21.951%;--lh:32.121%","sea":"--px:54.889%;--py:18.333%;--pw:33.111%;--ph:21.154%;--lx:40.619%;--ly:12.879%;--lw:21.576%;--lh:32.121%","space":"--px:15.333%;--py:44.231%;--pw:36.444%;--ph:21.026%;--lx:63.415%;--ly:12.879%;--lw:22.233%;--lh:32.121%","dino":"--px:53.556%;--py:44.231%;--pw:36.000%;--ph:21.026%;--lx:14.728%;--ly:52.424%;--lw:23.921%;--lh:33.939%","rides":"--px:12.889%;--py:70.000%;--pw:39.778%;--ph:20.897%;--lx:39.400%;--ly:52.273%;--lw:24.109%;--lh:34.091%","treats":"--px:53.778%;--py:70.000%;--pw:37.333%;--ph:21.026%;--lx:64.353%;--ly:52.424%;--lw:23.827%;--lh:33.939%"};
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
@@ -1552,7 +1553,7 @@ function go(v,k=null,push=true){
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="shelf">'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" aria-label="'+t.name+'"><img draggable="false" src="'+("./assets/ui/gris-book-"+t.id+".png")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="painted-shelf"><picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-landscape.png"><img src="./assets/ui/gris-shelf-portrait.png" alt="" draggable="false"></picture>'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><img draggable="false" src="'+("./assets/ui/gris-book-"+t.id+".png")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
