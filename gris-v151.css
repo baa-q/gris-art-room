@@ -132,3 +132,8 @@ body:has(.illustrated-room){background:#efd8a0}
   mask-composite:add;
  }
 }
+
+/* The room fills the viewport; the uncropped shelf is an independent layer. */
+.page.home.illustrated-room{width:100%;max-width:none;margin:0;height:100dvh;min-height:100svh}
+.illustrated-room .home-shelf-slot{width:100%;height:100%;min-height:100svh}
+.fly-cover-face.from-shelf img{object-fit:fill;transform-origin:0 0}

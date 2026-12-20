@@ -1654,6 +1654,19 @@ function turnReader(dir,retainFocus=false){
  if(previousPicture)addPaintLayer($(".leaf-ink",overlay),previousPicture);
  $(".open-leaves").append(overlay);overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
 }
+const shelfCoverQuads={"animals":{"portrait":[0.05128,0.0,0.98077,0.0,0.99359,0.9939,0.00641,0.9939],"landscape":[0.05128,0.00478,0.94872,0.00478,0.99573,0.99522,0.00427,0.99522]},"sea":{"portrait":[0.03378,0.0061,0.97297,0.0061,0.99324,0.9939,0.0,0.9939],"landscape":[0.03947,0.00476,0.9386,0.00476,0.99561,0.99048,0.0,0.99524]},"space":{"portrait":[0.04878,0.0,0.95732,0.0,0.9939,0.9939,0.0,0.9939],"landscape":[0.01277,0.00957,0.90213,0.0,0.99574,0.99043,0.0,0.99522]},"dino":{"portrait":[0.02484,0.0,0.95652,0.0,0.99379,0.9939,0.0,0.9939],"landscape":[0.04781,0.0,0.95219,0.0,0.99602,0.99543,0.0,0.99543]},"rides":{"portrait":[0.03352,0.0,0.96648,0.0,0.99441,0.99387,0.00559,0.99387],"landscape":[0.03937,0.00452,0.94488,0.0,0.99606,0.99095,0.0,0.99548]},"treats":{"portrait":[0.02976,0.0,0.96429,0.0,0.99405,0.99387,0.0,0.99387],"landscape":[0.01594,0.00452,0.93227,0.0,0.99602,0.98643,0.0,0.99548]}};
+// Convert the selected printed cover's four painted corners to a frontal rectangle.
+function frontalCoverMatrix(q,w,h){
+ if(!q)return "matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)";
+ const [x0,y0,x1,y1,x2,y2,x3,y3]=q;
+ const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
+ const den=dx1*dy2-dx2*dy1;if(Math.abs(den)<1e-8)return "none";
+ const g=(dx3*dy2-dx2*dy3)/den, k=(dx1*dy3-dx3*dy1)/den;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+k*y3,f=y0;
+ const [A,B,C,D,E,F,G,H,I]=[e-f*k,c*k-b,b*f-c*e,f*g-d,a-c*g,c*d-a*f,d*k-e*g,b*g-a*k,a*e-b*d];
+ if(Math.abs(I)<1e-8)return "none";
+ return "matrix3d("+[A,D*h/w,0,G/w,B*w/h,E,0,H/h,0,0,I,0,C*w,F*h,0,I].map(v=>(v/I).toFixed(9)).join(",")+")";
+}
 async function openBook(b,id){
  const photo=b.querySelector("img");
  if(photo&&!photo.complete)await photo.decode().catch(()=>{});
@@ -1662,15 +1675,13 @@ async function openBook(b,id){
  go("theme",id);
  if(!src||readerReduced.matches||view!=="theme")return;
  const book=$(".open-leaves"),reader=book?.closest(".reader");if(!reader)return;
- const final=book.getBoundingClientRect(),wide=readerSpread.matches;
- const pad=13, viewportW=document.documentElement.clientWidth, viewportH=document.documentElement.clientHeight;
- const ratio=photo?.naturalWidth&&photo?.naturalHeight?photo.naturalWidth/photo.naturalHeight:first.width/first.height;
- const roomWidth=final.width/(wide?2:1)-10,roomHeight=Math.min(final.height-12,viewportH-2*pad);
- const width=Math.max(0,Math.min(roomWidth,viewportW-2*pad,roomHeight*ratio));
- const height=width/ratio;
+ const wide=readerSpread.matches;
+ const pages=book.querySelectorAll(":scope > .leaf-page");
+ const leaf=pages[wide?1:0]||pages[0];if(!leaf)return;
+ const final=leaf.getBoundingClientRect(),{width,height,left,top}=final;
  if(!width||!height||!first.width||!first.height)return;
- const left=Math.max(pad,Math.min(viewportW-width-pad,final.x+(wide?final.width/2:0)+5+(roomWidth-width)/2));
- const top=Math.max(pad,Math.min(viewportH-height-pad,final.y+6+(roomHeight-height)/2));
+ const orientation=src.includes("gris-selected-landscape-")?"landscape":"portrait";
+ const ownArt=frontalCoverMatrix(shelfCoverQuads[id]?.[orientation],width,height);
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
  const face=document.createElement("div");face.className="fly-cover-face from-shelf";
  const im=new Image();im.src=src;im.alt="";face.append(im);cover.append(face);app.append(cover);
@@ -1678,6 +1689,7 @@ async function openBook(b,id){
  Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
  const x=first.x-left,y=first.y-top;
  const reveal=()=>{cover.remove();reader.inert=false;reader.classList.remove("is-book-arriving","is-cover-opening");};
+ const straighten=im.animate([{transform:"none"},{transform:ownArt}],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
  const grow=cover.animate([
   {transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/height+")"},
   {transform:"translate(0,0) scale(1)"}
@@ -1685,6 +1697,7 @@ async function openBook(b,id){
  grow.oncancel=reveal;
  grow.onfinish=()=>{
   if(!reader.isConnected){reveal();return;}
+  im.style.transform=ownArt;straighten.cancel();cover.dataset.phase="straight";
   setTimeout(()=>{
    if(!reader.isConnected){reveal();return;}
    reader.classList.add("is-cover-opening");
