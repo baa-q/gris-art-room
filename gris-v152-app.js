@@ -1457,9 +1457,9 @@ const APPROVED_ADDITIONS = Object.freeze([]);
 const THEMES=[
  ["animals","동물 마을",["우산 쓴 오리","토끼의 당근밭","고양이 빵집","숲속 소풍"]],
  ["sea","바닷속",["산호 속 흰동가리","풀 사이 바다거북","고래의 물기둥","문어와 바닷속 친구들"]],
+ ["space","우주 탐험",["달에 내린 로켓","고리가 예쁜 토성","달 탐사 자동차","별 사이 우주 정거장"]],
  ["dino","공룡 섬",["알에서 쏙!","뿔 셋 공룡","화산 옆 공룡","공룡들의 정글"]],
  ["rides","탈것 마을",["사다리 소방차","땅을 파는 굴착기","구름 위 비행기","칙칙폭폭 증기기관차"]],
- ["space","우주 탐험",["달에 내린 로켓","고리가 예쁜 토성","달 탐사 자동차","별 사이 우주 정거장"]],
  ["treats","디저트 가게",["아이스크림 한 컵","딸기 케이크","알록달록 도넛","디저트 파티"]]
 ].map(([id,name,ts])=>({id,name,pages:[
  ...ts.map((title,index)=>({id:id+"-"+(index+1),title,level:index===3?"hard":"easy",theme:id})),
@@ -1547,7 +1547,7 @@ function go(v,k=null,push=true){
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="색칠놀이">색<b>7</b>놀<em>2</em></h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
+  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="그리네 그림방">그리네<br>그림방</h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
@@ -1940,7 +1940,7 @@ async function exportArt(){
    ctx.fillStyle="#405939";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(w.caption,N/2,N+h/2,588);
   }
   const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error("PNG")), "image/png"));
-  const name="색7놀2-"+PAGES.get(w.page).title.replace(/[!/?]/g,"")+".png";
+  const name="그리네 그림방-"+PAGES.get(w.page).title.replace(/[!/?]/g,"")+".png";
   const f=new File([blob],name,{type:"image/png"});
   if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)){
    if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==="AbortError")return;}}

@@ -637,6 +637,816 @@ const EXTRA={
  ]
 };
 
+const NEW_ART={
+ "animals": [
+  [
+   "animals-r01",
+   "도토리를 안은 다람쥐",
+   "easy"
+  ],
+  [
+   "animals-r02",
+   "사과를 안은 고슴도치",
+   "easy"
+  ],
+  [
+   "animals-r03",
+   "당근 뒤의 아기 토끼",
+   "easy"
+  ],
+  [
+   "animals-r04",
+   "바위 위의 아기 염소",
+   "easy"
+  ],
+  [
+   "animals-r05",
+   "고구마를 캐는 아기 돼지",
+   "easy"
+  ],
+  [
+   "animals-r06",
+   "울타리에 기댄 아기 양",
+   "easy"
+  ],
+  [
+   "animals-r07",
+   "통나무를 안은 비버",
+   "easy"
+  ],
+  [
+   "animals-r08",
+   "냇가에서 목도리를 빠는 너구리",
+   "medium"
+  ],
+  [
+   "animals-r09",
+   "연꽃에 손을 뻗는 수달",
+   "medium"
+  ],
+  [
+   "animals-r10",
+   "개울물을 마시는 아기 사슴",
+   "medium"
+  ],
+  [
+   "animals-r11",
+   "빵집 창가의 오소리",
+   "medium"
+  ],
+  [
+   "animals-r12",
+   "호박을 나르는 고슴도치",
+   "medium"
+  ],
+  [
+   "animals-r13",
+   "의자를 칠하는 아기 판다",
+   "medium"
+  ],
+  [
+   "animals-r14",
+   "해바라기씨를 모으는 생쥐",
+   "medium"
+  ],
+  [
+   "animals-r15",
+   "편지를 배달하는 강아지",
+   "medium"
+  ],
+  [
+   "animals-r16",
+   "애벌레를 만난 닭과 병아리",
+   "medium"
+  ],
+  [
+   "animals-r17",
+   "종이배를 띄우는 생쥐 형제",
+   "medium"
+  ],
+  [
+   "animals-r18",
+   "다람쥐와 생쥐의 도자기 공방",
+   "hard"
+  ],
+  [
+   "animals-r19",
+   "오소리와 부엉이의 숲속 우체국",
+   "hard"
+  ],
+  [
+   "animals-r20",
+   "수달이 지키는 연못의 아기 오리",
+   "hard"
+  ],
+  [
+   "animals-r21",
+   "토끼와 너구리의 딸기잼 가게",
+   "hard"
+  ],
+  [
+   "animals-r22",
+   "나무 위 숲속 악단",
+   "hard"
+  ],
+  [
+   "animals-r23",
+   "고양이와 고슴도치의 빨래 날",
+   "hard"
+  ],
+  [
+   "animals-r24",
+   "왜가리를 바라보는 여우",
+   "hard"
+  ],
+  [
+   "animals-r25",
+   "숲속 기차가 지나가는 날",
+   "hard"
+  ],
+  [
+   "animals-r26",
+   "온실을 기웃거리는 고양이",
+   "hard"
+  ],
+  [
+   "animals-r27",
+   "무지개 아래 훨훨",
+   "easy"
+  ],
+  [
+   "animals-r28",
+   "무지개 꽃밭의 유니콘",
+   "medium"
+  ],
+  [
+   "animals-r29",
+   "무지개 폭포의 유니콘",
+   "hard"
+  ]
+ ],
+ "sea": [
+  [
+   "sea-r01",
+   "조개 곁의 가오리",
+   "easy"
+  ],
+  [
+   "sea-r02",
+   "돌을 안은 아기 물범",
+   "easy"
+  ],
+  [
+   "sea-r03",
+   "춤추는 물결 해파리",
+   "easy"
+  ],
+  [
+   "sea-r04",
+   "집게를 든 왕게",
+   "easy"
+  ],
+  [
+   "sea-r05",
+   "다시마에 숨은 해마",
+   "easy"
+  ],
+  [
+   "sea-r06",
+   "소라가 반가운 바다뱀",
+   "easy"
+  ],
+  [
+   "sea-r07",
+   "톡톡 물방울 복어",
+   "easy"
+  ],
+  [
+   "sea-r08",
+   "물방울을 통과하는 돌고래",
+   "medium"
+  ],
+  [
+   "sea-r09",
+   "춤추는 리본 물고기",
+   "medium"
+  ],
+  [
+   "sea-r10",
+   "동굴 밖을 보는 곰치",
+   "medium"
+  ],
+  [
+   "sea-r11",
+   "보물 동전 위의 문어",
+   "medium"
+  ],
+  [
+   "sea-r12",
+   "말미잘을 만난 일각고래",
+   "medium"
+  ],
+  [
+   "sea-r13",
+   "편지병을 주운 소라게",
+   "medium"
+  ],
+  [
+   "sea-r14",
+   "등을 켠 아귀",
+   "medium"
+  ],
+  [
+   "sea-r15",
+   "쥐가오리와 작은 길잡이들",
+   "medium"
+  ],
+  [
+   "sea-r16",
+   "조개를 지키는 줄무늬 바다뱀",
+   "medium"
+  ],
+  [
+   "sea-r17",
+   "가재와 부채 조개",
+   "medium"
+  ],
+  [
+   "sea-r18",
+   "해저 협곡을 찾은 잠수함",
+   "hard"
+  ],
+  [
+   "sea-r19",
+   "난파선과 숨은 보물",
+   "hard"
+  ],
+  [
+   "sea-r20",
+   "진주를 찾은 심해 친구들",
+   "hard"
+  ],
+  [
+   "sea-r21",
+   "산호 왕국 물고기 행진",
+   "hard"
+  ],
+  [
+   "sea-r22",
+   "바다에 띄운 두 친구의 편지",
+   "hard"
+  ],
+  [
+   "sea-r23",
+   "새우가 꾸민 조개 도서관",
+   "hard"
+  ],
+  [
+   "sea-r24",
+   "소라게와 가오리의 찻자리",
+   "hard"
+  ],
+  [
+   "sea-r25",
+   "진주를 발견한 해달",
+   "hard"
+  ],
+  [
+   "sea-r26",
+   "바다에 잠긴 별빛 관측소",
+   "hard"
+  ]
+ ],
+ "dino": [
+  [
+   "dino-r01",
+   "큰 꽃 향기를 맡는 디플로",
+   "easy"
+  ],
+  [
+   "dino-r02",
+   "발을 살짝 든 스테고",
+   "easy"
+  ],
+  [
+   "dino-r03",
+   "꼬리를 돌아보는 안킬로",
+   "easy"
+  ],
+  [
+   "dino-r04",
+   "커다란 잎을 든 트리케라",
+   "easy"
+  ],
+  [
+   "dino-r05",
+   "하품하는 파라",
+   "easy"
+  ],
+  [
+   "dino-r06",
+   "알을 꼭 안은 오비",
+   "easy"
+  ],
+  [
+   "dino-r07",
+   "구름 위 프테라",
+   "easy"
+  ],
+  [
+   "dino-r08",
+   "커다란 발자국을 만난 티라노",
+   "medium"
+  ],
+  [
+   "dino-r09",
+   "통나무를 두드리는 파키",
+   "medium"
+  ],
+  [
+   "dino-r10",
+   "둥지에 잎을 덮는 오비",
+   "medium"
+  ],
+  [
+   "dino-r11",
+   "징검돌을 건너는 디플로",
+   "medium"
+  ],
+  [
+   "dino-r12",
+   "버섯을 살펴보는 스테고",
+   "medium"
+  ],
+  [
+   "dino-r13",
+   "잠자리를 만난 파라",
+   "medium"
+  ],
+  [
+   "dino-r14",
+   "웅덩이를 건너는 트리케라",
+   "medium"
+  ],
+  [
+   "dino-r15",
+   "발자국을 쫓는 랩터",
+   "medium"
+  ],
+  [
+   "dino-r16",
+   "돌 아치에 내려앉는 프테라",
+   "medium"
+  ],
+  [
+   "dino-r17",
+   "야자 잎을 나누는 형제",
+   "medium"
+  ],
+  [
+   "dino-r18",
+   "폭포 앞 소풍",
+   "hard"
+  ],
+  [
+   "dino-r19",
+   "암모나이트를 찾았어요",
+   "hard"
+  ],
+  [
+   "dino-r20",
+   "갈대숲에서 만난 친구들",
+   "hard"
+  ],
+  [
+   "dino-r21",
+   "숲속 열매 따기",
+   "hard"
+  ],
+  [
+   "dino-r22",
+   "알에서 만나는 첫 인사",
+   "hard"
+  ],
+  [
+   "dino-r23",
+   "비가 그친 공룡 섬",
+   "hard"
+  ],
+  [
+   "dino-r24",
+   "거대한 발자국을 만난 두 친구",
+   "hard"
+  ],
+  [
+   "dino-r25",
+   "따뜻한 돌 온천",
+   "hard"
+  ],
+  [
+   "dino-r26",
+   "바위를 오르는 안킬로 형제",
+   "hard"
+  ]
+ ],
+ "rides": [
+  [
+   "rides-r01",
+   "명랑한 꼬마 택시",
+   "easy"
+  ],
+  [
+   "rides-r02",
+   "리본 달린 킥보드",
+   "easy"
+  ],
+  [
+   "rides-r03",
+   "곰돌이 열기구",
+   "easy"
+  ],
+  [
+   "rides-r04",
+   "바람을 타는 돛단배",
+   "easy"
+  ],
+  [
+   "rides-r05",
+   "보글보글 잠수정",
+   "easy"
+  ],
+  [
+   "rides-r06",
+   "캠핑 가는 작은 밴",
+   "easy"
+  ],
+  [
+   "rides-r07",
+   "토끼의 눈썰매",
+   "easy"
+  ],
+  [
+   "rides-r08",
+   "편지를 전하는 우편차",
+   "medium"
+  ],
+  [
+   "rides-r09",
+   "상자를 옮기는 지게차",
+   "medium"
+  ],
+  [
+   "rides-r10",
+   "호박밭 트랙터",
+   "medium"
+  ],
+  [
+   "rides-r11",
+   "꼬마 차를 싣는 견인차",
+   "medium"
+  ],
+  [
+   "rides-r12",
+   "곰 조종사의 헬리콥터",
+   "medium"
+  ],
+  [
+   "rides-r13",
+   "오리를 돕는 구조선",
+   "medium"
+  ],
+  [
+   "rides-r14",
+   "빵을 나르는 자전거",
+   "medium"
+  ],
+  [
+   "rides-r15",
+   "숲 위를 지나는 케이블카",
+   "medium"
+  ],
+  [
+   "rides-r16",
+   "돌을 미는 불도저",
+   "medium"
+  ],
+  [
+   "rides-r17",
+   "여우의 여행 자동차",
+   "medium"
+  ],
+  [
+   "rides-r18",
+   "토끼가 기다리는 지하철",
+   "hard"
+  ],
+  [
+   "rides-r19",
+   "비행기 앞 공항 버스",
+   "hard"
+  ],
+  [
+   "rides-r20",
+   "펭귄과 쇄빙선",
+   "hard"
+  ],
+  [
+   "rides-r21",
+   "동네 재활용 수거차",
+   "hard"
+  ],
+  [
+   "rides-r22",
+   "과일 시장 트럭",
+   "hard"
+  ],
+  [
+   "rides-r23",
+   "눈길을 여는 제설차",
+   "hard"
+  ],
+  [
+   "rides-r24",
+   "놀이터를 짓는 레미콘",
+   "hard"
+  ],
+  [
+   "rides-r25",
+   "숲속 호수의 수상 비행기",
+   "hard"
+  ],
+  [
+   "rides-r26",
+   "자동차를 싣는 운반차",
+   "hard"
+  ]
+ ],
+ "space": [
+  [
+   "space-r01",
+   "별을 안은 초승달",
+   "easy"
+  ],
+  [
+   "space-r02",
+   "우주인 헬멧",
+   "easy"
+  ],
+  [
+   "space-r03",
+   "꼬리가 긴 혜성",
+   "easy"
+  ],
+  [
+   "space-r04",
+   "별무늬 달 장화",
+   "easy"
+  ],
+  [
+   "space-r05",
+   "작은 비행 접시",
+   "easy"
+  ],
+  [
+   "space-r06",
+   "달팽이 우주인",
+   "easy"
+  ],
+  [
+   "space-r07",
+   "별을 안은 로봇",
+   "easy"
+  ],
+  [
+   "space-r08",
+   "별빛 등불 견인선",
+   "medium"
+  ],
+  [
+   "space-r09",
+   "서로 이어진 우주선",
+   "medium"
+  ],
+  [
+   "space-r10",
+   "우주 강아지의 망원경",
+   "medium"
+  ],
+  [
+   "space-r11",
+   "달 관측 풍선",
+   "medium"
+  ],
+  [
+   "space-r12",
+   "달의 발자국 사진",
+   "medium"
+  ],
+  [
+   "space-r13",
+   "달에서 코코아 한 잔",
+   "medium"
+  ],
+  [
+   "space-r14",
+   "월면 탐사차와 바위",
+   "medium"
+  ],
+  [
+   "space-r15",
+   "캡슐을 살피는 정비사",
+   "medium"
+  ],
+  [
+   "space-r16",
+   "유리병 속 우주 식물",
+   "medium"
+  ],
+  [
+   "space-r17",
+   "소포를 배달하는 로봇",
+   "medium"
+  ],
+  [
+   "space-r18",
+   "초승달 연을 탄 탐험선",
+   "hard"
+  ],
+  [
+   "space-r19",
+   "외계 친구 구출 작전",
+   "hard"
+  ],
+  [
+   "space-r20",
+   "달 발자국 속 돌 친구들",
+   "hard"
+  ],
+  [
+   "space-r21",
+   "달 바위 사이 해먹",
+   "hard"
+  ],
+  [
+   "space-r22",
+   "달 마을의 축제",
+   "hard"
+  ],
+  [
+   "space-r23",
+   "달 정비소의 하루",
+   "hard"
+  ],
+  [
+   "space-r24",
+   "달 기지의 점심시간",
+   "hard"
+  ],
+  [
+   "space-r25",
+   "혜성을 관찰하는 밤",
+   "hard"
+  ],
+  [
+   "space-r26",
+   "달 기지의 꽃 온실",
+   "hard"
+  ]
+ ],
+ "treats": [
+  [
+   "treats-r01",
+   "딸기 얼음과자",
+   "easy"
+  ],
+  [
+   "treats-r02",
+   "곰돌이 슈크림",
+   "easy"
+  ],
+  [
+   "treats-r03",
+   "체리 젤리",
+   "easy"
+  ],
+  [
+   "treats-r04",
+   "왕 리본 사탕",
+   "easy"
+  ],
+  [
+   "treats-r05",
+   "버터 크루아상",
+   "easy"
+  ],
+  [
+   "treats-r06",
+   "초콜릿에 찍은 딸기",
+   "easy"
+  ],
+  [
+   "treats-r07",
+   "사과 조각 타르트",
+   "easy"
+  ],
+  [
+   "treats-r08",
+   "생강 쿠키 친구",
+   "medium"
+  ],
+  [
+   "treats-r09",
+   "꿀벌의 팬케이크",
+   "medium"
+  ],
+  [
+   "treats-r10",
+   "토끼의 과일 롤케이크",
+   "medium"
+  ],
+  [
+   "treats-r11",
+   "베리 치즈케이크",
+   "medium"
+  ],
+  [
+   "treats-r12",
+   "목도리와 따뜻한 코코아",
+   "medium"
+  ],
+  [
+   "treats-r13",
+   "생쥐의 사탕 상자",
+   "medium"
+  ],
+  [
+   "treats-r14",
+   "여우 쿠키 만들기",
+   "medium"
+  ],
+  [
+   "treats-r15",
+   "바나나 와플",
+   "medium"
+  ],
+  [
+   "treats-r16",
+   "과일 파르페",
+   "medium"
+  ],
+  [
+   "treats-r17",
+   "잼을 곁들인 스콘",
+   "medium"
+  ],
+  [
+   "treats-r18",
+   "고양이의 딸기 케이크 공방",
+   "hard"
+  ],
+  [
+   "treats-r19",
+   "토끼의 아이스크림 자전거",
+   "hard"
+  ],
+  [
+   "treats-r20",
+   "눈 오는 날 찐빵 가게",
+   "hard"
+  ],
+  [
+   "treats-r21",
+   "레서판다의 월병 잔치",
+   "hard"
+  ],
+  [
+   "treats-r22",
+   "고슴도치의 사과 파이 소풍",
+   "hard"
+  ],
+  [
+   "treats-r23",
+   "바닷가 레모네이드 소풍",
+   "hard"
+  ],
+  [
+   "treats-r24",
+   "너구리네 디저트 진열대",
+   "hard"
+  ],
+  [
+   "treats-r25",
+   "꽃시장의 페이스트리 손수레",
+   "hard"
+  ],
+  [
+   "treats-r26",
+   "코알라의 생일 케이크",
+   "hard"
+  ]
+ ]
+};
+
 const asset=p=>globalThis.__SAEK_ASSETS?.[p]||p;
 const $=(q,el=document)=>el.querySelector(q);
 const app=$("#app"), dialog=$("#modal"), toast=$("#toast");
@@ -653,7 +1463,8 @@ const THEMES=[
  ["treats","디저트 가게",["아이스크림 한 컵","딸기 케이크","알록달록 도넛","디저트 파티"]]
 ].map(([id,name,ts])=>({id,name,pages:[
  ...ts.map((title,index)=>({id:id+"-"+(index+1),title,level:index===3?"hard":"easy",theme:id})),
- ...(EXTRA[id]||[]).map(([title,level],i)=>({id:id+"-"+(i+5),title,level,theme:id,approved:APPROVED_ADDITIONS.includes(id+"-"+(i+5))}))
+ ...(EXTRA[id]||[]).map(([title,level],i)=>({id:id+"-"+(i+5),title,level,theme:id,approved:APPROVED_ADDITIONS.includes(id+"-"+(i+5))})),
+ ...(NEW_ART[id]||[]).map(([drawing,title,level])=>({id:drawing,title,level,theme:id}))
  ]}));
 const PAGES=new Map(THEMES.flatMap(t=>t.pages).map(p=>[p.id,p]));
 const PALETTE=[
@@ -736,7 +1547,7 @@ function go(v,k=null,push=true){
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="색칠놀이">색<b>7</b>놀<em>2</em></h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
+  mount('<section class="cover"><div class="cover-card"><div class="cover-title"><h1 aria-label="그리네 그림방">그리네<br>그림방</h1><p>알록달록 색칠놀이</p></div><button type="button" data-action="enter" class="cover-enter">책 열기</button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
@@ -1129,7 +1940,7 @@ async function exportArt(){
    ctx.fillStyle="#405939";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(w.caption,N/2,N+h/2,588);
   }
   const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error("PNG")), "image/png"));
-  const name="색7놀2-"+PAGES.get(w.page).title.replace(/[!/?]/g,"")+".png";
+  const name="그리네 그림방-"+PAGES.get(w.page).title.replace(/[!/?]/g,"")+".png";
   const f=new File([blob],name,{type:"image/png"});
   if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)){
    if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==="AbortError")return;}}
