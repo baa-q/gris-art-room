@@ -1552,7 +1552,7 @@ function go(v,k=null,push=true){
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="shelf">'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" aria-label="'+t.name+'"><img draggable="false" src="'+asset("assets/ui/book-"+t.id+".webp")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot"><div class="shelf">'+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" aria-label="'+t.name+'"><img draggable="false" src="'+("./assets/ui/gris-book-"+t.id+".png")+'" alt=""></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1657,24 +1657,37 @@ function openBook(b,id){
  const first=b.getBoundingClientRect(),src=b.querySelector("img")?.src;
  go("theme",id);
  if(!src||readerReduced.matches||view!=="theme")return;
- const book=$(".open-leaves");if(!book)return;
+ const book=$(".open-leaves"),reader=book?.closest(".reader");if(!reader)return;
  const final=book.getBoundingClientRect(),wide=readerSpread.matches;
- const width=final.width/(wide?2:1),left=final.x+(wide?width:0);
- if(!width||!final.height)return;
- const cover=document.createElement("div");cover.className="fly-cover";cover.setAttribute("aria-hidden","true");
- const im=new Image();im.src=src;im.alt="";cover.append(im);app.append(cover);
- Object.assign(cover.style,{left:left+"px",top:final.y+"px",width:width+"px",height:final.height+"px"});
- const x=first.x-left,y=first.y-final.y,duration=1120;
- const flat="perspective(900px) translate(0,0) scale(1) rotateY(";
- const fx=cover.animate([
-  {transform:"perspective(900px) translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/final.height+") rotateY(0deg)",opacity:1,easing:"cubic-bezier(.22,.62,.31,1)"},
-  {transform:flat+"0deg)",opacity:1,offset:.42},
-  {transform:flat+"0deg)",opacity:1,offset:.50,easing:"cubic-bezier(.38,.08,.69,.98)"},
-  {transform:flat+"-78deg)",opacity:1,offset:.90},
-  {transform:flat+"-104deg)",opacity:0}
- ],{duration,fill:"both"});
- book.animate([{opacity:.12},{opacity:.40,offset:.50},{opacity:1,offset:.94},{opacity:1}],{duration});
- fx.onfinish=fx.oncancel=()=>cover.remove();
+ const pad=13, viewportW=document.documentElement.clientWidth, viewportH=document.documentElement.clientHeight;
+ const width=Math.max(0,Math.min(final.width/(wide?2:1)-10,viewportW-2*pad));
+ const height=Math.max(0,Math.min(final.height-12,viewportH-2*pad));
+ if(!width||!height||!first.width||!first.height)return;
+ const left=Math.max(pad,Math.min(viewportW-width-pad,final.x+(wide?final.width/2:0)+5));
+ const top=Math.max(pad,Math.min(viewportH-height-pad,final.y+6));
+ const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
+ const face=document.createElement("div");face.className="fly-cover-face";
+ const im=new Image();im.src=src;im.alt="";face.append(im);cover.append(face);app.append(cover);
+ reader.classList.add("is-book-arriving");reader.inert=true;
+ Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
+ const x=first.x-left,y=first.y-top;
+ const reveal=()=>{cover.remove();reader.inert=false;reader.classList.remove("is-book-arriving","is-cover-opening");};
+ const grow=cover.animate([
+  {transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/height+")"},
+  {transform:"translate(0,0) scale(1)"}
+ ],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
+ grow.oncancel=reveal;
+ grow.onfinish=()=>{
+  if(!reader.isConnected){reveal();return;}
+  setTimeout(()=>{
+   if(!reader.isConnected){reveal();return;}
+   reader.classList.add("is-cover-opening");
+   book.animate([{opacity:0},{opacity:1,offset:.85},{opacity:1}],{duration:640,fill:"backwards"});
+   const turn=face.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-105deg)"}],
+    {duration:640,easing:"cubic-bezier(.36,.13,.62,1)",fill:"both"});
+   turn.onfinish=turn.oncancel=reveal;
+  },105);
+ };
 }
 readerSpread.addEventListener("change",()=>{if(view==="theme"&&key){const t=THEMES.find(t=>t.id===key);if(t)showReader(t);}});
 app.addEventListener("pointerdown",e=>{if(e.isPrimary&&view==="theme"&&e.target.closest(".book-stage"))readerPointer=[e.pointerId,e.clientX,e.clientY];});
