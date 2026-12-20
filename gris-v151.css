@@ -331,20 +331,6 @@ body:has(.illustrated-room){background:#efd8a0}
  transform:translate(1.4px,clamp(1.4px,.7%,4.5px));background:#f7e6bd;
 }
 .fly-binding{filter:drop-shadow(3px 5px 5px #4c2c1d46)}
-/* Only the volume that was picked is absent from the painted shelf. */
-.painted-shelf .book-vacancy{
- position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);pointer-events:none;
- -webkit-mask:var(--p-outline) center/100% 100% no-repeat;
- mask:var(--p-outline) center/100% 100% no-repeat;
- background:linear-gradient(180deg,#56280f7a 1%,#63301732 58%,#5a28134a 100%),url(./assets/ui/gris-cabinet-grain.webp) center/100% 100% no-repeat;
-}
-@media(orientation:landscape){
- .painted-shelf .book-vacancy{
-  left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);
-  -webkit-mask-image:var(--l-outline);mask-image:var(--l-outline);
- }
-}
-
 /* GRIS SCRAPBOOK: a cloth-bound page with loose drawings, not separate cards. */
 .scrapbook-cover{
  --linen:repeating-linear-gradient(93deg,#eedba519 0 1px,#3f472119 1px 2px,transparent 2px 4px),repeating-linear-gradient(3deg,#f4e4b020 0 1px,transparent 1px 3px);
@@ -434,4 +420,63 @@ body:has(.illustrated-room){background:#efd8a0}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
  .scrapbook-page .gallery-grid .scrapbook-slip{transition:transform .18s ease}
  .scrapbook-page .gallery-grid .scrapbook-slip:hover{transform:translateY(-2px) rotate(0)}
+}
+
+/* Intrinsic painting proportions and a hotspot locked to the same artwork. */
+.gris-intro{background:#ebcf87}
+.gris-intro .gris-intro-art{
+ --art-ratio:.66666667; --art-cap:.705; --art-anchor:.97;
+ --art-w:min(max(100vw,calc(var(--scene-height)*var(--art-ratio))),calc(var(--scene-height)*var(--art-cap)));
+ --art-h:calc(var(--art-w)/var(--art-ratio));
+ width:var(--art-w);height:var(--art-h);top:calc((var(--scene-height) - var(--art-h))*var(--art-anchor));
+}
+.gris-intro-art picture,.gris-intro-art picture img{object-fit:contain}
+@media(max-aspect-ratio:5/8){
+ .gris-intro .gris-intro-art{--art-ratio:.44973262;--art-cap:.65;--art-anchor:.53}
+ .gris-intro-open{left:23.8%;top:76.25%;width:52.3%;height:8.85%}
+}
+@media(min-aspect-ratio:77/100){
+ .gris-intro .gris-intro-art{--art-ratio:1.77683316;--art-cap:1.88;--art-anchor:1}
+ .gris-intro-open{left:39.5%;top:87.15%;width:21%;height:12.05%}
+}
+/* Each transparent volume stands on the same empty, uninterrupted cabinet. */
+.room-scene .painted-shelf .shelf-prop{
+ position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);
+ padding:0;line-height:0;isolation:isolate;
+}
+.room-scene .painted-shelf .shelf-prop picture,.room-scene .painted-shelf .shelf-prop img{
+ display:block;position:absolute;inset:0;width:100%;height:100%;opacity:1;object-fit:fill;pointer-events:none;
+}
+.room-scene .painted-shelf .shelf-prop picture{filter:drop-shadow(0 1.2px 1px #38200d66)}
+.reader .painted-shelf .shelf-prop{pointer-events:none}
+@media(orientation:landscape){
+ .room-scene .painted-shelf .shelf-prop{left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh)}
+}
+
+/* Uniform scale for the shelf plate and every book point on it. */
+.room-scene .painted-shelf{
+ --room-h:min(100dvh,var(--shown-height,100dvh));
+ --room-ratio:1.77683316;
+ --room-w:min(calc(var(--room-h)*var(--room-ratio)),395vw);
+ --plate-h:calc(var(--room-w)/var(--room-ratio));
+ width:var(--room-w);height:var(--plate-h);top:calc((var(--room-h) - var(--plate-h))/2);
+ transform:translateX(-48.92%);
+}
+@media(orientation:landscape){
+ .room-scene .painted-shelf{
+  --room-w:max(100vw,calc(var(--room-h)*var(--room-ratio)));
+  transform:translateX(-50%);
+ }
+}
+.gris-intro .gris-intro-art{--art-cap:.71;--art-anchor:.85}
+@media(max-aspect-ratio:5/8){
+ .gris-intro .gris-intro-art{--art-cap:.65;--art-anchor:.53}
+}
+@media(min-aspect-ratio:71/100){
+ .gris-intro .gris-intro-art{--art-ratio:1.77683316;--art-cap:1.88;--art-anchor:1}
+ .gris-intro-open{left:39.5%;top:87.15%;width:21%;height:12.05%}
+}
+@media(min-aspect-ratio:47/25){
+ .gris-intro .gris-intro-art{--art-ratio:2.35085575;--art-cap:2.77;--art-anchor:.8}
+ .gris-intro-open{left:38.35%;top:82.95%;width:23.1%;height:13.15%}
 }

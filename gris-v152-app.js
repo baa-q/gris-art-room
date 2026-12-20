@@ -1541,12 +1541,16 @@ function page(title,body,more="",back=true,footer=""){
  mount('<section class="page '+more+(scrollable?' fixed-frame':'')+'">'+heading(title,back)+content+controls+'</section>');
 }
 function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
-const paintedShelfHit={"animals":"--px:39.892344%;--py:29.968119%;--pw:9.270335%;--ph:16.578108%;--lx:31.399522%;--ly:27.948990%;--lw:13.157895%;--lh:20.191286%","sea":"--px:49.820574%;--py:30.074389%;--pw:8.612440%;--ph:16.471838%;--lx:45.275120%;--ly:27.842721%;--lw:12.380383%;--lh:20.297556%","space":"--px:38.995215%;--py:49.840595%;--pw:10.287081%;--ph:16.046759%;--lx:58.373206%;--ly:27.736451%;--lw:12.918660%;--lh:20.297556%","dino":"--px:49.342105%;--py:49.946865%;--pw:9.389952%;--ph:15.940489%;--lx:29.784689%;--ly:52.816153%;--lw:13.456938%;--lh:21.572795%","rides":"--px:37.918660%;--py:69.075452%;--pw:11.184211%;--ph:15.834219%;--lx:44.377990%;--ly:52.709883%;--lw:14.114833%;--lh:21.360255%","treats":"--px:49.641148%;--py:69.075452%;--pw:9.449761%;--ph:15.727949%;--lx:59.090909%;--ly:52.709883%;--lw:13.636364%;--lh:21.253985%"};
+const paintedShelfHit={"animals":"--px:39.892344%;--py:32.745628%;--pw:9.270335%;--ph:14.225679%;--lx:31.399522%;--ly:27.948990%;--lw:13.157895%;--lh:20.191286%","sea":"--px:49.820574%;--py:30.499469%;--pw:8.612440%;--ph:16.471838%;--lx:45.275120%;--ly:27.842721%;--lw:12.380383%;--lh:20.297556%","space":"--px:38.995215%;--py:49.734325%;--pw:10.287081%;--ph:16.046759%;--lx:58.373206%;--ly:27.736451%;--lw:12.918660%;--lh:20.297556%","dino":"--px:49.342105%;--py:49.840595%;--pw:9.389952%;--ph:15.940489%;--lx:29.784689%;--ly:52.816153%;--lw:13.456938%;--lh:21.572795%","rides":"--px:37.918660%;--py:68.862912%;--pw:11.184211%;--ph:15.834219%;--lx:44.377990%;--ly:52.709883%;--lw:14.114833%;--lh:21.360255%","treats":"--px:49.641148%;--py:68.969182%;--pw:9.449761%;--ph:15.727949%;--lx:59.090909%;--ly:52.709883%;--lw:13.636364%;--lh:21.253985%"};
 
-function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-one-l.webp"><img src="./assets/ui/gris-shelf-one-p.webp" alt="" draggable="false"></picture>';}
+function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-empty-l.webp"><img src="./assets/ui/gris-shelf-empty-p.webp" alt="" draggable="false"></picture>';}
+function shelfBookPicture(id){
+ const portrait=id==="animals"?"gris-shelf-bound-l-animals.png":"gris-shelf-bound-p-"+id+".png";
+ return '<picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-bound-l-'+id+'.png"><img draggable="false" decoding="async" src="./assets/ui/'+portrait+'" alt=""></picture>';
+}
 function readerRoom(id){
- const vacancy=paintedShelfHit[id]?'<i class="book-vacancy" style="'+paintedShelfHit[id]+';--p-outline:url(./assets/ui/gris-shelf-book-p-'+id+'.png);--l-outline:url(./assets/ui/gris-shelf-book-l-'+id+'.png)"></i>':"";
- return '<div class="room-scene" aria-hidden="true"><div class="room-focus"><div class="painted-shelf">'+paintedShelfScene()+vacancy+'</div></div></div>';
+ const books=THEMES.filter(t=>t.id!==id).map(t=>'<i class="shelf-prop" style="'+paintedShelfHit[t.id]+'" data-shelf-prop="'+t.id+'">'+shelfBookPicture(t.id)+'</i>').join("");
+ return '<div class="room-scene" aria-hidden="true"><div class="room-focus"><div class="painted-shelf">'+paintedShelfScene()+books+'</div></div></div>';
 }
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
@@ -1554,12 +1558,12 @@ function go(v,k=null,push=true){
  if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
-  mount('<section class="gris-intro" aria-label="그리네 그림방">'+'<div class="gris-intro-art"><picture><source media="(max-aspect-ratio:11/20)" srcset="./assets/ui/gris-start-one-tall.webp"><source media="(min-aspect-ratio:77/100)" srcset="./assets/ui/gris-start-one-wide.webp"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"></picture><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
+  mount('<section class="gris-intro" aria-label="그리네 그림방">'+'<div class="gris-intro-art"><picture><source media="(max-aspect-ratio:5/8)" srcset="./assets/ui/gris-start-one-tall.webp"><source media="(min-aspect-ratio: 47/25)" srcset="./assets/ui/gris-start-one-panorama.webp"><source media="(min-aspect-ratio: 71/100)" srcset="./assets/ui/gris-start-one-wide.webp"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"></picture><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
  }
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-bound-l-'+t.id+'.png"><img draggable="false" decoding="async" src="./assets/ui/gris-shelf-bound-p-'+t.id+'.png" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book shelf-prop" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'">' + shelfBookPicture(t.id) + '</button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1705,7 +1709,7 @@ async function openBook(b,id){
  const leaf=pages[wide?1:0]||pages[0];if(!leaf)return;
  const final=leaf.getBoundingClientRect(),{width,height,left,top}=final;
  if(!width||!height||!first.width||!first.height)return;
- const orientation=src.includes("gris-shelf-bound-l-")?"landscape":"portrait";
+ const orientation=id==="animals"||wide?"landscape":"portrait";
  const ownArt=frontalCoverMatrix(shelfCoverQuads[id]?.[orientation],width,height);
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
  const face=document.createElement("div");face.className="fly-cover-face from-shelf";
