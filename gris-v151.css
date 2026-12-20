@@ -480,3 +480,50 @@ body:has(.illustrated-room){background:#efd8a0}
  .gris-intro .gris-intro-art{--art-ratio:2.35085575;--art-cap:2.77;--art-anchor:.8}
  .gris-intro-open{left:38.35%;top:82.95%;width:23.1%;height:13.15%}
 }
+
+/* Painted footer controls share the original gallery row. Cabinet framing stays unchanged. */
+.shelf-volumes { position:absolute; inset:0; pointer-events:none }
+.shelf-volumes > button { pointer-events:auto }
+.shelf-bottom {
+ grid-row:3; position:relative; z-index:3; min-width:0;
+ display:flex; justify-content:center; align-items:center; justify-self:center;
+ box-sizing:border-box; width:min(100%,608px); gap:clamp(8px,3vw,25px);
+ padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
+}
+.home.illustrated-room .shelf-bottom .gallery-link {
+ min-height:44px; height:44px; width:auto; max-width:none; margin:0; padding:0;
+ flex:0 0 auto; font-size:clamp(15px,4.7vw,23px); gap:2px;
+}
+.shelf-bottom .gallery-link img { height:clamp(26px,7.4vw,40px) }
+.shelf-bottom .gallery-link span { width:clamp(78px,22vw,119px); padding-inline:5px }
+.shelf-pager {
+ display:flex; justify-content:flex-end; align-items:center; gap:clamp(2px,1.2vw,9px);
+ color:#4c3929; font:clamp(14px,4vw,21px)/1 Jua,Gowun,sans-serif;
+}
+.shelf-pager > button { appearance:none; cursor:pointer; touch-action:manipulation; margin:0; color:inherit; font:inherit; white-space:nowrap }
+.shelf-pager button:focus-visible,.shelf-bottom .gallery-link:focus-visible {outline:2px solid #48613d;outline-offset:2px}
+.shelf-more-plaque {
+ --cap:17px; --edge:8px;
+ display:inline-flex; align-items:center; justify-content:center; gap:3px;
+ height:44px; padding:0 1px 2px; background:none; box-shadow:none; border:solid transparent; border-width:0 var(--cap);
+ border-image:var(--storybook-wood) 42 123 fill / var(--edge) var(--cap) stretch;
+ filter:drop-shadow(0 2px 1px #59361560); min-width:0;
+}
+.shelf-more-plaque svg { flex:none; width:clamp(12px,3.3vw,17px); height:auto }
+.shelf-wood-arrow {
+ display:inline-flex; justify-content:center; align-items:center; gap:2px;
+ min-width:44px; min-height:44px; padding:0 1px; border:0; background:none; box-shadow:none;
+ text-shadow:0 0 4px #fff0be,0 0 4px #fff0be,0 1px 3px #fff0be;
+}
+.shelf-wood-arrow i { display:block; width:clamp(23px,6.7vw,33px); aspect-ratio:1; background:var(--storybook-back) center/contain no-repeat;filter:drop-shadow(0 1px 1px #60422377) }
+.shelf-wood-arrow[data-key="1"] i { order:2; transform:scaleX(-1) }
+.shelf-pager output {
+ display:grid; place-items:center; white-space:nowrap; height:35px; min-width:37px; padding:0 5px;
+ background:var(--storybook-paper) center/100% 100% no-repeat;
+ font-size:clamp(13px,3.7vw,19px);
+}
+.shelf-pager button:active {translate:0 1px}
+.shelf-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(orientation:landscape) {
+ .shelf-bottom {gap:clamp(20px,8vw,85px)}
+}

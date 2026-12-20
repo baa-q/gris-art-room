@@ -1548,14 +1548,69 @@ function shelfBookPicture(id){
  const portrait=id==="animals"?"gris-shelf-bound-l-animals.png":"gris-shelf-bound-p-"+id+".png";
  return '<picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-bound-l-'+id+'.png"><img draggable="false" decoding="async" src="./assets/ui/'+portrait+'" alt=""></picture>';
 }
+const BOOKS_PER_SHELF=6;
+const shelfEscape=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+const shelfSpots=Object.values(paintedShelfHit);
+let shelfPage=0;
+function shelfPageCount(){return Math.max(1,Math.ceil(THEMES.length/BOOKS_PER_SHELF));}
+function shelfEntries(p){
+ return THEMES.slice(p*BOOKS_PER_SHELF,(p+1)*BOOKS_PER_SHELF);
+}
+function shelfBookProps(entries,picked=null){
+ return entries.map((t,i)=>{
+  const spot=shelfSpots[i],art=shelfBookPicture(t.id);
+  if(picked!==null){
+   return t.id===picked?'':'<i class="shelf-prop" style="'+spot+'" data-shelf-prop="'+t.id+'">'+art+'</i>';
+  }
+  const locked=false;
+  const lock=locked?'<span class="book-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>잠긴 책</span>':'';
+  return '<button type="button" class="book shelf-prop'+(locked?' is-locked':'')+'" data-action="'+(locked?'locked-book':'theme')+'" data-key="'+shelfEscape(t.id)+'" style="'+spot+'" aria-label="'+shelfEscape(t.name)+(locked?' (잠긴 책)':'')+'">'+art+lock+'</button>';
+ }).join("");
+}
 function readerRoom(id){
- const books=THEMES.filter(t=>t.id!==id).map(t=>'<i class="shelf-prop" style="'+paintedShelfHit[t.id]+'" data-shelf-prop="'+t.id+'">'+shelfBookPicture(t.id)+'</i>').join("");
+ const i=THEMES.findIndex(t=>t.id===id);
+ const books=shelfBookProps(shelfEntries(i<0?shelfPage:Math.floor(i/BOOKS_PER_SHELF)),id);
  return '<div class="room-scene" aria-hidden="true"><div class="room-focus"><div class="painted-shelf">'+paintedShelfScene()+books+'</div></div></div>';
+}
+function shelfPager(){
+ const total=shelfPageCount();
+ if(total===1)return "";
+ if(shelfPage===0){
+  const more=THEMES.length-BOOKS_PER_SHELF;
+  return '<button type="button" class="shelf-more-plaque" data-action="shelf-turn" data-key="1"><span>책 '+more+'권 더 보기</span><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="m7 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+ }
+ const turn=(d,word)=>'<button type="button" class="shelf-wood-arrow" data-action="shelf-turn" data-key="'+d+'" aria-label="'+word+' 책장"><i aria-hidden="true"></i><span>'+word+'</span></button>';
+ return turn(-1,"이전")+'<output aria-label="책장 '+(shelfPage+1)+' / '+total+'">'+(shelfPage+1)+' / '+total+'</output>'+(shelfPage+1<total?turn(1,"다음"):'');
+}
+function showShelf(){
+ shelfPage=Math.min(Math.max(shelfPage,0),shelfPageCount()-1);
+ const gallery='<button type="button" class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>';
+ const footer=shelfPageCount()>1?'<div class="shelf-bottom">'+gallery+'<nav class="shelf-pager" aria-label="책장 이동">'+shelfPager()+'</nav><span class="shelf-sr" role="status"></span></div>':gallery;
+ const shelf='<div class="home-shelf-slot room-scene"><div class="painted-shelf">'+paintedShelfScene()+'<div class="shelf-volumes">'+shelfBookProps(shelfEntries(shelfPage))+'</div></div></div>';
+ page("무슨 그림을 칠할까?",shelf+footer,"home illustrated-room",false);
+}
+function turnShelf(step,keyboard){
+ if(view!=="shelf"||(step!==1&&step!==-1))return;
+ const dest=shelfPage+step;
+ if(dest<0||dest>=shelfPageCount())return;
+ const group=$(".shelf-volumes"),nav=$(".shelf-pager");
+ if(!group||!nav)return;
+ shelfPage=dest;
+ history.replaceState({...history.state,shelfPage},"");
+ group.innerHTML=shelfBookProps(shelfEntries(shelfPage));
+ nav.innerHTML=shelfPager();
+ const status=$(".shelf-sr");
+ if(status)status.textContent="책장 "+(shelfPage+1)+" / "+shelfPageCount();
+ if(keyboard)(nav.querySelector('[data-key="'+step+'"]')||nav.querySelector("button"))?.focus({preventScroll:true});
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  group.getAnimations().forEach(a=>a.cancel());
+  group.animate([{opacity:.22,transform:"translateX("+(step*13)+"px)"},{opacity:1,transform:"translateX(0)"}],{duration:280,easing:"cubic-bezier(.22,.63,.29,1)"});
+ }
 }
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
- if(push)history.pushState({v,k},"","#"+v+(k?"/"+encodeURIComponent(k):""));
+ if(push)history.pushState({v,k,shelfPage},"","#"+v+(k?"/"+encodeURIComponent(k):""));
  if(v==="intro"){
   if(entered)music.pause();
   mount('<section class="gris-intro" aria-label="그리네 그림방">'+'<div class="gris-intro-art"><picture><source media="(max-aspect-ratio:5/8)" srcset="./assets/ui/gris-start-one-tall.webp"><source media="(min-aspect-ratio: 47/25)" srcset="./assets/ui/gris-start-one-panorama.webp"><source media="(min-aspect-ratio: 71/100)" srcset="./assets/ui/gris-start-one-wide.webp"><img src="./assets/ui/gris-art-room-gaegu.png" alt="그리네 그림방. 책을 꺼내는 곰돌이 그리와 책장, 이젤과 팔레트." width="1024" height="1536" fetchpriority="high"></picture><button type="button" data-action="enter" class="gris-intro-open" aria-label="책 고르기"></button></div></section>');return;
@@ -1563,7 +1618,7 @@ function go(v,k=null,push=true){
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book shelf-prop" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'">' + shelfBookPicture(t.id) + '</button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
+  showShelf();
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1767,6 +1822,7 @@ function back(){
 function action(e){
  const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
  const a=b.dataset.action,k=b.dataset.key;
+ if(a==="shelf-turn"){turnShelf(Number(k),e.detail===0);return;}
  if(a==="enter"){entered=true;go("shelf");dbReady.then(()=>{if(!db)tell("이 브라우저에서는 이번에 연 동안만 저장돼요.");});}
  if(a==="sound")setMute();if(a==="back")back();
  if(a==="theme"){openBook(b,k);}
@@ -1815,7 +1871,7 @@ for(const type of ["touchstart","touchmove","gesturestart","gesturechange"]){
  document.addEventListener(type,blockPinch,{passive:false});
 }
 dialog.addEventListener("close",()=>modalCallback=null);
-window.addEventListener("popstate",e=>go(e.state?.v||"intro",e.state?.k||null,false));
+window.addEventListener("popstate",e=>{if(Number.isInteger(e.state?.shelfPage))shelfPage=e.state.shelfPage;go(e.state?.v||"intro",e.state?.k||null,false);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)music.pause();else if(entered&&view!=="intro"&&!muted&&track)playMusic(track);});
 function canvas(w=N,h=N){const c=document.createElement("canvas");c.width=w;c.height=h;return c;}
 function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
