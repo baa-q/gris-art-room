@@ -304,3 +304,134 @@ body:has(.illustrated-room){background:#efd8a0}
 }
 /* During reading, blur a full copy of the same single scene. */
 .reader .room-scene{height:min(100dvh,var(--shown-height,100dvh))}
+
+/* The front, cloth back and paper are one projected assembly while the book lifts. */
+.fly-cover-face.from-shelf .fly-binding{
+ position:absolute;inset:0;transform-origin:0 0;isolation:isolate;
+}
+.fly-cover-face.from-shelf .fly-binding img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3}
+.fly-binding-depth{position:absolute;inset:0;pointer-events:none;isolation:isolate;opacity:0}
+.fly-binding-depth > i{
+ position:absolute;display:block;
+ -webkit-mask:var(--cover-mask) center/100% 100% no-repeat;
+ mask:var(--cover-mask) center/100% 100% no-repeat;
+}
+.fly-binding-depth .fly-cloth{
+ inset:0 0 0 0;
+ transform:translate(1px,clamp(2.5px,1.35%,8px));
+ background:linear-gradient(175deg,#784d31,#604326 88%,#5b3d2b);
+}
+.fly-binding-depth .fly-paper{
+ inset:0 0 0 3.2%;
+ transform:translate(1.6px,clamp(1.9px,1.03%,6px));
+ background:repeating-linear-gradient(180deg,#f6ead0 0 1.25px,#d3b689 1.25px 1.85px);
+}
+.fly-binding-depth .fly-paper-light{
+ inset:0 0 0 4.2%;
+ transform:translate(1.4px,clamp(1.4px,.7%,4.5px));background:#f7e6bd;
+}
+.fly-binding{filter:drop-shadow(3px 5px 5px #4c2c1d46)}
+/* Only the volume that was picked is absent from the painted shelf. */
+.painted-shelf .book-vacancy{
+ position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);pointer-events:none;
+ -webkit-mask:var(--p-outline) center/100% 100% no-repeat;
+ mask:var(--p-outline) center/100% 100% no-repeat;
+ background:linear-gradient(180deg,#56280f7a 1%,#63301732 58%,#5a28134a 100%),url(./assets/ui/gris-cabinet-grain.webp) center/100% 100% no-repeat;
+}
+@media(orientation:landscape){
+ .painted-shelf .book-vacancy{
+  left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);
+  -webkit-mask-image:var(--l-outline);mask-image:var(--l-outline);
+ }
+}
+
+/* GRIS SCRAPBOOK: a cloth-bound page with loose drawings, not separate cards. */
+.scrapbook-cover{
+ --linen:repeating-linear-gradient(93deg,#eedba519 0 1px,#3f472119 1px 2px,transparent 2px 4px),repeating-linear-gradient(3deg,#f4e4b020 0 1px,transparent 1px 3px);
+ position:relative;width:min(100%,815px);margin:6px auto 13px;
+ padding:clamp(9px,2.8vw,22px) clamp(10px,2.8vw,24px) clamp(13px,3.2vw,28px) clamp(18px,4.4vw,36px);
+ border-radius:8px 17px 18px 11px / 12px 12px 15px 16px;
+ background:var(--linen),linear-gradient(115deg,#70754c 2%,#818357 64%,#6d754d 100%);
+ box-shadow:inset 2px 0 3px #45492183,inset -2px -3px 2px #38422158,1px 5px 5px #4b3c293c;
+}
+.scrapbook-cover::before{
+ content:"";position:absolute;inset:13px auto 16px 7px;width:4px;border-left:1px dashed #c6bf8b9c;border-right:1px solid #5053337a;transform:rotate(.18deg);pointer-events:none;
+}
+.scrapbook-page{
+ position:relative;isolation:isolate;padding:clamp(24px,5vw,43px) clamp(14px,5.4vw,43px);
+ min-width:0;border-radius:4px 9px 9px 3px / 5px 4px 12px 5px;
+ background:#f7e8c4;
+ box-shadow:2px 3px 0 #d4bb8a,3px 5px 0 #e9d4a6,4px 7px 2px #383a2952;
+}
+.scrapbook-page::before,.scrapbook-slip::before,.scrapbook-detail::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 64% 22%,#fff9e2c9,transparent 65%),radial-gradient(ellipse at 7% 13%,#a7742218,transparent 46%),repeating-linear-gradient(94deg,#b4833611 0 1px,transparent 1px 4px),linear-gradient(109deg,#d8bc853b,transparent 13%,#ffefcc35 72%,#bb875327);
+ border-radius:inherit;
+}
+.scrapbook-page::before{clip-path:polygon(0 0,100% 0,100% 97%,98% 98%,96% 97.6%,94% 99%,91% 98.6%,89% 100%,0 100%)}
+.gallery-list .scrapbook-page .gallery-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:0;gap:clamp(20px,4.2vw,43px) clamp(11px,3.8vw,32px);
+}
+.gallery-list .scrapbook-page .gallery-grid[aria-busy=true]{min-height:145px}
+.scrapbook-page .gallery-grid .scrapbook-slip,.work-detail .drawing-view.scrapbook-detail{
+ position:relative;isolation:isolate;overflow:visible;background:#fffae9;color:#463626;
+ border:0;border-radius:3px 2px 4px 3px / 2px 5px 2px 3px;
+ box-shadow:1px 2px 2px #6145203d,1px 5px 7px #61452025;
+}
+.scrapbook-page .gallery-grid .scrapbook-slip{
+ width:100%;padding:clamp(5px,1.45vw,12px);--lean:-1deg;--tape:#a8ad68b5;transform:rotate(var(--lean));min-width:0;
+}
+.scrapbook-page .gallery-grid .scrapbook-slip:nth-child(even){--lean:1.1deg;--tape:#cc9f527d}
+.scrapbook-page .gallery-grid .scrapbook-slip:nth-child(4n+3){--lean:.6deg;--tape:#b77c648f}
+.scrapbook-page .gallery-grid .scrapbook-slip:focus-visible{outline:2px solid #445633;outline-offset:4px}
+.scrapbook-art{position:relative;display:block;width:100%;min-width:0}
+.scrapbook-art::after,.scrapbook-mount i{
+ content:"";position:absolute;pointer-events:none;
+ background:repeating-linear-gradient(115deg,#fff7d733 0 2px,transparent 2px 6px),var(--tape,#a6ad6cb5);
+ clip-path:polygon(0 8%,7% 9%,14% 0,22% 5%,100% 0,96% 26%,100% 43%,94% 64%,100% 80%,97% 95%,41% 100%,15% 95%,0 100%,3% 78%,0 62%,4% 47%,0 29%);
+}
+.scrapbook-art::after{z-index:1;top:0;left:50%;width:clamp(39px,39%,104px);height:clamp(13px,3vw,24px);transform:translate(-50%,-62%) rotate(-5deg)}
+.scrapbook-slip:nth-child(even) .scrapbook-art::after{transform:translate(-50%,-62%) rotate(7deg)}
+.gallery-list .scrapbook-slip .work-thumb{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:0;background:#fffdf4}
+.gallery-list .scrapbook-slip .work-caption{
+ width:100%;font:clamp(19px,4.6vw,30px)/1.07 Gamja,Gowun,sans-serif;
+ margin:4px 0 0;padding:3px 2px 1px;white-space:normal;overflow-wrap:anywhere;text-align:center;color:#526044;
+}
+.scrapbook-empty{display:grid;justify-items:center;align-items:center;gap:clamp(10px,2.6vh,24px);text-align:center;padding:clamp(18px,4vh,36px) 0 9px}
+.scrapbook-empty p{margin:0;font:clamp(25px,6.9vw,39px)/1.05 Gamja,Gowun,sans-serif;color:#4a3827;word-break:keep-all}
+.scrapbook-mount{
+ position:relative;width:min(79%,295px);aspect-ratio:1.32;transform:rotate(-2deg);
+ background:linear-gradient(124deg,#fff8df80,#d7b77916);
+ box-shadow:inset 0 0 12px #9d70341d,0 0 0 1px #b6945b5e;
+}
+.scrapbook-mount i{width:22%;height:14%;--tape:#a0a6619e}
+.scrapbook-mount i:nth-child(1){left:-6%;top:-1%;transform:rotate(-39deg)}
+.scrapbook-mount i:nth-child(2){right:-6%;top:-1%;transform:rotate(39deg)}
+.scrapbook-mount i:nth-child(3){left:-6%;bottom:-1%;transform:rotate(39deg)}
+.scrapbook-mount i:nth-child(4){right:-6%;bottom:-1%;transform:rotate(-39deg)}
+.scrapbook-empty button.wood{
+ --cap:23px;--edge:9px;background:none;border:solid transparent;border-width:0 var(--cap);
+ border-image:var(--storybook-wood) 42 123 fill / var(--edge) var(--cap) stretch;
+ border-radius:0;box-shadow:none;padding:5px 5px 6px;min-height:44px;white-space:nowrap;
+ font:clamp(19px,4.8vw,25px)/1.1 Jua,Gowun,sans-serif;color:#462e1b;filter:drop-shadow(0 2px 1px #60442955)
+}
+.work-detail .drawing-view.scrapbook-detail{
+ --caption-room:31px;margin:10px auto 9px;padding:clamp(6px,1.7vh,14px);
+}
+.work-detail .drawing-view.scrapbook-detail:has(.art-caption:not([hidden])){--caption-room:69px}
+.work-detail .scrapbook-detail .art-caption{padding:4px 4px 1px;color:#526044}
+@media (orientation:landscape) and (min-width:600px){
+ .gallery-list .scrapbook-page .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .scrapbook-cover{width:min(100%,660px);margin-top:2px;padding:6px 9px 12px 20px}
+ .scrapbook-page{padding:19px 22px 16px}
+ .scrapbook-empty{padding:0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.22fr);gap:4px 17px;grid-template-rows:1fr 1fr}
+ .scrapbook-mount{grid-row:span 2;width:min(83%,180px,40svh)}
+ .scrapbook-empty p{align-self:end;font-size:clamp(22px,7svh,32px)}
+ .scrapbook-empty button.wood{align-self:start}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+ .scrapbook-page .gallery-grid .scrapbook-slip{transition:transform .18s ease}
+ .scrapbook-page .gallery-grid .scrapbook-slip:hover{transform:translateY(-2px) rotate(0)}
+}

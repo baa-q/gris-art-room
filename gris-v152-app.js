@@ -1544,7 +1544,10 @@ function resetDialog(){if(dialog.open) dialog.close(); modalCallback=null;}
 const paintedShelfHit={"animals":"--px:39.892344%;--py:29.968119%;--pw:9.270335%;--ph:16.578108%;--lx:31.399522%;--ly:27.948990%;--lw:13.157895%;--lh:20.191286%","sea":"--px:49.820574%;--py:30.074389%;--pw:8.612440%;--ph:16.471838%;--lx:45.275120%;--ly:27.842721%;--lw:12.380383%;--lh:20.297556%","space":"--px:38.995215%;--py:49.840595%;--pw:10.287081%;--ph:16.046759%;--lx:58.373206%;--ly:27.736451%;--lw:12.918660%;--lh:20.297556%","dino":"--px:49.342105%;--py:49.946865%;--pw:9.389952%;--ph:15.940489%;--lx:29.784689%;--ly:52.816153%;--lw:13.456938%;--lh:21.572795%","rides":"--px:37.918660%;--py:69.075452%;--pw:11.184211%;--ph:15.834219%;--lx:44.377990%;--ly:52.709883%;--lw:14.114833%;--lh:21.360255%","treats":"--px:49.641148%;--py:69.075452%;--pw:9.449761%;--ph:15.727949%;--lx:59.090909%;--ly:52.709883%;--lw:13.636364%;--lh:21.253985%"};
 
 function paintedShelfScene(){return '<picture class="painted-shelf-scene" aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-one-l.webp"><img src="./assets/ui/gris-shelf-one-p.webp" alt="" draggable="false"></picture>';}
-function readerRoom(){return '<div class="room-scene" aria-hidden="true"><div class="room-focus">'+'<div class="painted-shelf">'+paintedShelfScene()+'</div></div></div>';}
+function readerRoom(id){
+ const vacancy=paintedShelfHit[id]?'<i class="book-vacancy" style="'+paintedShelfHit[id]+';--p-outline:url(./assets/ui/gris-shelf-book-p-'+id+'.png);--l-outline:url(./assets/ui/gris-shelf-book-l-'+id+'.png)"></i>':"";
+ return '<div class="room-scene" aria-hidden="true"><div class="room-focus"><div class="painted-shelf">'+paintedShelfScene()+vacancy+'</div></div></div>';
+}
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
@@ -1556,7 +1559,7 @@ function go(v,k=null,push=true){
  if(!entered){entered=true;}
  playMusic(v==="paint"?PAGES.get(k)?.theme||"home":"home");
  if(v==="shelf"){
-  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-book-l-'+t.id+'.png"><img draggable="false" decoding="async" src="./assets/ui/gris-shelf-book-p-'+t.id+'.png" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
+  page("무슨 그림을 칠할까?",'<div class="home-shelf-slot room-scene">'+'<div class="painted-shelf">'+paintedShelfScene()+''+THEMES.map(t=>'<button class="book" data-action="theme" data-key="'+t.id+'" style="'+paintedShelfHit[t.id]+'" aria-label="'+t.name+'"><picture aria-hidden="true"><source media="(orientation: landscape)" srcset="./assets/ui/gris-shelf-bound-l-'+t.id+'.png"><img draggable="false" decoding="async" src="./assets/ui/gris-shelf-bound-p-'+t.id+'.png" alt=""></picture></button>').join("")+'</div></div><button class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>',"home illustrated-room",false);
  }else if(v==="theme"){
   const t=THEMES.find(t=>t.id===k);if(!t){go("shelf",null,false);return;}
   showReader(t);
@@ -1636,7 +1639,7 @@ function showReader(theme){
  const pages=list.slice(i,i+step).map(readerLeaf).join("")+(step===2&&i+1>=n?'<div class="leaf-page is-idle" aria-hidden="true"></div>':"");
  const pageNum=step===2&&i+1<n?(i+1)+"–"+(i+2):i+1;
  const levels='<nav class="reader-levels" aria-label="난이도">'+LEVELS.filter(([level])=>readerPages(theme,level).length).map(([level,label])=>'<button type="button" data-action="reader-level" data-key="'+level+'" aria-pressed="'+(level===levelOf(theme))+'">'+label+'</button>').join("")+'</nav>';
- page(theme.name,readerRoom()+'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader in-painted-room");
+ page(theme.name,readerRoom(theme.id)+'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader in-painted-room");
  document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(refreshReaderDraft);
 }
 function turnReader(dir,retainFocus=false){
@@ -1702,16 +1705,23 @@ async function openBook(b,id){
  const leaf=pages[wide?1:0]||pages[0];if(!leaf)return;
  const final=leaf.getBoundingClientRect(),{width,height,left,top}=final;
  if(!width||!height||!first.width||!first.height)return;
- const orientation=src.includes("gris-shelf-book-l-")?"landscape":"portrait";
+ const orientation=src.includes("gris-shelf-bound-l-")?"landscape":"portrait";
  const ownArt=frontalCoverMatrix(shelfCoverQuads[id]?.[orientation],width,height);
  const cover=document.createElement("div");cover.className="fly-cover";cover.dataset.key=id;cover.setAttribute("aria-hidden","true");
  const face=document.createElement("div");face.className="fly-cover-face from-shelf";
- const im=new Image();im.src=src;im.alt="";face.append(im);cover.append(face);app.append(cover);
+ const binding=document.createElement("div");binding.className="fly-binding";
+ const depth=document.createElement("span");depth.className="fly-binding-depth";
+ depth.style.setProperty("--cover-mask","url("+JSON.stringify(src)+")");
+ depth.innerHTML='<i class="fly-cloth"></i><i class="fly-paper"></i><i class="fly-paper-light"></i>';
+ const im=new Image();im.src=src;im.alt="";binding.append(depth,im);face.append(binding);cover.append(face);app.append(cover);
+ // Reveal the page block during the lift, not when the book lands.
+ depth.animate([{opacity:0,transform:"translate(0,-1px)"},{opacity:.20,transform:"translate(0,-.7px)",offset:.18},{opacity:.70,transform:"translate(0,-.15px)",offset:.56},{opacity:.92,transform:"translate(0,0)"}],
+  {duration:510,easing:"linear",fill:"both"});
  reader.classList.add("is-book-arriving");reader.inert=true;
  Object.assign(cover.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
  const x=first.x-left,y=first.y-top;
  const reveal=()=>{cover.remove();reader.inert=false;reader.classList.remove("is-book-arriving","is-cover-opening");};
- const straighten=im.animate([{transform:"none"},{transform:ownArt}],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
+ const straighten=binding.animate([{transform:"none"},{transform:ownArt}],{duration:510,easing:"cubic-bezier(.22,.62,.31,1)",fill:"both"});
  const grow=cover.animate([
   {transform:"translate("+x+"px,"+y+"px) scale("+first.width/width+","+first.height/height+")"},
   {transform:"translate(0,0) scale(1)"}
@@ -1719,7 +1729,7 @@ async function openBook(b,id){
  grow.oncancel=reveal;
  grow.onfinish=()=>{
   if(!reader.isConnected){reveal();return;}
-  im.style.transform=ownArt;straighten.cancel();cover.dataset.phase="straight";
+  binding.style.transform=ownArt;straighten.cancel();cover.dataset.phase="straight";
   setTimeout(()=>{
    if(!reader.isConnected){reveal();return;}
    reader.classList.add("is-cover-opening");
@@ -1952,16 +1962,17 @@ function openSave(){
 }
 let shownWork=null; const thumbs=new Map();
 function showGallery(serial){
- page("내 그림책",'<div class="gallery-grid" aria-busy="true"></div>',"gallery-list");
+ page("내 그림책",'<div class="scrapbook-cover"><div class="scrapbook-page"><div class="gallery-grid" aria-busy="true"></div></div></div>',"gallery-list");
  io("works","getAll").then(list=>{
   if(serial!==visit)return;
   const grid=$(".gallery-grid");grid.removeAttribute("aria-busy");
   list.sort((a,b)=>b.created-a.created);
-  if(!list.length){grid.outerHTML='<div class="empty"><p>아직 담은 그림이 없어요.</p><button class="wood" data-action="shelf">그림 고르기</button></div>';return;}
+  if(!list.some(w=>PAGES.has(w.page))){grid.outerHTML='<div class="scrapbook-empty"><div class="scrapbook-mount" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>아직 담은 그림이 없어요.</p><button class="wood" data-action="shelf">그림 고르기</button></div>';return;}
   for(const w of list){
    const p=PAGES.get(w.page);if(!p)continue;
-   const el=document.createElement("button");el.className="tile";el.dataset.action="work";el.dataset.key=w.id;el.setAttribute("aria-label",w.caption||p.title);
-   const img=new Image();img.alt="";img.className="work-thumb";el.append(img);
+   const el=document.createElement("button");el.className="tile scrapbook-slip";el.dataset.action="work";el.dataset.key=w.id;el.setAttribute("aria-label",w.caption||p.title);
+   const img=new Image();img.alt="";img.className="work-thumb";img.decoding="async";
+   const mount=document.createElement("span");mount.className="scrapbook-art";mount.append(img);el.append(mount);
    if(w.caption){const c=document.createElement("span");c.className="work-caption";c.textContent=w.caption;el.append(c);}
    grid.append(el);
    const cache=thumbs.get(w.id);
@@ -1972,7 +1983,7 @@ function showGallery(serial){
 }
 function showWork(id,serial){
  shownWork=null;
- page("내 그림책",'<div class="drawing-view"><div class="work-art"></div><p class="art-caption" hidden></p></div>',"work-detail",true,'<div class="detail-controls"><button class="wood" data-action="edit-text" disabled>글씨 수정</button><button class="wood" data-action="export" disabled>기기에 저장</button></div><button class="delete-link" data-action="delete" disabled>그림 삭제</button>');
+ page("내 그림책",'<div class="drawing-view scrapbook-detail"><div class="work-art scrapbook-art"></div><p class="art-caption" hidden></p></div>',"work-detail",true,'<div class="detail-controls"><button class="wood" data-action="edit-text" disabled>글씨 수정</button><button class="wood" data-action="export" disabled>기기에 저장</button></div><button class="delete-link" data-action="delete" disabled>그림 삭제</button>');
  io("works","get",id).then(async w=>{
   if(serial!==visit)return;if(!w||!PAGES.has(w.page)){go("gallery",null,false);return;}
   const s=await scene(w.page);if(serial!==visit)return;shownWork={w,s};
