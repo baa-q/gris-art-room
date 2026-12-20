@@ -566,3 +566,8 @@ dialog:has(.gri-help-sheet){width:min(440px,calc(100% - 28px));max-height:calc(1
  .shelf-bottom .gallery-link span,.shelf-pager output{--leaf-cap:11px;--leaf-gap:4px}
  .shelf-more-plaque{--cap:12px}
 }
+
+/* Moving ink and resting ink share the same sizing and paper margins. */
+.timed-leaf .turn-sheet .leaf-page::before,.timed-leaf .turn-sheet .crease,.timed-leaf .turn-sheet .fold{display:none}
+.timed-leaf .turn-sheet .leaf-page{border-radius:inherit}
+.timed-leaf[data-direction="-1"] .turn-sheet-back{background:linear-gradient(270deg,#f0e0c2,#fffaf0 22%,#fffaf0 83%,#f8edd7)}

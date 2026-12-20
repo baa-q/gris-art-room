@@ -1697,14 +1697,14 @@ function addPaintLayer(ink,src){
  const image=new Image();image.className="leaf-paint";image.alt="";image.draggable=false;
  image.dataset.currentDraft="true";image.src=src;ink.before(image);
 }
-function refreshReaderDraft(img){
+function refreshReaderDraft(img,preparing=false){
  const id=img.closest("[data-key]").dataset.key;
- paintingDraft(id).then(async ops=>{
-  if(!ops.length||!img.isConnected||view!=="theme")return;
+ return paintingDraft(id).then(async ops=>{
+  if(!ops.length||(!preparing&&!img.isConnected)||view!=="theme")return;
   let cached=readerDraftPictures.get(id);
   if(cached?.ops!==ops){
    const picture=await scene(id);
-   if(liveDraftOps.get(id)!==ops||!img.isConnected||view!=="theme")return;
+   if(liveDraftOps.get(id)!==ops||(!preparing&&!img.isConnected)||view!=="theme")return;
    // Keep the paper texture visible through unpainted areas in the book preview.
    const paint=canvas(),preview=canvas(400,400);
    let url;
@@ -1718,7 +1718,7 @@ function refreshReaderDraft(img){
    if(!url?.startsWith("data:image/png;base64,"))return;
    cached={ops,url};evictLRU(readerDraftPictures,id,cached,16);
   }
-  if(img.isConnected&&view==="theme"&&liveDraftOps.get(id)===ops){
+  if((preparing||img.isConnected)&&view==="theme"&&liveDraftOps.get(id)===ops){
    addPaintLayer(img,cached.url);
   }
  }).catch(()=>{ /* A preview error must not interrupt paging or editing. */ });
@@ -1748,44 +1748,75 @@ function showReader(theme){
  const pageNum=step===2&&i+1<n?(i+1)+"–"+(i+2):i+1;
  const levels='<nav class="reader-levels" aria-label="난이도">'+LEVELS.filter(([level])=>readerPages(theme,level).length).map(([level,label])=>'<button type="button" data-action="reader-level" data-key="'+level+'" aria-pressed="'+(level===levelOf(theme))+'">'+label+'</button>').join("")+'</nav>';
  page(theme.name,readerRoom(theme.id)+'<div class="book-stage" aria-label="도안 페이지"><div class="book-with-index">'+levels+'<div class="open-leaves">'+pages+'</div></div></div><footer class="reader-nav" aria-label="책 넘기기"><button type="button" data-action="reader-turn" data-key="-1" data-nav="-1" aria-label="앞 장" '+(i===0?"disabled":"")+'></button><output aria-live="polite">'+pageNum+' / '+n+'</output><button type="button" data-action="reader-turn" data-key="1" data-nav="1" aria-label="다음 장" '+(i+step>=n?"disabled":"")+'></button></footer>',"reader in-painted-room");
- document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(refreshReaderDraft);
+ document.querySelectorAll(".open-leaves>.leaf-page .leaf-ink").forEach(img=>refreshReaderDraft(img));
  warmReaderNeighbors(list,i,step);
 }
-function turnReader(dir,retainFocus=false){
+function leafElement(p){
+ const t=document.createElement("template");
+ t.innerHTML=p?readerLeaf(p):'<div class="leaf-page is-idle" aria-hidden="true"></div>';
+ return document.adoptNode(t.content.firstElementChild);
+}
+async function prepareTurnLeaf(leaf){
+ const ink=leaf.querySelector(".leaf-ink");
+ if(!ink)return;
+ await Promise.all([ink.decode().catch(()=>{}),refreshReaderDraft(ink,true)]);
+ await leaf.querySelector(".leaf-paint")?.decode().catch(()=>{});
+}
+function updateReaderNav(i,n,step){
+ const out=$(".reader-nav output"),prev=$('[data-action="reader-turn"][data-key="-1"]'),next=$('[data-action="reader-turn"][data-key="1"]');
+ out.textContent=(step===2&&i+1<n?(i+1)+"–"+(i+2):i+1)+" / "+n;
+ prev.disabled=i===0;next.disabled=i+step>=n;
+}
+async function turnReader(dir,retainFocus=false){
  if(view!=="theme"||dialog.open||![-1,1].includes(dir))return;
- const theme=THEMES.find(t=>t.id===key), book=$(".open-leaves");
- if(!theme||!book||book.querySelector(".flip-overlay")||book.closest(".is-book-arriving"))return;
- const list=readerPages(theme),step=readerSpread.matches?2:1,i=readerBase(theme),next=i+dir*step, levelKey=readerKey(theme);
+ const theme=THEMES.find(t=>t.id===key),book=$(".open-leaves");
+ if(!theme||!book||book.hasAttribute("aria-busy")||book.closest(".is-book-arriving"))return;
+ const list=readerPages(theme),step=readerSpread.matches?2:1,i=readerBase(theme),next=i+dir*step,levelKey=readerKey(theme);
  if(next<0||next>=list.length)return;
- const commit=()=>{
-  if(!book.isConnected||view!=="theme"||key!==theme.id||readerKey(theme)!==levelKey)return;
-  readerPositions.set(levelKey,next);showReader(theme);
+ const side=step===2&&dir>0?1:0,other=1-side;
+ const sheets=book.querySelectorAll(":scope > .leaf-page"),slot=sheets[side];
+ if(!slot)return;
+ const under=leafElement(list[next+side]);
+ const landing=step===2?leafElement(list[next+other]):null;
+ const active=()=>book.isConnected&&view==="theme"&&key===theme.id&&readerKey(theme)===levelKey;
+ const notify=()=>{
+  readerPositions.set(levelKey,next);updateReaderNav(next,list.length,step);warmReaderNeighbors(list,next,step);
   if(retainFocus){
    const desired=$('.reader-nav [data-key="'+dir+'"]');
    (desired?.disabled?$(".reader-nav button:not([disabled])"):desired)?.focus({preventScroll:true});
   }
  };
- if(readerReduced.matches){commit();return;}
- const side=step===2&&dir>0?1:0;
- const slot=book.querySelectorAll(":scope > .leaf-page")[side];if(!slot){commit();return;}
+ book.setAttribute("aria-busy","true");book.inert=true;
+ try{await Promise.all([prepareTurnLeaf(under),landing&&prepareTurnLeaf(landing)]);}
+ catch{}
+ if(!active())return;
+ if(dialog.open){book.removeAttribute("aria-busy");book.inert=false;return;}
+ const settle=()=>{
+  if(!active())return;
+  slot.replaceWith(under);if(landing)sheets[other].replaceWith(landing);
+  book.inert=false;book.removeAttribute("aria-busy");notify();
+ };
+ if(readerReduced.matches){settle();return;}
  const overlay=document.createElement("div");overlay.className="flip-overlay timed-leaf";
+ overlay.dataset.direction=String(dir);
  overlay.setAttribute("aria-hidden","true");overlay.inert=true;
- Object.assign(overlay.style,{left:slot.offsetLeft+"px",top:slot.offsetTop+"px",width:slot.offsetWidth+"px",height:slot.offsetHeight+"px",transformOrigin:dir>0?"left center":"right center"});
+ const left=slot.offsetLeft, hinge=step===2?(dir>0?left:sheets[other].offsetLeft):left+(dir<0?slot.offsetWidth:0);
+ Object.assign(overlay.style,{left:left+"px",top:slot.offsetTop+"px",width:slot.offsetWidth+"px",height:slot.offsetHeight+"px",transformOrigin:(hinge-left)+"px center"});
  const front=document.createElement("div");front.className="turn-sheet";
  const back=document.createElement("div");back.className="turn-sheet turn-sheet-back";
- const existing=slot.cloneNode(true);
- existing.tabIndex=-1;front.append(existing);overlay.append(front,back);
- // Replace only the outgoing slot beneath the moving paper. Keep the landing page
- // and counter unchanged until that paper finishes turning.
- const under=document.createElement("template");
- const upcoming=list[next+side];
- under.innerHTML=upcoming?readerLeaf(upcoming):'<div class="leaf-page is-idle" aria-hidden="true"></div>';
- slot.replaceWith(under.content.firstElementChild);
- book.inert=true;book.setAttribute("aria-busy","true");book.append(overlay);
- if(upcoming)refreshReaderDraft(book.querySelectorAll(":scope > .leaf-page")[side].querySelector(".leaf-ink"));
- const turn=overlay.animate([{transform:"rotateY(0deg)"},{transform:"rotateY("+(-dir*178)+"deg)"}],
+ const existing=slot.cloneNode(true);existing.tabIndex=-1;
+ front.append(existing);if(landing)back.append(landing);
+ overlay.append(front,back);slot.replaceWith(under);book.append(overlay);
+ // A landscape spread shows the incoming landing image on the sheet's reverse.
+ // In portrait the next image is exposed underneath as the old sheet swings away.
+ const finish=()=>{
+  if(!active())return;
+  if(landing)sheets[other].replaceWith(landing);
+  overlay.remove();book.inert=false;book.removeAttribute("aria-busy");notify();
+ };
+ const turn=overlay.animate([{transform:"rotateY(0deg)"},{transform:"rotateY("+(-dir*180)+"deg)"}],
   {duration:BOOK_MOTION.turn,easing:"cubic-bezier(.39,.04,.48,1)",fill:"both"});
- turn.onfinish=turn.oncancel=commit;
+ turn.onfinish=turn.oncancel=finish;
 }
 
 const BOOK_MOTION={lift:400,settle:45,open:480,turn:420};

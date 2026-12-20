@@ -49,12 +49,36 @@ const assert=require('node:assert/strict');
  const initial=await p.locator('.reader-nav output').textContent();
  assert.match(initial,width>height?/^1–2/:/^1 /);await help('책 들여다보기');
  const first=await p.locator('.open-leaves > .leaf-page').first().getAttribute('data-key');
- await p.getByRole('button',{name:'다음 장'}).click();
- await p.locator('.timed-leaf').waitFor();
- assert.equal(await p.locator('.reader-nav output').textContent(),initial);
- if(width>height) assert.equal(await p.locator('.open-leaves > .leaf-page').first().getAttribute('data-key'),first);
- await p.locator('.timed-leaf').waitFor({state:'detached'});
- assert.notEqual(await p.locator('.reader-nav output').textContent(),initial);
+ for(const dir of [1,-1]){
+  const previous=await p.locator('.reader-nav output').textContent();
+  const before=await p.locator('.open-leaves > .leaf-page').evaluateAll(s=>s.map(x=>x.dataset.key));
+  await p.getByRole('button',{name:dir===1?'다음 장':'앞 장'}).click();
+  await p.locator('.timed-leaf').waitFor();
+  const mid=await p.evaluate(async ({wide,dir})=>{
+   const book=document.querySelector('.open-leaves'), sheet=book.querySelector('.timed-leaf');
+   const motion=sheet.getAnimations()[0];
+   motion.pause();motion.currentTime=340;
+   const moving=sheet.querySelector('.turn-sheet-back .leaf-ink');
+   const side=wide&&dir===1?1:0, underneath=book.querySelectorAll(':scope > .leaf-page')[side].querySelector('.leaf-ink');
+   const selected=wide?moving:underneath;
+   window.transitionImage=selected;
+   const decoded=Boolean(selected?.complete&&selected.naturalWidth>0);
+   return {decoded,front:sheet.querySelector(".turn-sheet .leaf-ink")?.closest("[data-key]").dataset.key,direction:sheet.dataset.direction,moving:moving?.closest('[data-key]').dataset.key,under:underneath?.closest('[data-key]').dataset.key,slots:[...book.querySelectorAll(':scope > .leaf-page')].map(x=>x.dataset.key)};
+  },{wide:width>height,dir});
+  assert(mid.decoded,JSON.stringify(mid));
+  assert.notEqual(mid.under,before[width>height&&dir===1?1:0],JSON.stringify({width,height,dir,previous,before,mid}));
+  if(width>height){
+   assert(mid.moving&&mid.moving!==mid.under);
+   assert.equal(mid.slots[dir===1?0:1],before[dir===1?0:1]);
+  }else assert.equal(mid.moving,undefined);
+  assert.equal(await p.locator('.reader-nav output').textContent(),previous);
+  if(process.env.GRI_QA_FLIP&&width===844&&dir===1)await p.screenshot({path:process.env.GRI_QA_FLIP});
+  await p.evaluate(()=>document.querySelector('.timed-leaf').getAnimations()[0].finish());
+  await p.locator('.timed-leaf').waitFor({state:'detached'});
+  assert.notEqual(await p.locator('.reader-nav output').textContent(),previous);
+  assert(await p.evaluate(()=>window.transitionImage?.isConnected&&window.transitionImage.parentElement.parentElement.classList.contains('open-leaves')));
+ }
+ assert.equal(await p.locator('.open-leaves > .leaf-page').first().getAttribute('data-key'),first);
  const motions=await p.evaluate(()=>window.motion);assert(motions.some(([s,d])=>String(s).includes('fly-cover-face')&&d===480));assert(motions.some(([s,d])=>String(s).includes('timed-leaf')&&d===420));
  await p.evaluate(()=>window.dispatchEvent(new PopStateEvent('popstate',{state:{v:'paint',k:'travel-e05',shelfPage:1}})));
  await p.locator('.painter .header h1').waitFor();await font('.painter .header h1',true);await clearLeaves('.painter .header h1',1);await help('같이 색칠해요');
