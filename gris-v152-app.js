@@ -1641,22 +1641,41 @@ function showReader(theme){
 }
 function turnReader(dir,retainFocus=false){
  if(view!=="theme"||dialog.open||![-1,1].includes(dir))return;
- const theme=THEMES.find(t=>t.id===key);
- if(!theme)return;
- const list=readerPages(theme),step=readerSpread.matches?2:1,i=readerBase(theme),next=i+dir*step;
+ const theme=THEMES.find(t=>t.id===key), book=$(".open-leaves");
+ if(!theme||!book||book.querySelector(".flip-overlay")||book.closest(".is-book-arriving"))return;
+ const list=readerPages(theme),step=readerSpread.matches?2:1,i=readerBase(theme),next=i+dir*step, levelKey=readerKey(theme);
  if(next<0||next>=list.length)return;
- const old=list[Math.min(list.length-1,i+(step===2&&dir>0?1:0))];
- const previousPicture=$('.open-leaves>.leaf-page[data-key="'+old.id+'"] .leaf-paint')?.getAttribute("src");
- readerPositions.set(readerKey(theme),next);showReader(theme);
- if(retainFocus){
-  const desired=$('.reader-nav [data-key="'+dir+'"]');
-  (desired?.disabled?$(".reader-nav button:not([disabled])"):desired)?.focus({preventScroll:true});
- }
- if(readerReduced.matches)return;
- const overlay=document.createElement("div");overlay.className="flip-overlay"+(dir<0?" reversed":"");overlay.setAttribute("aria-hidden","true");overlay.inert=true;overlay.innerHTML=readerLeaf(old);
- if(previousPicture)addPaintLayer($(".leaf-ink",overlay),previousPicture);
- $(".open-leaves").append(overlay);overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
+ const commit=()=>{
+  if(!book.isConnected||view!=="theme"||key!==theme.id||readerKey(theme)!==levelKey)return;
+  readerPositions.set(levelKey,next);showReader(theme);
+  if(retainFocus){
+   const desired=$('.reader-nav [data-key="'+dir+'"]');
+   (desired?.disabled?$(".reader-nav button:not([disabled])"):desired)?.focus({preventScroll:true});
+  }
+ };
+ if(readerReduced.matches){commit();return;}
+ const side=step===2&&dir>0?1:0;
+ const slot=book.querySelectorAll(":scope > .leaf-page")[side];if(!slot){commit();return;}
+ const overlay=document.createElement("div");overlay.className="flip-overlay timed-leaf";
+ overlay.setAttribute("aria-hidden","true");overlay.inert=true;
+ Object.assign(overlay.style,{left:slot.offsetLeft+"px",top:slot.offsetTop+"px",width:slot.offsetWidth+"px",height:slot.offsetHeight+"px",transformOrigin:dir>0?"left center":"right center"});
+ const front=document.createElement("div");front.className="turn-sheet";
+ const back=document.createElement("div");back.className="turn-sheet turn-sheet-back";
+ const existing=slot.cloneNode(true);
+ existing.tabIndex=-1;front.append(existing);overlay.append(front,back);
+ // Replace only the outgoing slot beneath the moving paper. Keep the landing page
+ // and counter unchanged until that paper finishes turning.
+ const under=document.createElement("template");
+ const upcoming=list[next+side];
+ under.innerHTML=upcoming?readerLeaf(upcoming):'<div class="leaf-page is-idle" aria-hidden="true"></div>';
+ slot.replaceWith(under.content.firstElementChild);
+ book.inert=true;book.setAttribute("aria-busy","true");book.append(overlay);
+ if(upcoming)refreshReaderDraft(book.querySelectorAll(":scope > .leaf-page")[side].querySelector(".leaf-ink"));
+ const turn=overlay.animate([{transform:"rotateY(0deg)"},{transform:"rotateY("+(-dir*178)+"deg)"}],
+  {duration:520,easing:"cubic-bezier(.39,.04,.48,1)",fill:"both"});
+ turn.onfinish=turn.oncancel=commit;
 }
+
 const shelfCoverQuads={"animals":{"portrait":[0.05128,0.0,0.98077,0.0,0.99359,0.9939,0.00641,0.9939],"landscape":[0.05128,0.00478,0.94872,0.00478,0.99573,0.99522,0.00427,0.99522]},"sea":{"portrait":[0.03378,0.0061,0.97297,0.0061,0.99324,0.9939,0.0,0.9939],"landscape":[0.03947,0.00476,0.9386,0.00476,0.99561,0.99048,0.0,0.99524]},"space":{"portrait":[0.04878,0.0,0.95732,0.0,0.9939,0.9939,0.0,0.9939],"landscape":[0.01277,0.00957,0.90213,0.0,0.99574,0.99043,0.0,0.99522]},"dino":{"portrait":[0.02484,0.0,0.95652,0.0,0.99379,0.9939,0.0,0.9939],"landscape":[0.04781,0.0,0.95219,0.0,0.99602,0.99543,0.0,0.99543]},"rides":{"portrait":[0.03352,0.0,0.96648,0.0,0.99441,0.99387,0.00559,0.99387],"landscape":[0.03937,0.00452,0.94488,0.0,0.99606,0.99095,0.0,0.99548]},"treats":{"portrait":[0.02976,0.0,0.96429,0.0,0.99405,0.99387,0.0,0.99387],"landscape":[0.01594,0.00452,0.93227,0.0,0.99602,0.98643,0.0,0.99548]}};
 // Convert the selected printed cover's four painted corners to a frontal rectangle.
 function frontalCoverMatrix(q,w,h){

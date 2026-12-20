@@ -232,3 +232,9 @@ body:has(.illustrated-room){background:#efd8a0}
 .reader .open-leaves > .leaf-page{background:transparent;border:0;border-radius:0;box-shadow:none}
 .reader .open-leaves > .leaf-page::before,.reader .open-leaves > .leaf-page .crease,.reader .open-leaves > .leaf-page .fold{display:none}
 .reader .open-leaves > .leaf-page:focus-visible{outline-offset:-6px}
+
+/* Page turn owns its own paper surfaces; the resting book remains in place. */
+.reader .flip-overlay.timed-leaf{right:auto;bottom:auto;animation:none;backface-visibility:visible;transform-style:preserve-3d}
+.timed-leaf .turn-sheet{position:absolute;inset:0;backface-visibility:hidden;border-radius:2% 4% 3% 1%;background:#fffaf0;box-shadow:0 2px 7px #5d3e2926}
+.timed-leaf .turn-sheet-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f0e0c2,#fffaf0 22%,#fffaf0 83%,#f8edd7)}
+.timed-leaf .turn-sheet .leaf-page{background:transparent;box-shadow:none}
