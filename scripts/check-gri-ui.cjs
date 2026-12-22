@@ -1,6 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict');
 (async()=>{
+ const expectedMore=require('../content/book-release.json').extensions.length;
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
  for(const [width,height] of [[320,568],[390,844],[844,390],[1280,800]]){
  const p=await b.newPage({viewport:{width,height}});
@@ -38,7 +39,7 @@ const assert=require('node:assert/strict');
  await clearLeaves('.gallery-link span');
  await clearLeaves('.illustrated-room .header h1');
  await help('책 고르기');
- await p.getByRole('button',{name:'책 2권 더 보기'}).click();
+ await p.getByRole('button',{name:'책 '+expectedMore+'권 더 보기'}).click();
  await clearLeaves('.shelf-pager output');
  await p.evaluate(()=>{
  const a=document.getAnimations; window.motion=[];
