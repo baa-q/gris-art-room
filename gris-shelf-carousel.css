@@ -1,0 +1,39 @@
+/* Web bookshelf carousel: independent whole-room slides and actual neighboring cabinet previews. */
+.home .shelf-carousel { pointer-events:auto; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.shelf-carousel-panel { position:absolute; inset:0; overflow:hidden; background:#efd8a0; transform:translateX(0); }
+.shelf-carousel-panel > .painted-shelf { pointer-events:auto; }
+.shelf-carousel-panel .shelf-prop { touch-action:pan-y; }
+.shelf-carousel .shelf-peek {
+  appearance:none; position:absolute; z-index:2; top:0; bottom:0; width:clamp(44px,8vw,72px);
+  border:0; background:none; margin:0; padding:0; overflow:hidden; isolation:isolate;
+  cursor:pointer; touch-action:pan-y; clip-path:inset(22% 0 9% 0);
+  transform-origin:center;
+}
+.shelf-carousel .peek-left { left:0; }
+.shelf-carousel .peek-right { right:0; }
+.shelf-carousel .shelf-peek > .painted-shelf {
+  pointer-events:none; left:0; transform:translateX(-38%);
+}
+.shelf-carousel .peek-left > .painted-shelf { left:auto; right:0; transform:translateX(40.2%); }
+.shelf-carousel .shelf-peek .shelf-prop { pointer-events:none; }
+.shelf-carousel .shelf-peek-tag {
+  position:absolute; z-index:3; top:45%; inset-inline:2px; padding:5px 1px;
+  min-height:32px; display:grid; align-content:center;
+  color:#4d3521; text-shadow:0 1px #fff3d0;
+  font:clamp(11px,3.3vw,15px)/1.08 Jua,Gowun,sans-serif;
+  background:#f9dca1; border:1px solid #b47937; border-radius:6px 4px 7px 5px;
+  box-shadow:0 2px 3px #4d2d1a55;
+}
+.shelf-carousel .shelf-peek:focus-visible { outline:none; }
+.shelf-carousel .shelf-peek:focus-visible .shelf-peek-tag { outline:3px solid #41693f; outline-offset:1px; }
+.shelf-carousel.shelf-in-motion .shelf-peek { visibility:hidden; pointer-events:none; }
+@media(orientation:landscape){
+ .shelf-carousel .shelf-peek { clip-path:inset(20% 0 18% 0); }
+ .shelf-carousel .peek-right > .painted-shelf { transform:translateX(-29%); }
+ .shelf-carousel .peek-left > .painted-shelf { transform:translateX(25.8%); }
+}
+@media(orientation:portrait) and (max-aspect-ratio: 21/50){
+ .home .shelf-carousel:has(.peek-right):not(:has(.peek-left)) .shelf-carousel-panel > .painted-shelf{transform:translateX(-48.92%) translateX(-7px)}
+ .home .shelf-carousel:has(.peek-left):not(:has(.peek-right)) .shelf-carousel-panel > .painted-shelf{transform:translateX(-48.92%) translateX(7px)}
+}
+@media(prefers-reduced-motion:reduce){ .shelf-carousel-panel,.shelf-peek { animation:none!important; transition:none!important; } }
