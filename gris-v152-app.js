@@ -1543,7 +1543,7 @@ async function io(store,method,value){
 const GRI_HELP={
  shelf:{
   title:"책 고르기",
-  tips:[["책 한 권을 골라요","책 표지를 톡 누르면 그 책이 열려요."],["다른 책도 봐요","책장 아래 ‘책 더 보기’나 이전·다음 버튼을 눌러요."],["내 그림책","전에 담아 둔 그림을 다시 볼 수 있어요."]]
+  tips:[["책 한 권을 골라요","책 표지를 톡 누르면 그 책이 열려요."],["다른 책도 봐요","책장을 손가락으로 옆으로 밀거나 살짝 보이는 옆 책장을 톡 눌러요."],["내 그림책","전에 담아 둔 그림을 다시 볼 수 있어요."]]
  },
  theme:{
   title:"책 들여다보기",
@@ -1616,41 +1616,109 @@ function readerRoom(id){
  const books=shelfBookProps(shelfEntries(i<0?shelfPage:Math.floor(i/BOOKS_PER_SHELF)),id);
  return '<div class="room-scene" aria-hidden="true"><div class="room-focus"><div class="painted-shelf">'+paintedShelfScene()+books+'</div></div></div>';
 }
-function shelfPager(){
- const total=shelfPageCount();
- if(total===1)return "";
- if(shelfPage===0){
-  const more=THEMES.length-BOOKS_PER_SHELF;
-  return '<button type="button" class="shelf-more-plaque" data-action="shelf-turn" data-key="1"><span>책 '+more+'권 더 보기</span><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="m7 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
- }
- const turn=(d,word)=>'<button type="button" class="shelf-wood-arrow" data-action="shelf-turn" data-key="'+d+'" aria-label="'+word+' 책장"><i aria-hidden="true"></i><span>'+word+'</span></button>';
- return turn(-1,"이전")+'<output aria-label="책장 '+(shelfPage+1)+' / '+total+'">'+(shelfPage+1)+' / '+total+'</output>'+(shelfPage+1<total?turn(1,"다음"):'');
+
+/* The whole illustrated cabinet is the carousel; the gallery stays fixed. */
+let shelfMoving=false,shelfLastSwipe=0,shelfHintShown=false;
+const shelfHasNeighbor=step=>shelfPage+step>=0&&shelfPage+step<shelfPageCount();
+function shelfPanel(p){
+ return '<div class="shelf-carousel-panel"><div class="painted-shelf">'+paintedShelfScene()+'<div class="shelf-volumes">'+shelfBookProps(shelfEntries(p))+'</div></div></div>';
+}
+function shelfPeek(step){
+ if(!shelfHasNeighbor(step))return "";
+ const p=shelfPage+step, label=(step<0?"왼쪽":"오른쪽")+" 책장 · "+shelfEntries(p).length+"권";
+ // A real portion of the adjacent cabinet and its book art, not a navigation arrow.
+ return '<button type="button" class="shelf-peek '+(step<0?"peek-left":"peek-right")+'" data-action="shelf-turn" data-key="'+step+'" aria-label="'+label+'" title="'+label+'"><span class="painted-shelf" aria-hidden="true">'+paintedShelfScene()+'<span class="shelf-volumes">'+shelfBookProps(shelfEntries(p),"__peek__")+'</span></span><span class="shelf-peek-tag" aria-hidden="true">다른<br>책장</span></button>';
+}
+function refreshShelfPeek(slot){
+ slot.querySelectorAll(".shelf-peek").forEach(el=>el.remove());
+ slot.insertAdjacentHTML("beforeend",shelfPeek(-1)+shelfPeek(1));
 }
 function showShelf(){
+ shelfMoving=false;
  shelfPage=Math.min(Math.max(shelfPage,0),shelfPageCount()-1);
  const gallery='<button type="button" class="gallery-link" data-action="gallery"><img src="'+asset("assets/ui/my-drawing-book.webp")+'" alt="" draggable="false"><span>내 그림책</span></button>';
- const footer=shelfPageCount()>1?'<div class="shelf-bottom">'+gallery+'<nav class="shelf-pager" aria-label="책장 이동">'+shelfPager()+'</nav><span class="shelf-sr" role="status"></span></div>':gallery;
- const shelf='<div class="home-shelf-slot room-scene"><div class="painted-shelf">'+paintedShelfScene()+'<div class="shelf-volumes">'+shelfBookProps(shelfEntries(shelfPage))+'</div></div></div>';
+ const footer='<div class="shelf-bottom">'+gallery+'<span class="shelf-sr" role="status" aria-live="polite">책장 '+(shelfPage+1)+' / '+shelfPageCount()+'</span></div>';
+ const shelf='<div class="home-shelf-slot room-scene shelf-carousel" role="region" aria-label="그림책 책장">'+shelfPanel(shelfPage)+shelfPeek(-1)+shelfPeek(1)+'</div>';
  page("무슨 그림을 칠할까?",shelf+footer,"home illustrated-room",false);
-}
-function turnShelf(step,keyboard){
- if(view!=="shelf"||(step!==1&&step!==-1))return;
- const dest=shelfPage+step;
- if(dest<0||dest>=shelfPageCount())return;
- const group=$(".shelf-volumes"),nav=$(".shelf-pager");
- if(!group||!nav)return;
- shelfPage=dest;
- history.replaceState({...history.state,shelfPage},"");
- group.innerHTML=shelfBookProps(shelfEntries(shelfPage));
- nav.innerHTML=shelfPager();
- const status=$(".shelf-sr");
- if(status)status.textContent="책장 "+(shelfPage+1)+" / "+shelfPageCount();
- if(keyboard)(nav.querySelector('[data-key="'+step+'"]')||nav.querySelector("button"))?.focus({preventScroll:true});
- if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
-  group.getAnimations().forEach(a=>a.cancel());
-  group.animate([{opacity:.22,transform:"translateX("+(step*13)+"px)"},{opacity:1,transform:"translateX(0)"}],{duration:280,easing:"cubic-bezier(.22,.63,.29,1)"});
+ bindShelfGesture($(".shelf-carousel"));
+ if(!shelfHintShown&&shelfPageCount()>1){
+  shelfHintShown=true;
+  try{if(sessionStorage.getItem("gris-shelf-hint-seen"))return;sessionStorage.setItem("gris-shelf-hint-seen","1");}catch{}
+  const slot=$(".shelf-carousel"),dir=shelfHasNeighbor(1)?1:-1;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+   setTimeout(()=>{
+    if(view!=="shelf"||!slot?.isConnected||shelfMoving)return;
+    const peek=slot.querySelector(".shelf-peek[data-key='"+dir+"']");
+    if(peek){peek.animate([{scale:"1"},{scale:"1.06"},{scale:"1"},{scale:"1.06"},{scale:"1"}],{duration:1300,easing:"ease-in-out"});}
+    const panel=slot.querySelector(".shelf-carousel-panel");
+    panel?.animate([{translate:"0 0"},{translate:(-dir*12)+"px 0"},{translate:"0 0"}],{duration:650,easing:"ease-in-out"});
+   },500);
+  }
  }
 }
+function bindShelfGesture(slot){
+ if(!slot)return;
+ let pointer=null;
+ slot.addEventListener("pointerdown",e=>{
+  if(shelfMoving||!e.isPrimary||e.button!==0)return;
+  pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+ });
+ slot.addEventListener("pointermove",e=>{
+  if(!pointer||pointer.id!==e.pointerId)return;
+  const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+  if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.25){pointer.drag=true;shelfLastSwipe=Date.now();}
+ });
+ slot.addEventListener("pointercancel",e=>{if(pointer?.id===e.pointerId)pointer=null;});
+ slot.addEventListener("pointerup",e=>{
+  if(!pointer||pointer.id!==e.pointerId)return;
+  const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+  const drag=pointer.drag;pointer=null;
+  if(drag)shelfLastSwipe=Date.now();
+  if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){
+   shelfLastSwipe=Date.now();turnShelf(dx<0?1:-1);
+  }
+ });
+ // A swipe starting on a book must never also open that book.
+ slot.addEventListener("click",e=>{
+  if(e.detail>0&&Date.now()-shelfLastSwipe<450){e.preventDefault();e.stopPropagation();}
+ },true);
+}
+function turnShelf(step,keyboard=false){
+ if(view!=="shelf"||shelfMoving||(step!==1&&step!==-1))return;
+ const slot=$(".shelf-carousel"),old=slot?.querySelector(".shelf-carousel-panel");
+ if(!old)return;
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ if(!shelfHasNeighbor(step)){
+  if(!reduced)old.animate([{translate:"0 0"},{translate:(-step*15)+"px 0"},{translate:"0 0"}],{duration:220,easing:"ease-out"});
+  return;
+ }
+ const dest=shelfPage+step;
+ shelfMoving=true;
+ // Keep the old and new cabinet as independently clipped panels during travel.
+ old.inert=true;
+ slot.insertAdjacentHTML("beforeend",shelfPanel(dest));
+ const next=slot.querySelector(".shelf-carousel-panel:last-child");
+ next.inert=true;
+ slot.classList.add("shelf-in-motion");
+ const finish=()=>{
+  if(!slot.isConnected)return;
+  old.remove();next.inert=false;shelfPage=dest;shelfMoving=false;
+  slot.classList.remove("shelf-in-motion");
+  history.replaceState({...history.state,shelfPage},"");
+  refreshShelfPeek(slot);
+  const status=$(".shelf-sr");if(status)status.textContent="책장 "+(shelfPage+1)+" / "+shelfPageCount();
+  if(keyboard)(slot.querySelector(".shelf-peek")||next.querySelector("button.book"))?.focus({preventScroll:true});
+ };
+ if(reduced){finish();return;}
+ const timing={duration:400,easing:"cubic-bezier(.23,.74,.24,1)",fill:"forwards"};
+ const a=old.animate([{transform:"translateX(0)"},{transform:"translateX("+(-step*100)+"%)"}],timing);
+ const b=next.animate([{transform:"translateX("+(step*100)+"%)"},{transform:"translateX(0)"}],timing);
+ Promise.allSettled([a.finished,b.finished]).then(()=>{a.cancel();b.cancel();finish();});
+}
+window.addEventListener("keydown",e=>{
+ if(view!=="shelf"||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turnShelf(e.key==="ArrowRight"?1:-1,true);}
+});
 function go(v,k=null,push=true){
  if(editor?.stroke)cancelStroke();
  resetDialog(); editor=null; view=v; key=k; const serial=++visit;
