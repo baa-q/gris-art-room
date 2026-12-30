@@ -32,8 +32,34 @@
  .shelf-carousel .peek-right > .painted-shelf { transform:translateX(-29%); }
  .shelf-carousel .peek-left > .painted-shelf { transform:translateX(25.8%); }
 }
-@media(orientation:portrait) and (max-aspect-ratio: 21/50){
+/* Reserve visible edge space on narrow phones, while keeping the same uniform plate scale. */
+@media(orientation:portrait) and (max-aspect-ratio: 11/20){
+ .room-scene .painted-shelf { --room-w:min(calc(var(--room-h)*var(--room-ratio)),370vw); }
+
  .home .shelf-carousel:has(.peek-right):not(:has(.peek-left)) .shelf-carousel-panel > .painted-shelf{transform:translateX(-48.92%) translateX(-7px)}
  .home .shelf-carousel:has(.peek-left):not(:has(.peek-right)) .shelf-carousel-panel > .painted-shelf{transform:translateX(-48.92%) translateX(7px)}
 }
 @media(prefers-reduced-motion:reduce){ .shelf-carousel-panel,.shelf-peek { animation:none!important; transition:none!important; } }
+
+/* Flat personal scrapbook: aligned to the illustrated top board, not a footer button. */
+.room-scene .painted-shelf .shelf-scrapbook {
+ appearance:none; position:absolute; z-index:1; display:block; border:0; background:none;
+ padding:0; margin:0; left:49%; top:25.7%; width:17.2%; height:10.8%; min-height:44px;
+ transform:translate(-50%,-100%); overflow:visible; line-height:0;
+ cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent;
+}
+.room-scene .shelf-scrapbook img {
+ width:100%; height:100%; display:block; object-fit:contain; object-position:center bottom;
+ pointer-events:none; filter:drop-shadow(0 2px 2px #59391555);
+ transition:translate 140ms ease,filter 140ms ease;
+}
+.room-scene button.shelf-scrapbook:active img{translate:0 2px;filter:drop-shadow(0 1px 1px #59391544)}
+.room-scene button.shelf-scrapbook:focus-visible {outline:3px solid #476b36;outline-offset:1px;border-radius:10px}
+.room-scene .shelf-scrapbook.scrapbook-prop {pointer-events:none;cursor:default}
+@media (orientation: landscape){
+ .room-scene .painted-shelf .shelf-scrapbook {left:63.9%;top:23%;width:21%;height:13%;}
+}
+@media (orientation:landscape) and (max-height:420px){
+ .room-scene .painted-shelf .shelf-scrapbook {width:23%; height:13.7%;left:65.2%;}
+}
+@media (prefers-reduced-motion:reduce){.room-scene .shelf-scrapbook img{transition:none}}
