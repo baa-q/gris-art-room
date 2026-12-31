@@ -84,7 +84,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    await get("new-color").click();await p.getByRole("button",{name:"이 색 쓸래요"}).click();assert.equal(await custom.locator("button").count(),n);
    await custom.locator("button").last().click();assert.equal(await custom.locator("button").last().getAttribute("aria-pressed"),"true");
    await get("custom-trash").click();await custom.locator("button").last().click();await p.getByRole("button",{name:"그대로 두기"}).click();assert.equal(await custom.locator("button").count(),n);
-   await custom.locator("button").last().click();await p.getByRole("button",{name:"색 지우기"}).click();assert.equal(await custom.locator("button").count(),n-1);
+   await custom.locator("button").last().click();await p.getByRole("button",{name:"색 지우기",exact:true}).click();assert.equal(await custom.locator("button").count(),n-1);
    assert(!(await p.evaluate(()=>JSON.parse(localStorage.getItem("saek7-custom-colors-v1")))).includes(added));assert.equal(await px(),rendered);
    // Save existing artwork, re-open after navigation; persisted ops and pixels must remain unchanged.
    await get("save").click();await p.getByRole("button",{name:"내 그림책에 저장"}).click();await p.locator("dialog").waitFor({state:"hidden"});
