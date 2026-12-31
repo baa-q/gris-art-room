@@ -81,6 +81,7 @@ function verify(root){
  const mobile=existsSync(join(root,'web-src/app.js')),prefix=mobile?'web-src/':'';
  const src=readFileSync(join(root,mobile?'web-src/app.js':'gris-v152-app.js'),'utf8');
  const m=JSON.parse(readFileSync(join(root,'content/book-release.json'),'utf8'));
+ const gradePath=join(root,'content/art-difficulty-levels.json');const grades=existsSync(gradePath)?JSON.parse(readFileSync(gradePath,'utf8')):null;
  assert.equal(m.schema,1);assert.ok(Array.isArray(m.extensions));
  const ids=getIds(src),extensions=m.extensions.map(x=>x.id);
  assert.deepEqual([...new Set(ids)],ids,'책 ID 중복');
@@ -97,6 +98,7 @@ function verify(root){
   for(const level of LEVELS)for(const p of pages[level]){
    if(typeof p?.id!=='string'||!p.id.startsWith(b.id+'-')||pageIds.has(p.id))fail(b.id+': 도안 ID 중복 또는 잘못된 책 연결');
    pageIds.add(p.id);
+   if(grades){const n=grades[p.id];if(!Number.isInteger(n)||n<1||n>9||(n<=3?'easy':n<=6?'medium':'hard')!==level)fail(p.id+': 공개 목록과 공통 난이도 등급이 다릅니다');}
    const art='assets/art/'+p.id;
    if(p.ink!==art+'-ink.png'||p.map!==art+'-map.png')fail(p.id+': 실제 앱이 읽는 도안·지도 경로를 사용하세요');
    const buf=safeRead(root,prefix+p.ink);

@@ -1,3 +1,4 @@
+const {selectDrawing}=require('./difficulty-nav.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780],[420,570],[390,600],[480,680],[620,360],[384,560],[1363,936],[820,912]];
@@ -25,7 +26,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   async function enter(){
    await p.getByRole("button",{name:"책 고르기"}).click();
    await p.getByRole("button",{name:"동물 마을"}).click();
-   await p.getByRole("button",{name:"우산 쓴 오리"}).click();
+   await (await selectDrawing(p,"animals-1")).click();
    await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   }
   await enter();
@@ -169,8 +170,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   await p.goto(base,{waitUntil:"domcontentloaded"});
   await p.getByRole("button",{name:"책 고르기"}).click();
   await p.getByRole("button",{name:"우주 탐험",exact:true}).click();
-  const saturn=p.getByRole("button",{name:"고리가 예쁜 토성",exact:true});
-  if(!await saturn.isVisible()){await p.getByRole("button",{name:"다음 장",exact:true}).click();}await saturn.waitFor({state:"visible"});await p.waitForTimeout(250);await saturn.click();
+  const saturn=await selectDrawing(p,"space-2");await saturn.click();
   await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn-fill.png"),animations:"disabled"});
   await p.getByRole("button",{name:"붓으로",exact:true}).click();
@@ -190,18 +190,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   await p.goto(base,{waitUntil:"domcontentloaded"});
   await p.getByRole("button",{name:"책 고르기"}).click();
   await p.getByRole("button",{name:"동물 마을"}).click();
-  const hard=p.getByRole("button",{name:"어려움",exact:true});
-  await hard.waitFor({state:"visible"});await hard.click();
-  await p.waitForFunction(()=>[...document.querySelectorAll(".reader button")].some(b=>b.textContent.trim()==="어려움"&&b.getAttribute("aria-pressed")==="true"));
-  const fox=p.getByRole("button",{name:"왜가리를 바라보는 여우",exact:true});
-  for(let i=0;i<15&&!(await fox.isVisible());i++){
-   await p.locator(".open-leaves:not([aria-busy=true])").waitFor({state:"visible"});
-   const out=p.locator(".reader-nav output"),before=await out.innerText();
-   const next=p.getByRole("button",{name:"다음 장",exact:true});
-   assert(await next.isEnabled(),"reference fox not reached: "+before);
-   await next.click();
-   await p.waitForFunction(prev=>document.querySelector(".reader-nav output")?.textContent.trim()!==prev.trim(),before);
-  }
+  const fox=await selectDrawing(p,"animals-r24");
   await fox.click();await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   await p.getByRole("button",{name:"붓으로",exact:true}).click();
   await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode())));
@@ -211,3 +200,4 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

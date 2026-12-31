@@ -1,0 +1,26 @@
+{
+  "aesop-fables-m05": {
+    "criterion": "multiple_subjects_or_scene",
+    "grade": 4,
+    "numeric_step": 2,
+    "reason": "two interacting characters, narrative setting and clipped mane",
+    "reviewer": "페퍼포츠 실제 원본 시각 검수",
+    "source_fingerprint": "6024b9ee4b5b8fffde01840cfb35c5d9f263f84d1018f813a126c1a7ff7ff709"
+  },
+  "rides-r15": {
+    "criterion": "multiple_subjects_or_scene",
+    "grade": 4,
+    "numeric_step": 3,
+    "reason": "borderline trees/hills scenery and pulley critical targets",
+    "reviewer": "페퍼포츠 실제 원본 시각 검수",
+    "source_fingerprint": "7684dae5707a220b2f6d34d6bf7077848973ad873e8553c414c6c178832c3159"
+  },
+  "treats-1": {
+    "criterion": "multiple_subjects_or_scene",
+    "grade": 4,
+    "numeric_step": 3,
+    "reason": "two complete desserts, title only cup",
+    "reviewer": "페퍼포츠 실제 원본 시각 검수",
+    "source_fingerprint": "6d2264e1b85ff61b17e65df1d378bb91db445d5dbd153259ca6097ee117404a2"
+  }
+}

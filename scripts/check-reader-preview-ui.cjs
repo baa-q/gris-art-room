@@ -1,3 +1,4 @@
+const {selectDrawing}=require('./difficulty-nav.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const target=process.argv[2]||'http://127.0.0.1:8814/';
@@ -13,7 +14,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   await page.getByRole('button',{name:'책 고르기'}).click();
   await page.getByRole('button',{name:'동물 마을'}).click();
   await page.locator('.reader:not(.is-book-arriving)').waitFor();
-  await page.getByRole('button',{name:'어려움',exact:true}).click();
+  await selectDrawing(page,'animals-4');
   async function geometry(){
    await page.locator('.open-leaves>.leaf-page .leaf-ink').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
    return page.locator('.open-leaves>.leaf-page[data-key]').evaluateAll(leaves=>leaves.map(leaf=>{
@@ -31,12 +32,11 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
    assert(clip.startsWith('inset('),id+' clip');
    if(paint)for(const k of ['w','h','x','y'])assert(Math.abs(paint[k]-ink[k])<=1,id+' paint alignment '+k);
   });
-  let rows=await geometry();if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-first.png')});verify(rows);assert.equal(rows[0].id,'animals-4');
-  if(width>height)assert.equal(rows[1].id,'animals-r18');
-    if(width<height){await page.getByRole('button',{name:'다음 장'}).click();await page.locator('.open-leaves:not([aria-busy])').waitFor();rows=await geometry();verify(rows);assert.equal(rows[0].id,'animals-r18');if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-second.png')});}
+  let rows=await geometry();if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-first.png')});verify(rows);assert(rows.some(r=>r.id==='animals-4'));
+  await selectDrawing(page,'animals-r18');rows=await geometry();verify(rows);assert(rows.some(r=>r.id==='animals-r18'));if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-second.png')});
   if(width===844||width===390){
    // Existing color and original ink must have exactly the same geometry even for a heavily cropped reader page.
-   await page.getByRole('button',{name:'다람쥐와 생쥐의 도자기 공방',exact:true}).click();
+   await (await selectDrawing(page,'animals-r18')).click();
    await page.waitForFunction(()=>document.querySelector('[data-action=save]')?.disabled===false);
    await page.getByRole('button',{name:'노랑',exact:true}).click();
    const canvas=page.locator('.board canvas'),r=await canvas.boundingBox();await page.mouse.click(r.x+r.width*(436.3/640),r.y+r.height*(100.3/640));
@@ -49,3 +49,4 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
  }
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

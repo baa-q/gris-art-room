@@ -1,3 +1,4 @@
+const {selectDrawing}=require('./difficulty-nav.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.argv[2]||'http://127.0.0.1:8814/';
@@ -11,9 +12,7 @@ const output=process.env.GRI_PAINT_READY_QA_DIR;if(output)fs.mkdirSync(output,{r
   await p.getByRole('button',{name:'책 고르기'}).click();
   await p.getByRole('button',{name:'동물 마을'}).click();
   await p.locator('.reader:not(.is-book-arriving)').waitFor();
-  await p.getByRole('button',{name:'어려움',exact:true}).click();
-  const target=p.getByRole('button',{name:'왜가리를 바라보는 여우',exact:true});
-  for(let i=0;i<12&&!(await target.isVisible());i++){await p.getByRole('button',{name:'다음 장'}).click();await p.locator('.open-leaves:not([aria-busy])').waitFor();}
+  const target=await selectDrawing(p,'animals-r24');
   let release,request;const released=new Promise(r=>release=r),requested=new Promise(r=>request=r);
   await p.route('**/assets/revised/animals.mjs',async route=>{request();await released;await route.continue();});
   assert.equal(hdRequests.length,0,"no HD requests while browsing pages");
@@ -34,3 +33,4 @@ const output=process.env.GRI_PAINT_READY_QA_DIR;if(output)fs.mkdirSync(output,{r
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

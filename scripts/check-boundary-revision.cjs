@@ -1,3 +1,4 @@
+const {selectDrawing}=require('./difficulty-nav.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const base=process.argv[2]||"http://127.0.0.1:8814/";
@@ -12,15 +13,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   async function enter(){
    await p.getByRole("button",{name:"책 고르기"}).click();
    await p.getByRole("button",{name:"동물 마을"}).click();
-   const hard=p.getByRole("button",{name:"어려움",exact:true});await hard.waitFor({state:"visible"});await hard.click();
-   await p.waitForFunction(()=>[...document.querySelectorAll(".reader button")].some(b=>b.textContent.trim()==="어려움"&&b.getAttribute("aria-pressed")==="true"));
-   const title=p.getByRole("button",{name:"수달이 지키는 연못의 아기 오리",exact:true});
-   for(let i=0;i<12&&!(await title.isVisible());i++){
-    await p.locator(".open-leaves:not([aria-busy=true])").waitFor({state:"visible"});
-    const out=p.locator(".reader-nav output"),before=await out.innerText(),next=p.getByRole("button",{name:"다음 장",exact:true});
-    assert(await next.isEnabled(),"otter not reached: "+before);
-    await next.click();await p.waitForFunction(prev=>document.querySelector(".reader-nav output")?.textContent.trim()!==prev.trim(),before);
-   }
+   const title=await selectDrawing(p,"animals-r20");
    await p.waitForTimeout(250);await title.click();
    await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   }
@@ -174,10 +167,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   if(next){await p.getByRole("button",{name:/오른쪽 책장/}).click();await p.locator(".shelf-carousel:not(.shelf-in-motion)").waitFor();}
   await p.getByRole("button",{name:book,exact:true}).click();
   await p.locator(".reader:not(.is-book-arriving)").waitFor();
-  await p.getByRole("button",{name:level,exact:true}).click();
-  await p.waitForTimeout(350);
-  const target=p.getByRole("button",{name:title,exact:true});
-  for(let i=0;i<15&&!(await target.isVisible());i++){await p.getByRole("button",{name:"다음 장"}).click();await p.waitForTimeout(130);}
+  const target=await selectDrawing(p,id);
   await target.click();await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   const canvas=p.locator(".board canvas"),at=(x,y)=>canvas.evaluate((c,[a,b])=>[...c.getContext("2d").getImageData(a,b,1,1).data],[x,y]);
   const hit=async([x,y])=>{const r=await canvas.boundingBox();await p.mouse.click(r.x+(x+.5)*r.width/640,r.y+(y+.5)*r.height/640);};
@@ -193,3 +183,4 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

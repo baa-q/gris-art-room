@@ -117,6 +117,15 @@ def measure_all(root):
     pages=[dict(p,book=t['name']) for t in cats for p in t['pages']]
     ids=[p['id'] for p in pages]
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate published page ID')
+    grade_file=root/'content/art-difficulty-levels.json'
+    assigned=json.loads(grade_file.read_text()) if grade_file.exists() else None
+    if assigned is not None:
+        if set(assigned)!=set(ids):raise ValueError('Difficulty grade list differs from published IDs')
+        for page in pages:
+            n=assigned[page['id']]
+            if type(n) is not int or not 1<=n<=9 or page.get('grade')!=n:raise ValueError(f'Grade differs from actual app catalog: {page["id"]}')
+            expected='easy' if n<=3 else 'medium' if n<=6 else 'hard'
+            if page['level']!=expected:raise ValueError(f'Runtime band does not match grade: {page["id"]}')
     # Validate current book quota. A new approved book or changed count must
     # intentionally update this release policy rather than silently disappear.
     for t in cats:
@@ -141,6 +150,9 @@ def measure_all(root):
         if not v:raise ValueError('Difficulty artwork manifest cannot be parsed')
         versions=json.loads(v.group(1))
         if not set(versions)<=set(ids):raise ValueError('Unpublished ID in difficulty manifest')
+    overfile=root/'content/art-difficulty-scene-overrides.json'
+    overrides=json.loads(overfile.read_text()) if overfile.exists() else {}
+    if not set(overrides)<=set(ids):raise ValueError('Unpublished IDs in scene overrides')
     reports=[]
     for page in pages:
         id=page['id'];ink=raw(f'assets/art/{id}-ink.png');m=raw(f'assets/art/{id}-map.png')
@@ -172,6 +184,20 @@ def measure_all(root):
         a=rgba(m)[y:y+side,x:x+side].astype(np.int32)
         effective=a[:,:,0]+256*a[:,:,1];effective[a[:,:,3]==0]=0
         metrics=measure(effective)
+        def level_fingerprint(level):
+            return hash_parts(ink,m,patch,json.dumps([x,y,side,level],separators=(',',':')).encode())
+        fingerprint=level_fingerprint(page['level'])
+        unchanged_art_fingerprints=[level_fingerprint(l) for l in LEVELS] if not v else [fingerprint]
+        numeric_step=metrics['step'];override=overrides.get(id)
+        if override:
+            if (v or override.get('source_fingerprint') not in unchanged_art_fingerprints
+                or override.get('numeric_step')!=numeric_step or not 1<=numeric_step<=3
+                or override.get('grade')!=4 or override.get('criterion')!='multiple_subjects_or_scene'
+                or not override.get('reason') or not override.get('reviewer')):
+                raise ValueError(f'Invalid or stale scene complexity override: {id}')
+            metrics['step']=4
+        if assigned is not None and assigned[id]!=metrics['step']:
+            raise ValueError(f'Measured grade differs from assigned grade: {id}: {assigned[id]} vs {metrics["step"]}')
         if v:
             # Each new ID must represent one real connected visible interior.
             # Check continuity and independently reconstructed visible contour
@@ -196,15 +222,12 @@ def measure_all(root):
             for k in np.unique(effective):
                 if k and ndi.label(effective==k)[1]!=1:raise ValueError(f'Disconnected map region {k}: {id}')
         reasons=classify(page,metrics)
+        if override and page['level']=='medium' and 'below_band' in reasons:reasons.remove('below_band')
         if fidelity:reasons+=fidelity['flags']
-        suggestion='easy' if metrics['cells']<=15 else 'medium' if metrics['cells']<=25 else 'hard'
-        def level_fingerprint(level):
-            return hash_parts(ink,m,patch,json.dumps([x,y,side,level],separators=(',',':')).encode())
-        fingerprint=level_fingerprint(page['level'])
-        unchanged_art_fingerprints=[level_fingerprint(l) for l in LEVELS] if not v else [fingerprint]
+        suggestion='easy' if metrics['step']<=3 else 'medium' if metrics['step']<=6 else 'hard' 
         reports.append(dict(id=id,book=page['book'],title=page['title'],declared=page['level'],
             crop=[x,y,side],fingerprint=fingerprint,**metrics,issues=reasons,
-            suggested_band=suggestion,high_complexity=metrics['cells']>40,
+            suggested_band=suggestion,high_complexity=metrics['cells']>40,numeric_step=numeric_step,scene_override=override,
             revision=2 if v else 1 if r else 0,reference_hash=reference_hash,candidate_hash=candidate_hash,
             unchanged_art_fingerprints=unchanged_art_fingerprints,
             fidelity=fidelity,visual_review_required=True))
@@ -216,7 +239,7 @@ def summary(rows):
         a=[r for r in rows if r['declared']==level]
         out[level]=dict(pages=len(a),within_band=sum(BANDS[level][0]<=r['cells']<=BANDS[level][1] for r in a),
             below=sum(r['cells']<BANDS[level][0] for r in a),above=sum(r['cells']>BANDS[level][1] for r in a),
-            small_any=sum(r['small_cells']>0 for r in a),critical_any=sum(r['critical_cells']>0 for r in a),over_40=sum(r['high_complexity'] for r in a),
+            small_any=sum(r['small_cells']>0 for r in a),critical_any=sum(r['critical_cells']>0 for r in a),over_40=sum(r['high_complexity'] for r in a),scene_promotions=sum(bool(r['scene_override']) for r in a),
             median_cells=float(np.median([r['cells'] for r in a])),min_cells=min(r['cells'] for r in a),max_cells=max(r['cells'] for r in a),
             numerical_and_touch_pass=sum(not r['issues'] for r in a))
     return out
@@ -332,7 +355,7 @@ def main():
         a.report_dir.mkdir(parents=True,exist_ok=True)
         (a.report_dir/'difficulty.json').write_text(json.dumps({'summary':s,'pages':rows,'blocking':findings,'strict_release_blockers':strict_findings},ensure_ascii=False,indent=2)+'\n')
         with (a.report_dir/'difficulty.csv').open('w',encoding='utf-8-sig',newline='') as f:
-            keys=['book','id','title','declared','suggested_band','step','high_complexity','cells','raw_cells','micro_cells','small_cells','critical_cells','min_target_css','issues','revision','candidate_hash','reference_hash','fidelity','fingerprint']
+            keys=['book','id','title','declared','suggested_band','step','numeric_step','scene_override','high_complexity','cells','raw_cells','micro_cells','small_cells','critical_cells','min_target_css','issues','revision','candidate_hash','reference_hash','fidelity','fingerprint']
             w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader()
             for r in rows:w.writerow({**r,'issues':';'.join(r['issues'])})
     print(json.dumps({'pages':len(rows),'summary':s,'blocking':len(findings),

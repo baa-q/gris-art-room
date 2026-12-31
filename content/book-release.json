@@ -16,21 +16,107 @@
       "pages": {
         "easy": [
           {
-            "id": "sports-e01",
-            "title": "축구공과 축구화",
-            "ink": "assets/art/sports-e01-ink.png",
-            "map": "assets/art/sports-e01-map.png",
+            "id": "sports-e07",
+            "title": "탁구 라켓 두 개",
+            "ink": "assets/art/sports-e07-ink.png",
+            "map": "assets/art/sports-e07-map.png",
             "boundaryChecks": [
               {
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.79453125,
-                    0.79453125
+                    0.66640625,
+                    0.88984375
                   ],
                   [
-                    0.82890625,
-                    0.39921875
+                    0.67890625,
+                    0.35859375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sports-e10",
+            "title": "야구 글러브와 공",
+            "ink": "assets/art/sports-e10-ink.png",
+            "map": "assets/art/sports-e10-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.87265625,
+                    0.12578125
+                  ],
+                  [
+                    0.16015625,
+                    0.38984375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sports-e06",
+            "title": "볼링공과 볼링 핀",
+            "ink": "assets/art/sports-e06-ink.png",
+            "map": "assets/art/sports-e06-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.10703125,
+                    0.27421875
+                  ],
+                  [
+                    0.56328125,
+                    0.81171875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sports-e08",
+            "title": "토끼의 줄넘기",
+            "ink": "assets/art/sports-e08-ink.png",
+            "map": "assets/art/sports-e08-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.16640625,
+                    0.21796875
+                  ],
+                  [
+                    0.49453125,
+                    0.29609375
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "medium": [
+          {
+            "id": "sports-e09",
+            "title": "라켓과 셔틀콕",
+            "ink": "assets/art/sports-e09-ink.png",
+            "map": "assets/art/sports-e09-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.18828125,
+                    0.18828125
+                  ],
+                  [
+                    0.62421875,
+                    0.59140625
                   ]
                 ]
               }
@@ -58,6 +144,27 @@
             ]
           },
           {
+            "id": "sports-e01",
+            "title": "축구공과 축구화",
+            "ink": "assets/art/sports-e01-ink.png",
+            "map": "assets/art/sports-e01-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.79453125,
+                    0.79453125
+                  ],
+                  [
+                    0.82890625,
+                    0.39921875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
             "id": "sports-e03",
             "title": "테니스 라켓과 공",
             "ink": "assets/art/sports-e03-ink.png",
@@ -77,7 +184,9 @@
                 ]
               }
             ]
-          },
+          }
+        ],
+        "hard": [
           {
             "id": "sports-e04",
             "title": "킥판 잡고 둥둥",
@@ -186,112 +295,47 @@
             ]
           },
           {
-            "id": "sports-e06",
-            "title": "볼링공과 볼링 핀",
-            "ink": "assets/art/sports-e06-ink.png",
-            "map": "assets/art/sports-e06-map.png",
+            "id": "sports-m06",
+            "title": "코끼리 볼링 선수",
+            "ink": "assets/art/sports-m06-ink.png",
+            "map": "assets/art/sports-m06-map.png",
             "boundaryChecks": [
               {
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.10703125,
-                    0.27421875
+                    0.80390625,
+                    0.19609375
                   ],
                   [
-                    0.56328125,
-                    0.81171875
+                    0.18515625,
+                    0.32734375
                   ]
                 ]
               }
             ]
           },
           {
-            "id": "sports-e07",
-            "title": "탁구 라켓 두 개",
-            "ink": "assets/art/sports-e07-ink.png",
-            "map": "assets/art/sports-e07-map.png",
+            "id": "sports-m03",
+            "title": "킥보드 타고 쌩",
+            "ink": "assets/art/sports-m03-ink.png",
+            "map": "assets/art/sports-m03-map.png",
             "boundaryChecks": [
               {
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.66640625,
-                    0.88984375
+                    0.82421875,
+                    0.17578125
                   ],
                   [
-                    0.67890625,
-                    0.35859375
+                    0.39765625,
+                    0.35234375
                   ]
                 ]
               }
             ]
           },
-          {
-            "id": "sports-e08",
-            "title": "토끼의 줄넘기",
-            "ink": "assets/art/sports-e08-ink.png",
-            "map": "assets/art/sports-e08-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.16640625,
-                    0.21796875
-                  ],
-                  [
-                    0.49453125,
-                    0.29609375
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "sports-e09",
-            "title": "라켓과 셔틀콕",
-            "ink": "assets/art/sports-e09-ink.png",
-            "map": "assets/art/sports-e09-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.18828125,
-                    0.18828125
-                  ],
-                  [
-                    0.62421875,
-                    0.59140625
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "sports-e10",
-            "title": "야구 글러브와 공",
-            "ink": "assets/art/sports-e10-ink.png",
-            "map": "assets/art/sports-e10-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.87265625,
-                    0.12578125
-                  ],
-                  [
-                    0.16015625,
-                    0.38984375
-                  ]
-                ]
-              }
-            ]
-          }
-        ],
-        "medium": [
           {
             "id": "sports-m01",
             "title": "토끼의 슛",
@@ -335,27 +379,6 @@
             ]
           },
           {
-            "id": "sports-m03",
-            "title": "킥보드 타고 쌩",
-            "ink": "assets/art/sports-m03-ink.png",
-            "map": "assets/art/sports-m03-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.82421875,
-                    0.17578125
-                  ],
-                  [
-                    0.39765625,
-                    0.35234375
-                  ]
-                ]
-              }
-            ]
-          },
-          {
             "id": "sports-m04",
             "title": "수달의 탁구 대결",
             "ink": "assets/art/sports-m04-ink.png",
@@ -392,27 +415,6 @@
                   [
                     0.10546875,
                     0.74609375
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "sports-m06",
-            "title": "코끼리 볼링 선수",
-            "ink": "assets/art/sports-m06-ink.png",
-            "map": "assets/art/sports-m06-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.80390625,
-                    0.19609375
-                  ],
-                  [
-                    0.18515625,
-                    0.32734375
                   ]
                 ]
               }
@@ -501,9 +503,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "hard": [
+          },
           {
             "id": "sports-h01",
             "title": "이어달리기 바통 전달",
@@ -758,100 +758,6 @@
       "pages": {
         "easy": [
           {
-            "id": "travel-e01",
-            "title": "일본 · 종이학 접기",
-            "ink": "assets/art/travel-e01-ink.png",
-            "map": "assets/art/travel-e01-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.16484375,
-                    0.16484375
-                  ],
-                  [
-                    0.49453125,
-                    0.81796875
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.16484375,
-                    0.16484375
-                  ],
-                  [
-                    0.62265625,
-                    0.60859375
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.49453125,
-                    0.81796875
-                  ],
-                  [
-                    0.62265625,
-                    0.60859375
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "travel-e02",
-            "title": "벨기에 · 와플 한 접시",
-            "ink": "assets/art/travel-e02-ink.png",
-            "map": "assets/art/travel-e02-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.16640625,
-                    0.16640625
-                  ],
-                  [
-                    0.84140625,
-                    0.56796875
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.16640625,
-                    0.16640625
-                  ],
-                  [
-                    0.40390625,
-                    0.72265625
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.84140625,
-                    0.56796875
-                  ],
-                  [
-                    0.40390625,
-                    0.72265625
-                  ]
-                ]
-              }
-            ]
-          },
-          {
             "id": "travel-e03",
             "title": "네덜란드 · 나무 신발 클롬펜",
             "ink": "assets/art/travel-e03-ink.png",
@@ -899,21 +805,21 @@
             ]
           },
           {
-            "id": "travel-e04",
-            "title": "스위스 · 치즈 퐁뒤",
-            "ink": "assets/art/travel-e04-ink.png",
-            "map": "assets/art/travel-e04-map.png",
+            "id": "travel-e01",
+            "title": "일본 · 종이학 접기",
+            "ink": "assets/art/travel-e01-ink.png",
+            "map": "assets/art/travel-e01-map.png",
             "boundaryChecks": [
               {
                 "kind": "background / colorable-1",
                 "points": [
                   [
-                    0.86953125,
-                    0.63046875
+                    0.16484375,
+                    0.16484375
                   ],
                   [
-                    0.58671875,
-                    0.55390625
+                    0.49453125,
+                    0.81796875
                   ]
                 ]
               },
@@ -921,12 +827,12 @@
                 "kind": "background / colorable-2",
                 "points": [
                   [
-                    0.86953125,
-                    0.63046875
+                    0.16484375,
+                    0.16484375
                   ],
                   [
-                    0.47578125,
-                    0.43515625
+                    0.62265625,
+                    0.60859375
                   ]
                 ]
               },
@@ -934,153 +840,12 @@
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.58671875,
-                    0.55390625
+                    0.49453125,
+                    0.81796875
                   ],
                   [
-                    0.47578125,
-                    0.43515625
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "travel-e05",
-            "title": "에콰도르 · 토키야 밀짚모자",
-            "ink": "assets/art/travel-e05-ink.png",
-            "map": "assets/art/travel-e05-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.16796875,
-                    0.16796875
-                  ],
-                  [
-                    0.57578125,
-                    0.54609375
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.16796875,
-                    0.16796875
-                  ],
-                  [
-                    0.55546875,
-                    0.27578125
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.57578125,
-                    0.54609375
-                  ],
-                  [
-                    0.55546875,
-                    0.27578125
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "travel-e06",
-            "title": "대한민국 · 한복의 고름",
-            "ink": "assets/art/travel-e06-ink.png",
-            "map": "assets/art/travel-e06-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.17265625,
-                    0.17265625
-                  ],
-                  [
-                    0.67421875,
-                    0.83203125
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.17265625,
-                    0.17265625
-                  ],
-                  [
-                    0.51796875,
-                    0.63828125
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.67421875,
-                    0.83203125
-                  ],
-                  [
-                    0.51796875,
-                    0.63828125
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "travel-e07",
-            "title": "스웨덴 · 달라 목각 말",
-            "ink": "assets/art/travel-e07-ink.png",
-            "map": "assets/art/travel-e07-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.82734375,
-                    0.16953125
-                  ],
-                  [
-                    0.79921875,
-                    0.68046875
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.82734375,
-                    0.16953125
-                  ],
-                  [
-                    0.31640625,
-                    0.24609375
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.79921875,
-                    0.68046875
-                  ],
-                  [
-                    0.31640625,
-                    0.24609375
+                    0.62265625,
+                    0.60859375
                   ]
                 ]
               }
@@ -1128,53 +893,6 @@
                   [
                     0.58671875,
                     0.48984375
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "travel-e09",
-            "title": "그리스 · 두 손잡이 암포라",
-            "ink": "assets/art/travel-e09-ink.png",
-            "map": "assets/art/travel-e09-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "background / colorable-1",
-                "points": [
-                  [
-                    0.84765625,
-                    0.84453125
-                  ],
-                  [
-                    0.49921875,
-                    0.46640625
-                  ]
-                ]
-              },
-              {
-                "kind": "background / colorable-2",
-                "points": [
-                  [
-                    0.84765625,
-                    0.84453125
-                  ],
-                  [
-                    0.44453125,
-                    0.26484375
-                  ]
-                ]
-              },
-              {
-                "kind": "colorable-1 / colorable-2",
-                "points": [
-                  [
-                    0.49921875,
-                    0.46640625
-                  ],
-                  [
-                    0.44453125,
-                    0.26484375
                   ]
                 ]
               }
@@ -1230,21 +948,21 @@
         ],
         "medium": [
           {
-            "id": "travel-m01",
-            "title": "이탈리아 · 나폴리 피자 굽기",
-            "ink": "assets/art/travel-m01-ink.png",
-            "map": "assets/art/travel-m01-map.png",
+            "id": "travel-e07",
+            "title": "스웨덴 · 달라 목각 말",
+            "ink": "assets/art/travel-e07-ink.png",
+            "map": "assets/art/travel-e07-map.png",
             "boundaryChecks": [
               {
                 "kind": "background / colorable-1",
                 "points": [
                   [
-                    0.14921875,
-                    0.14921875
+                    0.82734375,
+                    0.16953125
                   ],
                   [
-                    0.43828125,
-                    0.37421875
+                    0.79921875,
+                    0.68046875
                   ]
                 ]
               },
@@ -1252,12 +970,12 @@
                 "kind": "background / colorable-2",
                 "points": [
                   [
-                    0.14921875,
-                    0.14921875
+                    0.82734375,
+                    0.16953125
                   ],
                   [
-                    0.65078125,
-                    0.61328125
+                    0.31640625,
+                    0.24609375
                   ]
                 ]
               },
@@ -1265,33 +983,33 @@
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.43828125,
-                    0.37421875
+                    0.79921875,
+                    0.68046875
                   ],
                   [
-                    0.65078125,
-                    0.61328125
+                    0.31640625,
+                    0.24609375
                   ]
                 ]
               }
             ]
           },
           {
-            "id": "travel-m02",
-            "title": "베트남 · 호이안의 등불",
-            "ink": "assets/art/travel-m02-ink.png",
-            "map": "assets/art/travel-m02-map.png",
+            "id": "travel-e02",
+            "title": "벨기에 · 와플 한 접시",
+            "ink": "assets/art/travel-e02-ink.png",
+            "map": "assets/art/travel-e02-map.png",
             "boundaryChecks": [
               {
                 "kind": "background / colorable-1",
                 "points": [
                   [
-                    0.39609375,
-                    0.89609375
+                    0.16640625,
+                    0.16640625
                   ],
                   [
-                    0.11484375,
-                    0.16171875
+                    0.84140625,
+                    0.56796875
                   ]
                 ]
               },
@@ -1299,12 +1017,12 @@
                 "kind": "background / colorable-2",
                 "points": [
                   [
-                    0.39609375,
-                    0.89609375
+                    0.16640625,
+                    0.16640625
                   ],
                   [
-                    0.12890625,
-                    0.59140625
+                    0.40390625,
+                    0.72265625
                   ]
                 ]
               },
@@ -1312,12 +1030,155 @@
                 "kind": "colorable-1 / colorable-2",
                 "points": [
                   [
-                    0.11484375,
-                    0.16171875
+                    0.84140625,
+                    0.56796875
                   ],
                   [
-                    0.12890625,
-                    0.59140625
+                    0.40390625,
+                    0.72265625
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "travel-e06",
+            "title": "대한민국 · 한복의 고름",
+            "ink": "assets/art/travel-e06-ink.png",
+            "map": "assets/art/travel-e06-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.17265625,
+                    0.17265625
+                  ],
+                  [
+                    0.67421875,
+                    0.83203125
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.17265625,
+                    0.17265625
+                  ],
+                  [
+                    0.51796875,
+                    0.63828125
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.67421875,
+                    0.83203125
+                  ],
+                  [
+                    0.51796875,
+                    0.63828125
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "travel-e09",
+            "title": "그리스 · 두 손잡이 암포라",
+            "ink": "assets/art/travel-e09-ink.png",
+            "map": "assets/art/travel-e09-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.84765625,
+                    0.84453125
+                  ],
+                  [
+                    0.49921875,
+                    0.46640625
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.84765625,
+                    0.84453125
+                  ],
+                  [
+                    0.44453125,
+                    0.26484375
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.49921875,
+                    0.46640625
+                  ],
+                  [
+                    0.44453125,
+                    0.26484375
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "hard": [
+          {
+            "id": "travel-e05",
+            "title": "에콰도르 · 토키야 밀짚모자",
+            "ink": "assets/art/travel-e05-ink.png",
+            "map": "assets/art/travel-e05-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.16796875,
+                    0.16796875
+                  ],
+                  [
+                    0.57578125,
+                    0.54609375
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.16796875,
+                    0.16796875
+                  ],
+                  [
+                    0.55546875,
+                    0.27578125
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.57578125,
+                    0.54609375
+                  ],
+                  [
+                    0.55546875,
+                    0.27578125
                   ]
                 ]
               }
@@ -1412,6 +1273,147 @@
                   [
                     0.20546875,
                     0.63671875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "travel-e04",
+            "title": "스위스 · 치즈 퐁뒤",
+            "ink": "assets/art/travel-e04-ink.png",
+            "map": "assets/art/travel-e04-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.86953125,
+                    0.63046875
+                  ],
+                  [
+                    0.58671875,
+                    0.55390625
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.86953125,
+                    0.63046875
+                  ],
+                  [
+                    0.47578125,
+                    0.43515625
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.58671875,
+                    0.55390625
+                  ],
+                  [
+                    0.47578125,
+                    0.43515625
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "travel-m01",
+            "title": "이탈리아 · 나폴리 피자 굽기",
+            "ink": "assets/art/travel-m01-ink.png",
+            "map": "assets/art/travel-m01-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.14921875,
+                    0.14921875
+                  ],
+                  [
+                    0.43828125,
+                    0.37421875
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.14921875,
+                    0.14921875
+                  ],
+                  [
+                    0.65078125,
+                    0.61328125
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.43828125,
+                    0.37421875
+                  ],
+                  [
+                    0.65078125,
+                    0.61328125
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "travel-m02",
+            "title": "베트남 · 호이안의 등불",
+            "ink": "assets/art/travel-m02-ink.png",
+            "map": "assets/art/travel-m02-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "background / colorable-1",
+                "points": [
+                  [
+                    0.39609375,
+                    0.89609375
+                  ],
+                  [
+                    0.11484375,
+                    0.16171875
+                  ]
+                ]
+              },
+              {
+                "kind": "background / colorable-2",
+                "points": [
+                  [
+                    0.39609375,
+                    0.89609375
+                  ],
+                  [
+                    0.12890625,
+                    0.59140625
+                  ]
+                ]
+              },
+              {
+                "kind": "colorable-1 / colorable-2",
+                "points": [
+                  [
+                    0.11484375,
+                    0.16171875
+                  ],
+                  [
+                    0.12890625,
+                    0.59140625
                   ]
                 ]
               }
@@ -2283,9 +2285,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "hard": [
+          },
           {
             "id": "travel-h01",
             "title": "과테말라 · 하늘로 띄우는 거대한 연",
@@ -3233,7 +3233,9 @@
       "title": "공주님들의 이야기",
       "cover": "assets/ui/gris-cover-princess.png",
       "pages": {
-        "easy": [
+        "easy": [],
+        "medium": [],
+        "hard": [
           {
             "id": "princess-e01",
             "title": "백설공주 · 토끼와 사과 바구니",
@@ -4223,9 +4225,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "medium": [
+          },
           {
             "id": "princess-m01",
             "title": "백설공주 · 창가의 사과",
@@ -5215,9 +5215,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "hard": [
+          },
           {
             "id": "princess-h01",
             "title": "백설공주 · 일곱 난쟁이와 저녁 식사",
@@ -6236,106 +6234,8 @@
       "title": "우리 전래동화",
       "cover": "assets/ui/gris-cover-korean-folktales.png",
       "pages": {
-        "easy": [
-          {
-            "id": "korean-folktales-e01",
-            "title": "나무꾼의 쇠도끼",
-            "ink": "assets/art/korean-folktales-e01-ink.png",
-            "map": "assets/art/korean-folktales-e01-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "먼 산 / 하늘",
-                "points": [
-                  [
-                    0.85859375,
-                    0.28984375
-                  ],
-                  [
-                    0.52109375,
-                    0.08515625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.08515625,
-                    0.69609375
-                  ],
-                  [
-                    0.85859375,
-                    0.28984375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.08515625,
-                    0.69609375
-                  ],
-                  [
-                    0.52109375,
-                    0.08515625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.08515625,
-                    0.69609375
-                  ],
-                  [
-                    0.09609375,
-                    0.41484375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.85859375,
-                    0.28984375
-                  ],
-                  [
-                    0.52109375,
-                    0.08515625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.85859375,
-                    0.28984375
-                  ],
-                  [
-                    0.09609375,
-                    0.41484375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.52109375,
-                    0.08515625
-                  ],
-                  [
-                    0.09609375,
-                    0.41484375
-                  ]
-                ]
-              }
-            ]
-          },
+        "easy": [],
+        "medium": [
           {
             "id": "korean-folktales-e02",
             "title": "나란히 놓인 세 도끼",
@@ -6434,7 +6334,9 @@
                 ]
               }
             ]
-          },
+          }
+        ],
+        "hard": [
           {
             "id": "korean-folktales-e03",
             "title": "둥지의 제비",
@@ -6529,6 +6431,105 @@
                   [
                     0.64765625,
                     0.44296875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "korean-folktales-e06",
+            "title": "떡을 든 호랑이",
+            "ink": "assets/art/korean-folktales-e06-ink.png",
+            "map": "assets/art/korean-folktales-e06-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "호랑이 얼굴 / 보자기",
+                "points": [
+                  [
+                    0.35859375,
+                    0.47578125
+                  ],
+                  [
+                    0.14921875,
+                    0.59296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.87578125,
+                    0.87578125
+                  ],
+                  [
+                    0.35859375,
+                    0.47578125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.87578125,
+                    0.87578125
+                  ],
+                  [
+                    0.30859375,
+                    0.90859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.87578125,
+                    0.87578125
+                  ],
+                  [
+                    0.14921875,
+                    0.59296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.35859375,
+                    0.47578125
+                  ],
+                  [
+                    0.30859375,
+                    0.90859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.35859375,
+                    0.47578125
+                  ],
+                  [
+                    0.14921875,
+                    0.59296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.30859375,
+                    0.90859375
+                  ],
+                  [
+                    0.14921875,
+                    0.59296875
                   ]
                 ]
               }
@@ -6634,6 +6635,105 @@
             ]
           },
           {
+            "id": "korean-folktales-e01",
+            "title": "나무꾼의 쇠도끼",
+            "ink": "assets/art/korean-folktales-e01-ink.png",
+            "map": "assets/art/korean-folktales-e01-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "먼 산 / 하늘",
+                "points": [
+                  [
+                    0.85859375,
+                    0.28984375
+                  ],
+                  [
+                    0.52109375,
+                    0.08515625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.08515625,
+                    0.69609375
+                  ],
+                  [
+                    0.85859375,
+                    0.28984375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.08515625,
+                    0.69609375
+                  ],
+                  [
+                    0.52109375,
+                    0.08515625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.08515625,
+                    0.69609375
+                  ],
+                  [
+                    0.09609375,
+                    0.41484375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.85859375,
+                    0.28984375
+                  ],
+                  [
+                    0.52109375,
+                    0.08515625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.85859375,
+                    0.28984375
+                  ],
+                  [
+                    0.09609375,
+                    0.41484375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.52109375,
+                    0.08515625
+                  ],
+                  [
+                    0.09609375,
+                    0.41484375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
             "id": "korean-folktales-e05",
             "title": "해와 달을 품은 오누이",
             "ink": "assets/art/korean-folktales-e05-ink.png",
@@ -6727,105 +6827,6 @@
                   [
                     0.70234375,
                     0.32421875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "korean-folktales-e06",
-            "title": "떡을 든 호랑이",
-            "ink": "assets/art/korean-folktales-e06-ink.png",
-            "map": "assets/art/korean-folktales-e06-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "호랑이 얼굴 / 보자기",
-                "points": [
-                  [
-                    0.35859375,
-                    0.47578125
-                  ],
-                  [
-                    0.14921875,
-                    0.59296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.87578125,
-                    0.87578125
-                  ],
-                  [
-                    0.35859375,
-                    0.47578125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.87578125,
-                    0.87578125
-                  ],
-                  [
-                    0.30859375,
-                    0.90859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.87578125,
-                    0.87578125
-                  ],
-                  [
-                    0.14921875,
-                    0.59296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.35859375,
-                    0.47578125
-                  ],
-                  [
-                    0.30859375,
-                    0.90859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.35859375,
-                    0.47578125
-                  ],
-                  [
-                    0.14921875,
-                    0.59296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.30859375,
-                    0.90859375
-                  ],
-                  [
-                    0.14921875,
-                    0.59296875
                   ]
                 ]
               }
@@ -7226,9 +7227,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "medium": [
+          },
           {
             "id": "korean-folktales-m01",
             "title": "연못에 빠진 도끼",
@@ -8218,9 +8217,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "hard": [
+          },
           {
             "id": "korean-folktales-h01",
             "title": "자기 도끼를 가리킨 나무꾼",
@@ -9241,6 +9238,206 @@
       "pages": {
         "easy": [
           {
+            "id": "european-folktales-e10",
+            "title": "싹이 난 화분",
+            "ink": "assets/art/european-folktales-e10-ink.png",
+            "map": "assets/art/european-folktales-e10-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "화분 몸통 / 화분 테두리",
+                "points": [
+                  [
+                    0.48203125,
+                    0.84296875
+                  ],
+                  [
+                    0.53046875,
+                    0.68046875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.20859375,
+                    0.20859375
+                  ],
+                  [
+                    0.21328125,
+                    0.91640625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.20859375,
+                    0.20859375
+                  ],
+                  [
+                    0.48203125,
+                    0.84296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.20859375,
+                    0.20859375
+                  ],
+                  [
+                    0.53046875,
+                    0.68046875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.21328125,
+                    0.91640625
+                  ],
+                  [
+                    0.48203125,
+                    0.84296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.21328125,
+                    0.91640625
+                  ],
+                  [
+                    0.53046875,
+                    0.68046875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.48203125,
+                    0.84296875
+                  ],
+                  [
+                    0.53046875,
+                    0.68046875
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "medium": [
+          {
+            "id": "european-folktales-e02",
+            "title": "벽돌을 든 아기 돼지",
+            "ink": "assets/art/european-folktales-e02-ink.png",
+            "map": "assets/art/european-folktales-e02-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "돼지 발밑 땅 / 아기 돼지 몸",
+                "points": [
+                  [
+                    0.83515625,
+                    0.92109375
+                  ],
+                  [
+                    0.48515625,
+                    0.61953125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.74609375,
+                    0.10390625
+                  ],
+                  [
+                    0.83515625,
+                    0.92109375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.74609375,
+                    0.10390625
+                  ],
+                  [
+                    0.48515625,
+                    0.61953125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.74609375,
+                    0.10390625
+                  ],
+                  [
+                    0.90546875,
+                    0.63828125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.83515625,
+                    0.92109375
+                  ],
+                  [
+                    0.48515625,
+                    0.61953125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.83515625,
+                    0.92109375
+                  ],
+                  [
+                    0.90546875,
+                    0.63828125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.48515625,
+                    0.61953125
+                  ],
+                  [
+                    0.90546875,
+                    0.63828125
+                  ]
+                ]
+              }
+            ]
+          },
+          {
             "id": "european-folktales-e01",
             "title": "짚단을 든 아기 돼지",
             "ink": "assets/art/european-folktales-e01-ink.png",
@@ -9338,23 +9535,25 @@
                 ]
               }
             ]
-          },
+          }
+        ],
+        "hard": [
           {
-            "id": "european-folktales-e02",
-            "title": "벽돌을 든 아기 돼지",
-            "ink": "assets/art/european-folktales-e02-ink.png",
-            "map": "assets/art/european-folktales-e02-map.png",
+            "id": "european-folktales-e06",
+            "title": "과자로 만든 집",
+            "ink": "assets/art/european-folktales-e06-ink.png",
+            "map": "assets/art/european-folktales-e06-map.png",
             "boundaryChecks": [
               {
-                "kind": "돼지 발밑 땅 / 아기 돼지 몸",
+                "kind": "과자집 옆 하늘 / 과자집 벽",
                 "points": [
                   [
-                    0.83515625,
-                    0.92109375
+                    0.13671875,
+                    0.13671875
                   ],
                   [
-                    0.48515625,
-                    0.61953125
+                    0.64921875,
+                    0.54140625
                   ]
                 ]
               },
@@ -9362,12 +9561,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 2",
                 "points": [
                   [
-                    0.74609375,
-                    0.10390625
+                    0.13671875,
+                    0.13671875
                   ],
                   [
-                    0.83515625,
-                    0.92109375
+                    0.64921875,
+                    0.54140625
                   ]
                 ]
               },
@@ -9375,12 +9574,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 3",
                 "points": [
                   [
-                    0.74609375,
-                    0.10390625
+                    0.13671875,
+                    0.13671875
                   ],
                   [
-                    0.48515625,
-                    0.61953125
+                    0.16015625,
+                    0.39140625
                   ]
                 ]
               },
@@ -9388,12 +9587,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 4",
                 "points": [
                   [
-                    0.74609375,
-                    0.10390625
+                    0.13671875,
+                    0.13671875
                   ],
                   [
-                    0.90546875,
-                    0.63828125
+                    0.94296875,
+                    0.94296875
                   ]
                 ]
               },
@@ -9401,12 +9600,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 3",
                 "points": [
                   [
-                    0.83515625,
-                    0.92109375
+                    0.64921875,
+                    0.54140625
                   ],
                   [
-                    0.48515625,
-                    0.61953125
+                    0.16015625,
+                    0.39140625
                   ]
                 ]
               },
@@ -9414,12 +9613,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 4",
                 "points": [
                   [
-                    0.83515625,
-                    0.92109375
+                    0.64921875,
+                    0.54140625
                   ],
                   [
-                    0.90546875,
-                    0.63828125
+                    0.94296875,
+                    0.94296875
                   ]
                 ]
               },
@@ -9427,12 +9626,309 @@
                 "kind": "자동 검사: 독립 구역 3 / 4",
                 "points": [
                   [
-                    0.48515625,
-                    0.61953125
+                    0.16015625,
+                    0.39140625
                   ],
                   [
-                    0.90546875,
-                    0.63828125
+                    0.94296875,
+                    0.94296875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "european-folktales-e09",
+            "title": "잭의 콩 세 알",
+            "ink": "assets/art/european-folktales-e09-ink.png",
+            "map": "assets/art/european-folktales-e09-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "잭의 머리카락 / 얼굴",
+                "points": [
+                  [
+                    0.27265625,
+                    0.10859375
+                  ],
+                  [
+                    0.30546875,
+                    0.41171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.86328125,
+                    0.13515625
+                  ],
+                  [
+                    0.63828125,
+                    0.92890625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.86328125,
+                    0.13515625
+                  ],
+                  [
+                    0.27265625,
+                    0.10859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.86328125,
+                    0.13515625
+                  ],
+                  [
+                    0.30546875,
+                    0.41171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.63828125,
+                    0.92890625
+                  ],
+                  [
+                    0.27265625,
+                    0.10859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.63828125,
+                    0.92890625
+                  ],
+                  [
+                    0.30546875,
+                    0.41171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.27265625,
+                    0.10859375
+                  ],
+                  [
+                    0.30546875,
+                    0.41171875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "european-folktales-e07",
+            "title": "당나귀와 북",
+            "ink": "assets/art/european-folktales-e07-ink.png",
+            "map": "assets/art/european-folktales-e07-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "당나귀 몸 / 풀밭",
+                "points": [
+                  [
+                    0.44453125,
+                    0.46015625
+                  ],
+                  [
+                    0.30859375,
+                    0.91171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.18515625,
+                    0.18515625
+                  ],
+                  [
+                    0.44453125,
+                    0.46015625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.18515625,
+                    0.18515625
+                  ],
+                  [
+                    0.30859375,
+                    0.91171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.18515625,
+                    0.18515625
+                  ],
+                  [
+                    0.32578125,
+                    0.67890625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.44453125,
+                    0.46015625
+                  ],
+                  [
+                    0.30859375,
+                    0.91171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.44453125,
+                    0.46015625
+                  ],
+                  [
+                    0.32578125,
+                    0.67890625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.30859375,
+                    0.91171875
+                  ],
+                  [
+                    0.32578125,
+                    0.67890625
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "european-folktales-e08",
+            "title": "울타리 위 수탉과 고양이",
+            "ink": "assets/art/european-folktales-e08-ink.png",
+            "map": "assets/art/european-folktales-e08-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "고양이 몸 / 수탉 날개",
+                "points": [
+                  [
+                    0.72421875,
+                    0.63515625
+                  ],
+                  [
+                    0.39609375,
+                    0.34296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.81640625,
+                    0.20390625
+                  ],
+                  [
+                    0.72421875,
+                    0.63515625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.81640625,
+                    0.20390625
+                  ],
+                  [
+                    0.39609375,
+                    0.34296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.81640625,
+                    0.20390625
+                  ],
+                  [
+                    0.24609375,
+                    0.63671875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.72421875,
+                    0.63515625
+                  ],
+                  [
+                    0.39609375,
+                    0.34296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.72421875,
+                    0.63515625
+                  ],
+                  [
+                    0.24609375,
+                    0.63671875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.39609375,
+                    0.34296875
+                  ],
+                  [
+                    0.24609375,
+                    0.63671875
                   ]
                 ]
               }
@@ -9735,503 +10231,6 @@
               }
             ]
           },
-          {
-            "id": "european-folktales-e06",
-            "title": "과자로 만든 집",
-            "ink": "assets/art/european-folktales-e06-ink.png",
-            "map": "assets/art/european-folktales-e06-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "과자집 옆 하늘 / 과자집 벽",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.64921875,
-                    0.54140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.64921875,
-                    0.54140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.16015625,
-                    0.39140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.94296875,
-                    0.94296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.64921875,
-                    0.54140625
-                  ],
-                  [
-                    0.16015625,
-                    0.39140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.64921875,
-                    0.54140625
-                  ],
-                  [
-                    0.94296875,
-                    0.94296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.16015625,
-                    0.39140625
-                  ],
-                  [
-                    0.94296875,
-                    0.94296875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "european-folktales-e07",
-            "title": "당나귀와 북",
-            "ink": "assets/art/european-folktales-e07-ink.png",
-            "map": "assets/art/european-folktales-e07-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "당나귀 몸 / 풀밭",
-                "points": [
-                  [
-                    0.44453125,
-                    0.46015625
-                  ],
-                  [
-                    0.30859375,
-                    0.91171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.18515625,
-                    0.18515625
-                  ],
-                  [
-                    0.44453125,
-                    0.46015625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.18515625,
-                    0.18515625
-                  ],
-                  [
-                    0.30859375,
-                    0.91171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.18515625,
-                    0.18515625
-                  ],
-                  [
-                    0.32578125,
-                    0.67890625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.44453125,
-                    0.46015625
-                  ],
-                  [
-                    0.30859375,
-                    0.91171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.44453125,
-                    0.46015625
-                  ],
-                  [
-                    0.32578125,
-                    0.67890625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.30859375,
-                    0.91171875
-                  ],
-                  [
-                    0.32578125,
-                    0.67890625
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "european-folktales-e08",
-            "title": "울타리 위 수탉과 고양이",
-            "ink": "assets/art/european-folktales-e08-ink.png",
-            "map": "assets/art/european-folktales-e08-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "고양이 몸 / 수탉 날개",
-                "points": [
-                  [
-                    0.72421875,
-                    0.63515625
-                  ],
-                  [
-                    0.39609375,
-                    0.34296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.81640625,
-                    0.20390625
-                  ],
-                  [
-                    0.72421875,
-                    0.63515625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.81640625,
-                    0.20390625
-                  ],
-                  [
-                    0.39609375,
-                    0.34296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.81640625,
-                    0.20390625
-                  ],
-                  [
-                    0.24609375,
-                    0.63671875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.72421875,
-                    0.63515625
-                  ],
-                  [
-                    0.39609375,
-                    0.34296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.72421875,
-                    0.63515625
-                  ],
-                  [
-                    0.24609375,
-                    0.63671875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.39609375,
-                    0.34296875
-                  ],
-                  [
-                    0.24609375,
-                    0.63671875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "european-folktales-e09",
-            "title": "잭의 콩 세 알",
-            "ink": "assets/art/european-folktales-e09-ink.png",
-            "map": "assets/art/european-folktales-e09-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "잭의 머리카락 / 얼굴",
-                "points": [
-                  [
-                    0.27265625,
-                    0.10859375
-                  ],
-                  [
-                    0.30546875,
-                    0.41171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.86328125,
-                    0.13515625
-                  ],
-                  [
-                    0.63828125,
-                    0.92890625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.86328125,
-                    0.13515625
-                  ],
-                  [
-                    0.27265625,
-                    0.10859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.86328125,
-                    0.13515625
-                  ],
-                  [
-                    0.30546875,
-                    0.41171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.63828125,
-                    0.92890625
-                  ],
-                  [
-                    0.27265625,
-                    0.10859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.63828125,
-                    0.92890625
-                  ],
-                  [
-                    0.30546875,
-                    0.41171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.27265625,
-                    0.10859375
-                  ],
-                  [
-                    0.30546875,
-                    0.41171875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "european-folktales-e10",
-            "title": "싹이 난 화분",
-            "ink": "assets/art/european-folktales-e10-ink.png",
-            "map": "assets/art/european-folktales-e10-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "화분 몸통 / 화분 테두리",
-                "points": [
-                  [
-                    0.48203125,
-                    0.84296875
-                  ],
-                  [
-                    0.53046875,
-                    0.68046875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.20859375,
-                    0.20859375
-                  ],
-                  [
-                    0.21328125,
-                    0.91640625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.20859375,
-                    0.20859375
-                  ],
-                  [
-                    0.48203125,
-                    0.84296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.20859375,
-                    0.20859375
-                  ],
-                  [
-                    0.53046875,
-                    0.68046875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.21328125,
-                    0.91640625
-                  ],
-                  [
-                    0.48203125,
-                    0.84296875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.21328125,
-                    0.91640625
-                  ],
-                  [
-                    0.53046875,
-                    0.68046875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.48203125,
-                    0.84296875
-                  ],
-                  [
-                    0.53046875,
-                    0.68046875
-                  ]
-                ]
-              }
-            ]
-          }
-        ],
-        "medium": [
           {
             "id": "european-folktales-m01",
             "title": "짚집과 나무집 짓기",
@@ -11221,9 +11220,7 @@
                 ]
               }
             ]
-          }
-        ],
-        "hard": [
+          },
           {
             "id": "european-folktales-h01",
             "title": "벽돌집 창가의 삼 형제",
@@ -12242,23 +12239,24 @@
       "title": "이솝우화",
       "cover": "assets/ui/gris-cover-aesop-fables.png",
       "pages": {
-        "easy": [
+        "easy": [],
+        "medium": [
           {
-            "id": "aesop-fables-e01",
-            "title": "달리기 준비하는 토끼",
-            "ink": "assets/art/aesop-fables-e01-ink.png",
-            "map": "assets/art/aesop-fables-e01-map.png",
+            "id": "aesop-fables-e07",
+            "title": "넓은 접시를 든 여우",
+            "ink": "assets/art/aesop-fables-e07-ink.png",
+            "map": "assets/art/aesop-fables-e07-map.png",
             "boundaryChecks": [
               {
-                "kind": "경주장 하늘 / 토끼 몸",
+                "kind": "여우 얼굴 / 여우 뒷다리",
                 "points": [
                   [
-                    0.19453125,
-                    0.10234375
+                    0.44140625,
+                    0.38671875
                   ],
                   [
-                    0.44921875,
-                    0.52265625
+                    0.38984375,
+                    0.71171875
                   ]
                 ]
               },
@@ -12266,12 +12264,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 2",
                 "points": [
                   [
-                    0.19453125,
-                    0.10234375
+                    0.84765625,
+                    0.15234375
                   ],
                   [
-                    0.71328125,
-                    0.92109375
+                    0.76796875,
+                    0.89140625
                   ]
                 ]
               },
@@ -12279,12 +12277,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 3",
                 "points": [
                   [
-                    0.19453125,
-                    0.10234375
+                    0.84765625,
+                    0.15234375
                   ],
                   [
-                    0.44921875,
-                    0.52265625
+                    0.44140625,
+                    0.38671875
                   ]
                 ]
               },
@@ -12292,12 +12290,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 4",
                 "points": [
                   [
-                    0.19453125,
-                    0.10234375
+                    0.84765625,
+                    0.15234375
                   ],
                   [
-                    0.17421875,
-                    0.50078125
+                    0.38984375,
+                    0.71171875
                   ]
                 ]
               },
@@ -12305,12 +12303,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 3",
                 "points": [
                   [
-                    0.71328125,
-                    0.92109375
+                    0.76796875,
+                    0.89140625
                   ],
                   [
-                    0.44921875,
-                    0.52265625
+                    0.44140625,
+                    0.38671875
                   ]
                 ]
               },
@@ -12318,12 +12316,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 4",
                 "points": [
                   [
-                    0.71328125,
-                    0.92109375
+                    0.76796875,
+                    0.89140625
                   ],
                   [
-                    0.17421875,
-                    0.50078125
+                    0.38984375,
+                    0.71171875
                   ]
                 ]
               },
@@ -12331,33 +12329,33 @@
                 "kind": "자동 검사: 독립 구역 3 / 4",
                 "points": [
                   [
-                    0.44921875,
-                    0.52265625
+                    0.44140625,
+                    0.38671875
                   ],
                   [
-                    0.17421875,
-                    0.50078125
+                    0.38984375,
+                    0.71171875
                   ]
                 ]
               }
             ]
           },
           {
-            "id": "aesop-fables-e02",
-            "title": "한 걸음씩 걷는 거북이",
-            "ink": "assets/art/aesop-fables-e02-ink.png",
-            "map": "assets/art/aesop-fables-e02-map.png",
+            "id": "aesop-fables-e09",
+            "title": "물병을 발견한 까마귀",
+            "ink": "assets/art/aesop-fables-e09-ink.png",
+            "map": "assets/art/aesop-fables-e09-map.png",
             "boundaryChecks": [
               {
-                "kind": "거북 얼굴 / 등껍질 가장자리",
+                "kind": "물병 몸통 / 까마귀 얼굴",
                 "points": [
                   [
-                    0.68671875,
-                    0.47578125
+                    0.72734375,
+                    0.66171875
                   ],
                   [
-                    0.57109375,
-                    0.50078125
+                    0.33984375,
+                    0.38515625
                   ]
                 ]
               },
@@ -12365,12 +12363,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 2",
                 "points": [
                   [
-                    0.54765625,
-                    0.09609375
+                    0.16484375,
+                    0.16484375
                   ],
                   [
-                    0.68671875,
-                    0.47578125
+                    0.50390625,
+                    0.89609375
                   ]
                 ]
               },
@@ -12378,12 +12376,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 3",
                 "points": [
                   [
-                    0.54765625,
-                    0.09609375
+                    0.16484375,
+                    0.16484375
                   ],
                   [
-                    0.57109375,
-                    0.50078125
+                    0.72734375,
+                    0.66171875
                   ]
                 ]
               },
@@ -12391,12 +12389,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 4",
                 "points": [
                   [
-                    0.54765625,
-                    0.09609375
+                    0.16484375,
+                    0.16484375
                   ],
                   [
-                    0.79453125,
-                    0.10390625
+                    0.33984375,
+                    0.38515625
                   ]
                 ]
               },
@@ -12404,12 +12402,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 3",
                 "points": [
                   [
-                    0.68671875,
-                    0.47578125
+                    0.50390625,
+                    0.89609375
                   ],
                   [
-                    0.57109375,
-                    0.50078125
+                    0.72734375,
+                    0.66171875
                   ]
                 ]
               },
@@ -12417,12 +12415,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 4",
                 "points": [
                   [
-                    0.68671875,
-                    0.47578125
+                    0.50390625,
+                    0.89609375
                   ],
                   [
-                    0.79453125,
-                    0.10390625
+                    0.33984375,
+                    0.38515625
                   ]
                 ]
               },
@@ -12430,12 +12428,210 @@
                 "kind": "자동 검사: 독립 구역 3 / 4",
                 "points": [
                   [
-                    0.57109375,
-                    0.50078125
+                    0.72734375,
+                    0.66171875
                   ],
                   [
-                    0.79453125,
-                    0.10390625
+                    0.33984375,
+                    0.38515625
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-e10",
+            "title": "조약돌을 줍는 까마귀",
+            "ink": "assets/art/aesop-fables-e10-ink.png",
+            "map": "assets/art/aesop-fables-e10-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "돌이 있는 땅 / 연못",
+                "points": [
+                  [
+                    0.83671875,
+                    0.89296875
+                  ],
+                  [
+                    0.76328125,
+                    0.69609375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.28984375,
+                    0.20078125
+                  ],
+                  [
+                    0.83671875,
+                    0.89296875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.28984375,
+                    0.20078125
+                  ],
+                  [
+                    0.26484375,
+                    0.47578125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.28984375,
+                    0.20078125
+                  ],
+                  [
+                    0.76328125,
+                    0.69609375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.83671875,
+                    0.89296875
+                  ],
+                  [
+                    0.26484375,
+                    0.47578125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.83671875,
+                    0.89296875
+                  ],
+                  [
+                    0.76328125,
+                    0.69609375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.26484375,
+                    0.47578125
+                  ],
+                  [
+                    0.76328125,
+                    0.69609375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-m05",
+            "title": "생쥐를 놓아주는 사자",
+            "ink": "assets/art/aesop-fables-m05-ink.png",
+            "map": "assets/art/aesop-fables-m05-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "사자 얼굴 / 풀밭",
+                "points": [
+                  [
+                    0.40546875,
+                    0.33046875
+                  ],
+                  [
+                    0.91796875,
+                    0.49921875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.40546875,
+                    0.33046875
+                  ],
+                  [
+                    0.91796875,
+                    0.49921875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.40546875,
+                    0.33046875
+                  ],
+                  [
+                    0.71953125,
+                    0.14140625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.40546875,
+                    0.33046875
+                  ],
+                  [
+                    0.09140625,
+                    0.74765625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.91796875,
+                    0.49921875
+                  ],
+                  [
+                    0.71953125,
+                    0.14140625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.91796875,
+                    0.49921875
+                  ],
+                  [
+                    0.09140625,
+                    0.74765625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.71953125,
+                    0.14140625
+                  ],
+                  [
+                    0.09140625,
+                    0.74765625
                   ]
                 ]
               }
@@ -12535,105 +12731,6 @@
                   [
                     0.09296875,
                     0.54296875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "aesop-fables-e04",
-            "title": "풀잎에서 연주하는 베짱이",
-            "ink": "assets/art/aesop-fables-e04-ink.png",
-            "map": "assets/art/aesop-fables-e04-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "잎사귀 / 베짱이 얼굴",
-                "points": [
-                  [
-                    0.61015625,
-                    0.86796875
-                  ],
-                  [
-                    0.33984375,
-                    0.36015625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.16015625,
-                    0.14921875
-                  ],
-                  [
-                    0.61015625,
-                    0.86796875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.16015625,
-                    0.14921875
-                  ],
-                  [
-                    0.33984375,
-                    0.36015625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.16015625,
-                    0.14921875
-                  ],
-                  [
-                    0.31640625,
-                    0.65859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.61015625,
-                    0.86796875
-                  ],
-                  [
-                    0.33984375,
-                    0.36015625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.61015625,
-                    0.86796875
-                  ],
-                  [
-                    0.31640625,
-                    0.65859375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.33984375,
-                    0.36015625
-                  ],
-                  [
-                    0.31640625,
-                    0.65859375
                   ]
                 ]
               }
@@ -12838,105 +12935,6 @@
             ]
           },
           {
-            "id": "aesop-fables-e07",
-            "title": "넓은 접시를 든 여우",
-            "ink": "assets/art/aesop-fables-e07-ink.png",
-            "map": "assets/art/aesop-fables-e07-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "여우 얼굴 / 여우 뒷다리",
-                "points": [
-                  [
-                    0.44140625,
-                    0.38671875
-                  ],
-                  [
-                    0.38984375,
-                    0.71171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.84765625,
-                    0.15234375
-                  ],
-                  [
-                    0.76796875,
-                    0.89140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.84765625,
-                    0.15234375
-                  ],
-                  [
-                    0.44140625,
-                    0.38671875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.84765625,
-                    0.15234375
-                  ],
-                  [
-                    0.38984375,
-                    0.71171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.76796875,
-                    0.89140625
-                  ],
-                  [
-                    0.44140625,
-                    0.38671875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.76796875,
-                    0.89140625
-                  ],
-                  [
-                    0.38984375,
-                    0.71171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.44140625,
-                    0.38671875
-                  ],
-                  [
-                    0.38984375,
-                    0.71171875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
             "id": "aesop-fables-e08",
             "title": "목이 긴 병을 든 두루미",
             "ink": "assets/art/aesop-fables-e08-ink.png",
@@ -13036,21 +13034,21 @@
             ]
           },
           {
-            "id": "aesop-fables-e09",
-            "title": "물병을 발견한 까마귀",
-            "ink": "assets/art/aesop-fables-e09-ink.png",
-            "map": "assets/art/aesop-fables-e09-map.png",
+            "id": "aesop-fables-m09",
+            "title": "부리가 닿지 않는 물",
+            "ink": "assets/art/aesop-fables-m09-ink.png",
+            "map": "assets/art/aesop-fables-m09-map.png",
             "boundaryChecks": [
               {
-                "kind": "물병 몸통 / 까마귀 얼굴",
+                "kind": "까마귀 머리 / 물병 안쪽",
                 "points": [
                   [
-                    0.72734375,
-                    0.66171875
+                    0.46328125,
+                    0.16953125
                   ],
                   [
-                    0.33984375,
-                    0.38515625
+                    0.51328125,
+                    0.55078125
                   ]
                 ]
               },
@@ -13058,12 +13056,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 2",
                 "points": [
                   [
-                    0.16484375,
-                    0.16484375
+                    0.83359375,
+                    0.26796875
                   ],
                   [
-                    0.50390625,
-                    0.89609375
+                    0.39453125,
+                    0.87421875
                   ]
                 ]
               },
@@ -13071,12 +13069,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 3",
                 "points": [
                   [
-                    0.16484375,
-                    0.16484375
+                    0.83359375,
+                    0.26796875
                   ],
                   [
-                    0.72734375,
-                    0.66171875
+                    0.46328125,
+                    0.16953125
                   ]
                 ]
               },
@@ -13084,12 +13082,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 4",
                 "points": [
                   [
-                    0.16484375,
-                    0.16484375
+                    0.83359375,
+                    0.26796875
                   ],
                   [
-                    0.33984375,
-                    0.38515625
+                    0.51328125,
+                    0.55078125
                   ]
                 ]
               },
@@ -13097,12 +13095,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 3",
                 "points": [
                   [
-                    0.50390625,
-                    0.89609375
+                    0.39453125,
+                    0.87421875
                   ],
                   [
-                    0.72734375,
-                    0.66171875
+                    0.46328125,
+                    0.16953125
                   ]
                 ]
               },
@@ -13110,12 +13108,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 4",
                 "points": [
                   [
-                    0.50390625,
-                    0.89609375
+                    0.39453125,
+                    0.87421875
                   ],
                   [
-                    0.33984375,
-                    0.38515625
+                    0.51328125,
+                    0.55078125
                   ]
                 ]
               },
@@ -13123,33 +13121,33 @@
                 "kind": "자동 검사: 독립 구역 3 / 4",
                 "points": [
                   [
-                    0.72734375,
-                    0.66171875
+                    0.46328125,
+                    0.16953125
                   ],
                   [
-                    0.33984375,
-                    0.38515625
+                    0.51328125,
+                    0.55078125
                   ]
                 ]
               }
             ]
           },
           {
-            "id": "aesop-fables-e10",
-            "title": "조약돌을 줍는 까마귀",
-            "ink": "assets/art/aesop-fables-e10-ink.png",
-            "map": "assets/art/aesop-fables-e10-map.png",
+            "id": "aesop-fables-m10",
+            "title": "물병에 넣는 첫 돌",
+            "ink": "assets/art/aesop-fables-m10-ink.png",
+            "map": "assets/art/aesop-fables-m10-map.png",
             "boundaryChecks": [
               {
-                "kind": "돌이 있는 땅 / 연못",
+                "kind": "물병 옆 땅 / 까마귀 머리",
                 "points": [
                   [
-                    0.83671875,
-                    0.89296875
+                    0.10546875,
+                    0.89453125
                   ],
                   [
-                    0.76328125,
-                    0.69609375
+                    0.34765625,
+                    0.20703125
                   ]
                 ]
               },
@@ -13157,12 +13155,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 2",
                 "points": [
                   [
-                    0.28984375,
-                    0.20078125
+                    0.85078125,
+                    0.14921875
                   ],
                   [
-                    0.83671875,
-                    0.89296875
+                    0.10546875,
+                    0.89453125
                   ]
                 ]
               },
@@ -13170,12 +13168,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 3",
                 "points": [
                   [
-                    0.28984375,
-                    0.20078125
+                    0.85078125,
+                    0.14921875
                   ],
                   [
-                    0.26484375,
-                    0.47578125
+                    0.34765625,
+                    0.20703125
                   ]
                 ]
               },
@@ -13183,12 +13181,12 @@
                 "kind": "자동 검사: 독립 구역 1 / 4",
                 "points": [
                   [
-                    0.28984375,
-                    0.20078125
+                    0.85078125,
+                    0.14921875
                   ],
                   [
-                    0.76328125,
-                    0.69609375
+                    0.51640625,
+                    0.33984375
                   ]
                 ]
               },
@@ -13196,12 +13194,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 3",
                 "points": [
                   [
-                    0.83671875,
-                    0.89296875
+                    0.10546875,
+                    0.89453125
                   ],
                   [
-                    0.26484375,
-                    0.47578125
+                    0.34765625,
+                    0.20703125
                   ]
                 ]
               },
@@ -13209,12 +13207,12 @@
                 "kind": "자동 검사: 독립 구역 2 / 4",
                 "points": [
                   [
-                    0.83671875,
-                    0.89296875
+                    0.10546875,
+                    0.89453125
                   ],
                   [
-                    0.76328125,
-                    0.69609375
+                    0.51640625,
+                    0.33984375
                   ]
                 ]
               },
@@ -13222,19 +13220,613 @@
                 "kind": "자동 검사: 독립 구역 3 / 4",
                 "points": [
                   [
-                    0.26484375,
-                    0.47578125
+                    0.34765625,
+                    0.20703125
                   ],
                   [
-                    0.76328125,
-                    0.69609375
+                    0.51640625,
+                    0.33984375
                   ]
                 ]
               }
             ]
           }
         ],
-        "medium": [
+        "hard": [
+          {
+            "id": "aesop-fables-e01",
+            "title": "달리기 준비하는 토끼",
+            "ink": "assets/art/aesop-fables-e01-ink.png",
+            "map": "assets/art/aesop-fables-e01-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "경주장 하늘 / 토끼 몸",
+                "points": [
+                  [
+                    0.19453125,
+                    0.10234375
+                  ],
+                  [
+                    0.44921875,
+                    0.52265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.19453125,
+                    0.10234375
+                  ],
+                  [
+                    0.71328125,
+                    0.92109375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.19453125,
+                    0.10234375
+                  ],
+                  [
+                    0.44921875,
+                    0.52265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.19453125,
+                    0.10234375
+                  ],
+                  [
+                    0.17421875,
+                    0.50078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.71328125,
+                    0.92109375
+                  ],
+                  [
+                    0.44921875,
+                    0.52265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.71328125,
+                    0.92109375
+                  ],
+                  [
+                    0.17421875,
+                    0.50078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.44921875,
+                    0.52265625
+                  ],
+                  [
+                    0.17421875,
+                    0.50078125
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-e04",
+            "title": "풀잎에서 연주하는 베짱이",
+            "ink": "assets/art/aesop-fables-e04-ink.png",
+            "map": "assets/art/aesop-fables-e04-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "잎사귀 / 베짱이 얼굴",
+                "points": [
+                  [
+                    0.61015625,
+                    0.86796875
+                  ],
+                  [
+                    0.33984375,
+                    0.36015625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.16015625,
+                    0.14921875
+                  ],
+                  [
+                    0.61015625,
+                    0.86796875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.16015625,
+                    0.14921875
+                  ],
+                  [
+                    0.33984375,
+                    0.36015625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.16015625,
+                    0.14921875
+                  ],
+                  [
+                    0.31640625,
+                    0.65859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.61015625,
+                    0.86796875
+                  ],
+                  [
+                    0.33984375,
+                    0.36015625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.61015625,
+                    0.86796875
+                  ],
+                  [
+                    0.31640625,
+                    0.65859375
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.33984375,
+                    0.36015625
+                  ],
+                  [
+                    0.31640625,
+                    0.65859375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-m07",
+            "title": "여우네 수프 접시",
+            "ink": "assets/art/aesop-fables-m07-ink.png",
+            "map": "assets/art/aesop-fables-m07-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "접시 아래 땅 / 두루미 날개",
+                "points": [
+                  [
+                    0.25234375,
+                    0.90703125
+                  ],
+                  [
+                    0.84765625,
+                    0.46640625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.51796875,
+                    0.23515625
+                  ],
+                  [
+                    0.25234375,
+                    0.90703125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.51796875,
+                    0.23515625
+                  ],
+                  [
+                    0.05078125,
+                    0.05078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.51796875,
+                    0.23515625
+                  ],
+                  [
+                    0.84765625,
+                    0.46640625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.25234375,
+                    0.90703125
+                  ],
+                  [
+                    0.05078125,
+                    0.05078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.25234375,
+                    0.90703125
+                  ],
+                  [
+                    0.84765625,
+                    0.46640625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.05078125,
+                    0.05078125
+                  ],
+                  [
+                    0.84765625,
+                    0.46640625
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-h07",
+            "title": "긴 병으로 먹는 두루미",
+            "ink": "assets/art/aesop-fables-h07-ink.png",
+            "map": "assets/art/aesop-fables-h07-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "두루미 날개 / 여우 얼굴",
+                "points": [
+                  [
+                    0.13203125,
+                    0.37265625
+                  ],
+                  [
+                    0.59765625,
+                    0.53828125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.76796875,
+                    0.10546875
+                  ],
+                  [
+                    0.91328125,
+                    0.91328125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.76796875,
+                    0.10546875
+                  ],
+                  [
+                    0.13203125,
+                    0.37265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.76796875,
+                    0.10546875
+                  ],
+                  [
+                    0.59765625,
+                    0.53828125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.91328125,
+                    0.91328125
+                  ],
+                  [
+                    0.13203125,
+                    0.37265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.91328125,
+                    0.91328125
+                  ],
+                  [
+                    0.59765625,
+                    0.53828125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.13203125,
+                    0.37265625
+                  ],
+                  [
+                    0.59765625,
+                    0.53828125
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-h09",
+            "title": "조금씩 차오르는 물",
+            "ink": "assets/art/aesop-fables-h09-ink.png",
+            "map": "assets/art/aesop-fables-h09-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "투명한 물병 윗부분 / 까마귀 얼굴",
+                "points": [
+                  [
+                    0.58828125,
+                    0.53046875
+                  ],
+                  [
+                    0.33828125,
+                    0.26171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.13671875,
+                    0.13671875
+                  ],
+                  [
+                    0.32421875,
+                    0.92265625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.13671875,
+                    0.13671875
+                  ],
+                  [
+                    0.58828125,
+                    0.53046875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.13671875,
+                    0.13671875
+                  ],
+                  [
+                    0.33828125,
+                    0.26171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.32421875,
+                    0.92265625
+                  ],
+                  [
+                    0.58828125,
+                    0.53046875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.32421875,
+                    0.92265625
+                  ],
+                  [
+                    0.33828125,
+                    0.26171875
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.58828125,
+                    0.53046875
+                  ],
+                  [
+                    0.33828125,
+                    0.26171875
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aesop-fables-e02",
+            "title": "한 걸음씩 걷는 거북이",
+            "ink": "assets/art/aesop-fables-e02-ink.png",
+            "map": "assets/art/aesop-fables-e02-map.png",
+            "boundaryChecks": [
+              {
+                "kind": "거북 얼굴 / 등껍질 가장자리",
+                "points": [
+                  [
+                    0.68671875,
+                    0.47578125
+                  ],
+                  [
+                    0.57109375,
+                    0.50078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 2",
+                "points": [
+                  [
+                    0.54765625,
+                    0.09609375
+                  ],
+                  [
+                    0.68671875,
+                    0.47578125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 3",
+                "points": [
+                  [
+                    0.54765625,
+                    0.09609375
+                  ],
+                  [
+                    0.57109375,
+                    0.50078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 1 / 4",
+                "points": [
+                  [
+                    0.54765625,
+                    0.09609375
+                  ],
+                  [
+                    0.79453125,
+                    0.10390625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 3",
+                "points": [
+                  [
+                    0.68671875,
+                    0.47578125
+                  ],
+                  [
+                    0.57109375,
+                    0.50078125
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 2 / 4",
+                "points": [
+                  [
+                    0.68671875,
+                    0.47578125
+                  ],
+                  [
+                    0.79453125,
+                    0.10390625
+                  ]
+                ]
+              },
+              {
+                "kind": "자동 검사: 독립 구역 3 / 4",
+                "points": [
+                  [
+                    0.57109375,
+                    0.50078125
+                  ],
+                  [
+                    0.79453125,
+                    0.10390625
+                  ]
+                ]
+              }
+            ]
+          },
           {
             "id": "aesop-fables-m01",
             "title": "나란히 출발",
@@ -13632,105 +14224,6 @@
             ]
           },
           {
-            "id": "aesop-fables-m05",
-            "title": "생쥐를 놓아주는 사자",
-            "ink": "assets/art/aesop-fables-m05-ink.png",
-            "map": "assets/art/aesop-fables-m05-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "사자 얼굴 / 풀밭",
-                "points": [
-                  [
-                    0.40546875,
-                    0.33046875
-                  ],
-                  [
-                    0.91796875,
-                    0.49921875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.40546875,
-                    0.33046875
-                  ],
-                  [
-                    0.91796875,
-                    0.49921875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.40546875,
-                    0.33046875
-                  ],
-                  [
-                    0.71953125,
-                    0.14140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.40546875,
-                    0.33046875
-                  ],
-                  [
-                    0.09140625,
-                    0.74765625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.91796875,
-                    0.49921875
-                  ],
-                  [
-                    0.71953125,
-                    0.14140625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.91796875,
-                    0.49921875
-                  ],
-                  [
-                    0.09140625,
-                    0.74765625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.71953125,
-                    0.14140625
-                  ],
-                  [
-                    0.09140625,
-                    0.74765625
-                  ]
-                ]
-              }
-            ]
-          },
-          {
             "id": "aesop-fables-m06",
             "title": "그물에 얽힌 사자",
             "ink": "assets/art/aesop-fables-m06-ink.png",
@@ -13824,105 +14317,6 @@
                   [
                     0.92734375,
                     0.27421875
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "aesop-fables-m07",
-            "title": "여우네 수프 접시",
-            "ink": "assets/art/aesop-fables-m07-ink.png",
-            "map": "assets/art/aesop-fables-m07-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "접시 아래 땅 / 두루미 날개",
-                "points": [
-                  [
-                    0.25234375,
-                    0.90703125
-                  ],
-                  [
-                    0.84765625,
-                    0.46640625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.51796875,
-                    0.23515625
-                  ],
-                  [
-                    0.25234375,
-                    0.90703125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.51796875,
-                    0.23515625
-                  ],
-                  [
-                    0.05078125,
-                    0.05078125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.51796875,
-                    0.23515625
-                  ],
-                  [
-                    0.84765625,
-                    0.46640625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.25234375,
-                    0.90703125
-                  ],
-                  [
-                    0.05078125,
-                    0.05078125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.25234375,
-                    0.90703125
-                  ],
-                  [
-                    0.84765625,
-                    0.46640625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.05078125,
-                    0.05078125
-                  ],
-                  [
-                    0.84765625,
-                    0.46640625
                   ]
                 ]
               }
@@ -14027,206 +14421,6 @@
               }
             ]
           },
-          {
-            "id": "aesop-fables-m09",
-            "title": "부리가 닿지 않는 물",
-            "ink": "assets/art/aesop-fables-m09-ink.png",
-            "map": "assets/art/aesop-fables-m09-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "까마귀 머리 / 물병 안쪽",
-                "points": [
-                  [
-                    0.46328125,
-                    0.16953125
-                  ],
-                  [
-                    0.51328125,
-                    0.55078125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.83359375,
-                    0.26796875
-                  ],
-                  [
-                    0.39453125,
-                    0.87421875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.83359375,
-                    0.26796875
-                  ],
-                  [
-                    0.46328125,
-                    0.16953125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.83359375,
-                    0.26796875
-                  ],
-                  [
-                    0.51328125,
-                    0.55078125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.39453125,
-                    0.87421875
-                  ],
-                  [
-                    0.46328125,
-                    0.16953125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.39453125,
-                    0.87421875
-                  ],
-                  [
-                    0.51328125,
-                    0.55078125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.46328125,
-                    0.16953125
-                  ],
-                  [
-                    0.51328125,
-                    0.55078125
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "aesop-fables-m10",
-            "title": "물병에 넣는 첫 돌",
-            "ink": "assets/art/aesop-fables-m10-ink.png",
-            "map": "assets/art/aesop-fables-m10-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "물병 옆 땅 / 까마귀 머리",
-                "points": [
-                  [
-                    0.10546875,
-                    0.89453125
-                  ],
-                  [
-                    0.34765625,
-                    0.20703125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.85078125,
-                    0.14921875
-                  ],
-                  [
-                    0.10546875,
-                    0.89453125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.85078125,
-                    0.14921875
-                  ],
-                  [
-                    0.34765625,
-                    0.20703125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.85078125,
-                    0.14921875
-                  ],
-                  [
-                    0.51640625,
-                    0.33984375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.10546875,
-                    0.89453125
-                  ],
-                  [
-                    0.34765625,
-                    0.20703125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.10546875,
-                    0.89453125
-                  ],
-                  [
-                    0.51640625,
-                    0.33984375
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.34765625,
-                    0.20703125
-                  ],
-                  [
-                    0.51640625,
-                    0.33984375
-                  ]
-                ]
-              }
-            ]
-          }
-        ],
-        "hard": [
           {
             "id": "aesop-fables-h01",
             "title": "먼저 결승점에 닿은 거북이",
@@ -14822,105 +15016,6 @@
             ]
           },
           {
-            "id": "aesop-fables-h07",
-            "title": "긴 병으로 먹는 두루미",
-            "ink": "assets/art/aesop-fables-h07-ink.png",
-            "map": "assets/art/aesop-fables-h07-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "두루미 날개 / 여우 얼굴",
-                "points": [
-                  [
-                    0.13203125,
-                    0.37265625
-                  ],
-                  [
-                    0.59765625,
-                    0.53828125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.76796875,
-                    0.10546875
-                  ],
-                  [
-                    0.91328125,
-                    0.91328125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.76796875,
-                    0.10546875
-                  ],
-                  [
-                    0.13203125,
-                    0.37265625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.76796875,
-                    0.10546875
-                  ],
-                  [
-                    0.59765625,
-                    0.53828125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.91328125,
-                    0.91328125
-                  ],
-                  [
-                    0.13203125,
-                    0.37265625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.91328125,
-                    0.91328125
-                  ],
-                  [
-                    0.59765625,
-                    0.53828125
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.13203125,
-                    0.37265625
-                  ],
-                  [
-                    0.59765625,
-                    0.53828125
-                  ]
-                ]
-              }
-            ]
-          },
-          {
             "id": "aesop-fables-h08",
             "title": "정원에서 다시 만난 둘",
             "ink": "assets/art/aesop-fables-h08-ink.png",
@@ -15014,105 +15109,6 @@
                   [
                     0.81171875,
                     0.48828125
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "aesop-fables-h09",
-            "title": "조금씩 차오르는 물",
-            "ink": "assets/art/aesop-fables-h09-ink.png",
-            "map": "assets/art/aesop-fables-h09-map.png",
-            "boundaryChecks": [
-              {
-                "kind": "투명한 물병 윗부분 / 까마귀 얼굴",
-                "points": [
-                  [
-                    0.58828125,
-                    0.53046875
-                  ],
-                  [
-                    0.33828125,
-                    0.26171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 2",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.32421875,
-                    0.92265625
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 3",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.58828125,
-                    0.53046875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 1 / 4",
-                "points": [
-                  [
-                    0.13671875,
-                    0.13671875
-                  ],
-                  [
-                    0.33828125,
-                    0.26171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 3",
-                "points": [
-                  [
-                    0.32421875,
-                    0.92265625
-                  ],
-                  [
-                    0.58828125,
-                    0.53046875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 2 / 4",
-                "points": [
-                  [
-                    0.32421875,
-                    0.92265625
-                  ],
-                  [
-                    0.33828125,
-                    0.26171875
-                  ]
-                ]
-              },
-              {
-                "kind": "자동 검사: 독립 구역 3 / 4",
-                "points": [
-                  [
-                    0.58828125,
-                    0.53046875
-                  ],
-                  [
-                    0.33828125,
-                    0.26171875
                   ]
                 ]
               }

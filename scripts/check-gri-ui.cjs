@@ -1,3 +1,4 @@
+const {selectBand}=require('./difficulty-nav.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -112,6 +113,7 @@ const output=process.env.GRI_SHELF_QA_DIR;if(output)fs.mkdirSync(output,{recursi
  });
  await p.getByRole('button',{name:'세계 문화 여행'}).click();
  await p.locator('.reader:not(.is-book-arriving)').waitFor();
+ await selectBand(p,'hard');
  const initial=await p.locator('.reader-nav output').textContent();
  assert.match(initial,width>height?/^1–2/:/^1 /);await help('책 들여다보기');
  const first=await p.locator('.open-leaves > .leaf-page').first().getAttribute('data-key');
@@ -153,3 +155,4 @@ const output=process.env.GRI_SHELF_QA_DIR;if(output)fs.mkdirSync(output,{recursi
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+
