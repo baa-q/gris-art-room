@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780],[420,570],[390,600],[480,680],[620,360],[384,560]];
+const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780],[420,570],[390,600],[480,680],[620,360],[384,560],[1363,936],[820,912]];
 const dir=process.env.GRI_PAINT_QA_DIR; if(dir)fs.mkdirSync(dir,{recursive:true});
 const base=process.argv[2]||"http://127.0.0.1:8814/";
 (async()=>{
@@ -70,6 +70,16 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    const paletteRect=geo.panels.find(p=>p.class==="paint-pans");
    assert(Math.abs(paletteRect.w/paletteRect.h-expectedRatio)<.08,"native palette aspect ratio: "+debug);
    assert(Math.abs(geo.tray.w-paletteRect.w)<=2,"reference same-width toolbox and palette: "+debug);
+   // Match the actual watercolor asset's inset pocket rather than only the CSS padding.
+   // "contain" can letterbox its source if a layout stretches the element.
+   const five=geo.paletteFrame.includes("-five");
+   const artW=Math.min(paletteRect.w,paletteRect.h*expectedRatio),artH=artW/expectedRatio;
+   const artX=paletteRect.x+(paletteRect.w-artW)/2,artY=paletteRect.y+(paletteRect.h-artH)/2;
+   const pocket={l:artX+artW*(five?.055:.04),r:artX+artW*(five?.945:.96),t:artY+artH*.09,b:artY+artH*.89};
+   const paints=geo.fixed.filter(v=>v.class.includes("paint-pan"));
+   assert(paints.every(v=>v.x>=pocket.l+1&&v.r<=pocket.r-1&&v.y>=pocket.t+1&&v.d<=pocket.b-1),"paint cakes must sit INSIDE the actual wooden pocket: "+JSON.stringify({width,height,mode,pocket,paints,paletteRect}));
+   console.log("PALETTE_POCKET",JSON.stringify({width,height,mode,minInset:Math.min(...paints.map(v=>Math.min(v.x-pocket.l,pocket.r-v.r,v.y-pocket.t,pocket.b-v.d))),pan:paints[0].w}));
+
    assert(geo.fixed.filter(v=>v.class.includes("paint-pan")).every(v=>v.x>=paletteRect.x+geo.paletteInset.left-1&&v.y>=paletteRect.y+geo.paletteInset.top-1&&v.r<=paletteRect.r-geo.paletteInset.left+1&&v.d<=paletteRect.d-geo.paletteInset.top+1&&Math.abs(v.w-v.h)<=1),"paint cake inside rim and square: "+debug);
    assert(!overlap(geo.board,geo.tray),"art/tool case overlap: "+debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
    assert(Math.abs(geo.board.w-geo.board.h)<=1,"square board: "+debug);
