@@ -2036,6 +2036,7 @@ function action(e){
  if(a==="size"&&editor&&!editor.stroke&&[12,28,55].includes(Number(k))){editor.size=Number(k);editor.toolSizes[editor.mode]=editor.size;syncTools();}
  if(a==="undo"||a==="redo")stepHistory(a==="undo");
  if(a==="save")openSave();
+ if(a==="restart-paint")openRestartPaint();
  if(a==="new-color"&&editor){editor.deletePaintMode=false;syncTools();openPicker();}
  if(a==="edit-text")editCaption();
  if(a==="export")exportArt();
@@ -2176,7 +2177,7 @@ function openCustomPaintDelete(color){
 }
 function showPaint(p,serial){
  const modes=TOOL_DEFS.map(([key,label,assetKey])=>'<button type="button" class="mode paint-tool" data-action="mode" data-key="'+key+'" aria-label="'+label+'">'+toolImage("tool-"+assetKey)+'</button>').join("");
- page(p.title,'<div class="paint-grid"><div class="tool-case" aria-label="화구함"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안" data-paint-state="loading" aria-busy="true"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false"><span class="paint-board-status" role="status">그림을 준비하는 중이에요.</span></div></div><div class="palette painted-palette" aria-label="물감 팔레트"><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
+ page(p.title,'<div class="paint-grid"><div class="tool-case" aria-label="화구함"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안" data-paint-state="loading" aria-busy="true"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false"><span class="paint-board-status" role="status">그림을 준비하는 중이에요.</span></div></div><div class="palette painted-palette" aria-label="물감 팔레트"><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button type="button" class="wood restart-paint-action" data-action="restart-paint" aria-label="새로 그리기" disabled>새로 그리기</button><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
  const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,toolSizes:{brush:28,pen:28,pencil:28},deletePaintMode:false,stroke:null,strokeState:null,pointer:null};
  syncTools();
  const board=el.parentElement,ink=board.querySelector("img"),status=board.querySelector(".paint-board-status");
@@ -2231,6 +2232,7 @@ function syncTools(){
  if(trash){trash.disabled=!customPaints.length;trash.setAttribute("aria-pressed",String(ed.deletePaintMode));}
  $('[data-action="undo"]').disabled=!ed.scene||ed.ops.length===0;
  $('[data-action="redo"]').disabled=!ed.scene||ed.redo.length===0;
+ $('[data-action="restart-paint"]').disabled=!ed.scene||ed.ops.length===0;
  $('[data-action="save"]').disabled=!ed.scene;
 }
 function coord(el,e){const r=el.getBoundingClientRect();return [Math.max(0,Math.min(N-1,Math.round((e.clientX-r.left)*N/r.width))),Math.max(0,Math.min(N-1,Math.round((e.clientY-r.top)*N/r.height)))];}
@@ -2297,6 +2299,45 @@ function openCaption(head,initial,preview,allowBlank,ok){
  };
  dialog.showModal();
  $("#modal-title",dialog).focus({preventScroll:true});
+}
+// Clear precisely the visible current draft only after confirmation.
+// Saved gallery works are not touched; durable storage/compare failures refuse reset.
+async function clearCurrentDraft(e){
+ await dbReady;
+ if(!db||e!==editor||e.stroke||e.pendingFill||!e.ops.length)throw Error("그림을 지우지 못했어요.");
+ const snapshot=e.ops.slice();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction("drafts","readwrite"),drafts=tx.objectStore("drafts");
+  tx.oncomplete=()=>resolve();
+  tx.onerror=tx.onabort=()=>reject(tx.error||new Error("저장 공간 오류"));
+  const latest=drafts.get(e.p.id);
+  latest.onsuccess=()=>{
+   // Fail closed if another tab has changed the draft or autosave has failed.
+   if(JSON.stringify(readOps(e.p.id,latest.result))!==JSON.stringify(snapshot)){
+    try{tx.abort();}catch{}reject(Error("저장된 그림이 바뀌었어요."));return;
+   }
+   try{drafts.put({id:e.p.id,ops:[],format:2});}
+   catch(error){try{tx.abort();}catch{}reject(error);}
+  };
+ });
+ liveDraftOps.set(e.p.id,[]);
+ readerDraftPictures.delete(e.p.id);
+}
+function openRestartPaint(){
+ const e=editor;if(!e?.scene||e.stroke||e.pendingFill||!e.ops.length||dialog.open)return;
+ // Never discard a legacy draft if its corrected new map failed to load.
+ if(BOUNDARY_REVISIONS[e.p.id]&&!e.scene.revised){tell("새 도안을 불러오지 못했어요. 나갔다가 다시 열어 주세요.");return;}
+ dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>새로 그릴까요?</h2><p class="dialog-message">지금 색칠한 그림은 지워져요. 내 그림책에 저장한 그림은 그대로예요.</p><div class="dialog-actions"><button class="wood" data-action="modal-cancel">그대로 색칠</button><button class="wood" data-action="modal-ok">새로 그리기</button></div>';
+ modalCallback=async()=>{
+  const buttons=[...dialog.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);
+  try{
+   await clearCurrentDraft(e);
+   if(editor===e){resetDialog();go("paint",e.p.id,false);}
+  }catch{
+   if(editor===e){buttons.forEach(b=>b.disabled=false);tell("그림을 지우지 못했어요. 지금 그림은 그대로예요.");}
+  }
+ };
+ dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
 }
 function openSave(){
  const e=editor;if(!e?.scene||e.stroke)return;const ops=e.ops.slice();

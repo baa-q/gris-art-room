@@ -5,7 +5,7 @@ const capture=process.env.GRI_BOUNDARY_QA_DIR;
 if(capture)fs.mkdirSync(capture,{recursive:true});
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:["--no-sandbox"]});
- for(const dims of [[390,844],[844,390],[1280,800]]){
+ for(const dims of [[390,844],[844,390],[1280,800],[280,800],[320,568],[568,320]]){
   const p=await b.newPage({viewport:{width:dims[0],height:dims[1]},reducedMotion:"reduce"});const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.goto(base,{waitUntil:"domcontentloaded"});
@@ -22,11 +22,11 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
    return p.evaluate(()=>new Promise((res,rej)=>{
     const q=indexedDB.open("saek7nol2",1);
     q.onupgradeneeded=()=>{for(const n of ["drafts","works"])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:"id"})};
-    q.onsuccess=()=>{const db=q.result,t=db.transaction("drafts","readwrite");t.objectStore("drafts").put({id:"animals-r20",format:2,ops:[{type:"fill",region:1,color:"#112233"}]});t.oncomplete=()=>{db.close();res()};t.onerror=()=>rej(t.error)};
+    q.onsuccess=()=>{const db=q.result,t=db.transaction("drafts","readwrite");t.objectStore("drafts").put({id:"animals-r20",format:2,ops:[{type:"fill",region:1,color:"#112233"},{type:"fill",region:59,color:"#df5b58"}]});t.oncomplete=()=>{db.close();res()};t.onerror=()=>rej(t.error)};
     q.onerror=()=>rej(q.error);
    }));
   }
-  await enter();assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"1280");
+  await enter();assert(await p.locator(".restart-paint-action").isDisabled());assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"1280");
   const canvas=p.locator(".board canvas");const at=(x,y)=>canvas.evaluate((c,[a,b])=>[...c.getContext("2d").getImageData(a,b,1,1).data],[x,y]);
   async function hit(x,y){const r=await canvas.boundingBox();await p.mouse.click(r.x+(x+.3)*r.width/640,r.y+(y+.3)*r.height/640);}
   const rgb=[71,143,197,255];
@@ -57,6 +57,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   await storeLegacy();await p.reload({waitUntil:"domcontentloaded"});await enter();
   assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),null);assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"640");
   for(const xy of [[284,509],[121,255],[509,252],[20,20]])assert.deepEqual(await at(...xy),[17,34,51,255]);
+  assert.deepEqual(await at(189,357),[223,91,88,255]);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy.png")});
   // Save and reopen the legacy draft with no revision marker, then export the original 640x640 view.
   await p.getByRole("button",{name:"그림 저장",exact:true}).click();
@@ -75,7 +76,81 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   const oldPNG=fs.readFileSync(await (await legacyDownload).path());
   assert.equal(oldPNG.readUInt32BE(16),640);assert.equal(oldPNG.readUInt32BE(20),640);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy-gallery.png")});
-  assert.deepEqual(errors,[]);await p.close();console.log(dims.join("x"),"new native view separated, old saved region/pixels retained");
+  // Existing draft is never reset automatically. The visible action must fit
+  // the art/controls without changing the square board or obscuring it.
+  await p.reload({waitUntil:"domcontentloaded"});await enter();
+  assert(!(await p.locator("dialog").isVisible()),"legacy opens without forced modal");
+  const restart=p.locator(".restart-paint-action"),confirm=p.locator('dialog [data-action="modal-ok"]');
+  assert(await restart.isVisible());assert(await restart.isEnabled());
+  const geo=await p.evaluate(()=>{
+   const r=e=>{const x=e.getBoundingClientRect();return {x:x.x,y:x.y,r:x.right,b:x.bottom,w:x.width,h:x.height}};
+   return {restart:r(document.querySelector(".restart-paint-action")),board:r(document.querySelector(".board")),others:[...document.querySelectorAll('.painter button:not(.restart-paint-action)')].filter(e=>e.getClientRects().length).map(r),w:innerWidth,h:innerHeight};
+  });
+  const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.b-.5&&a.b>b.y+.5;
+  assert(geo.restart.x>=0&&geo.restart.y>=0&&geo.restart.r<=geo.w+.5&&geo.restart.b<=geo.h+.5&&geo.restart.w>=30&&geo.restart.h>=30,JSON.stringify(geo));
+  assert(!overlap(geo.restart,geo.board)&&geo.others.every(o=>!overlap(geo.restart,o)),JSON.stringify(geo));
+  assert(Math.abs(geo.board.w-geo.board.h)<=1);
+  const read=()=>p.evaluate(()=>new Promise((resolve,reject)=>{
+   const q=indexedDB.open("saek7nol2",1);q.onsuccess=()=>{const d=q.result,t=d.transaction(["works","drafts"]);const wr=t.objectStore("works").getAll(),dr=t.objectStore("drafts").get("animals-r20");t.oncomplete=()=>{d.close();resolve({works:wr.result,draft:dr.result})};t.onerror=()=>reject(t.error)};
+   q.onerror=()=>reject(q.error);
+  }));
+  const beforeRestart=await read();
+  assert.equal(beforeRestart.works.length,2);
+  assert.deepEqual(beforeRestart.draft.ops.map(o=>o.region),[1,59]);
+  await restart.click();
+  assert.equal(await p.locator("dialog .dialog-message").innerText(),"지금 색칠한 그림은 지워져요. 내 그림책에 저장한 그림은 그대로예요.");
+  await p.getByRole("button",{name:"그대로 색칠",exact:true}).click();
+  assert.deepEqual(await read(),beforeRestart);assert.deepEqual(await at(20,20),[17,34,51,255]);
+  await restart.click();
+  if(dims[0]===390){
+   // Intentional durable write failure must leave both original draft and works intact.
+   await p.evaluate(()=>{window.__originalPut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...args){if(this.name==="drafts")throw new DOMException("test failure","QuotaExceededError");return window.__originalPut.apply(this,args);};});
+   await confirm.click();await p.waitForFunction(()=>document.querySelector("#toast").textContent.includes("지우지 못했어요"));
+   assert.deepEqual(await read(),beforeRestart,"failed reset changed stored records");
+   assert.deepEqual(await at(20,20),[17,34,51,255]);assert.deepEqual(await at(189,357),[223,91,88,255]);
+   await p.evaluate(()=>{IDBObjectStore.prototype.put=window.__originalPut;delete window.__originalPut;});
+   // A different tab may have saved edits meanwhile. Refuse a stale overwrite.
+   const writeDraft=draft=>p.evaluate(draft=>new Promise((resolve,reject)=>{
+    const q=indexedDB.open("saek7nol2",1);q.onsuccess=()=>{const d=q.result,t=d.transaction("drafts","readwrite");t.objectStore("drafts").put(draft);t.oncomplete=()=>{d.close();resolve()};t.onerror=()=>reject(t.error);};
+    q.onerror=()=>reject(q.error);
+   }),draft);
+   const concurrent={...beforeRestart.draft,ops:[...beforeRestart.draft.ops,{type:"fill",region:61,color:"#778899"}]};
+   await writeDraft(concurrent);
+   await confirm.click();await p.waitForFunction(()=>!document.querySelector('dialog [data-action=modal-ok]').disabled);
+   assert.deepEqual((await read()).draft,concurrent,"restart overwrote another tab's newer drawing");
+   assert.deepEqual((await read()).works,beforeRestart.works);
+   await writeDraft(beforeRestart.draft);
+  }
+  if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-restart-confirm.png")});
+  await confirm.click();
+  await p.waitForFunction(()=>document.querySelector(".board")?.dataset.boundaryCrop==="true"&&document.querySelector(".board")?.dataset.paintState==="ready");
+  const afterRestart=await read();
+  assert.deepEqual(afterRestart.works,beforeRestart.works);
+  assert.deepEqual(afterRestart.draft.ops,[]);
+  assert(await restart.isDisabled());
+  assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"1280");
+  for(const xy of [[284,509],[121,255],[509,252],[20,20],[189,357]])assert.deepEqual(await at(...xy),[0,0,0,0]);
+  await p.reload({waitUntil:"domcontentloaded"});await enter();
+  assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");
+  assert.deepEqual(await read(),afterRestart);
+  await p.getByRole("button",{name:"초록",exact:true}).click();await hit(121,255);
+  assert.deepEqual(await at(121,255),[64,141,100,255]);assert.deepEqual(await at(284,509),[0,0,0,0]);assert.deepEqual(await at(509,252),[0,0,0,0]);
+  if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-new-after-restart.png")});
+  // A current-version draft uses the same visible action, without gallery clutter.
+  await restart.click();await confirm.click();
+  await p.waitForFunction(()=>document.querySelector(".board")?.dataset.paintState==="ready"&&document.querySelector('[data-action="undo"]')?.disabled);
+  const normal=await read();assert.deepEqual(normal.draft.ops,[]);assert.deepEqual(normal.works,beforeRestart.works);
+  await p.reload({waitUntil:"domcontentloaded"});await enter();
+  assert.deepEqual(await read(),normal);
+  assert.deepEqual(await at(121,255),[0,0,0,0]);
+  // Already saved gallery work, including the legacy red otter, remains intact.
+  await p.getByRole("button",{name:"뒤로"}).click();await p.getByRole("button",{name:"뒤로"}).click();
+  await p.getByRole("button",{name:"내 그림책 열기"}).click();
+  await p.locator('[data-action="work"][data-key="'+legacyWork.id+'"]').click();
+  await p.waitForFunction(()=>document.querySelector('[data-action=export]')?.disabled===false);
+  const archivedAt=(x,y)=>p.locator(".work-art canvas").evaluate((c,[x,y])=>[...c.getContext("2d").getImageData(x,y,1,1).data],[x,y]);
+  assert.deepEqual(await archivedAt(20,20),[17,34,51,255]);assert.deepEqual(await archivedAt(189,357),[223,91,88,255]);
+  assert.deepEqual(errors,[]);await p.close();console.log(dims.join("x"),"legacy cancel, confirmed durable restart/reload, independent fill, gallery intact, normal restart and layout verified");
  }
  // New map bundles are genuinely loaded for non-pilot drawings, including a manual
  // visible contour repair, an uncropped map-only repair, and square native crop.
