@@ -1605,7 +1605,7 @@ function showGriHelp(){
  dialog.innerHTML='<section class="gri-help-sheet"><header class="gri-help-heading">'+griFace()+
  '<div><span>그리가 알려줄게!</span><h2 id="modal-title" tabindex="-1">'+help.title+'</h2></div></header>'+
  '<ol class="gri-help-tips">'+tips.map(([title,body])=>'<li><strong>'+title+'</strong><span>'+body+'</span></li>').join("")+'</ol>'+
- '<div class="gri-help-footer"><button type="button" class="wood" data-action="modal-cancel">알겠어!</button></div></section>';
+ (view==="paint"&&editor?.scene&&editor.ops.length?'<div class="gri-help-footer"><button type="button" class="wood" data-action="restart-paint">새 그림으로 색칠하기</button></div>':"")+'<div class="gri-help-footer"><button type="button" class="wood" data-action="modal-cancel">알겠어!</button></div></section>';
  dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
 }
 function griFace(){return '<span class="gri-face" aria-hidden="true"><img src="./assets/ui/gris-gri-help.webp" alt="" draggable="false"></span>';}
@@ -1792,7 +1792,7 @@ function evictLRU(cache,key,value,max){
  if(cache.size>max)cache.delete(cache.keys().next().value);
  return value;
 }
-const liveDraftOps=new Map(), readerDraftPictures=new Map();
+const liveDraftOps=new Map(), readerDraftPictures=new Map(), legacyNoticeShown=new Set();
 const historicalMasks=new Set(["animals-2","rides-2"]);
 function previousWork(id,record){
  return historicalMasks.has(id)&&record?.format!==2;
@@ -2036,6 +2036,7 @@ function action(e){
  if(a==="size"&&editor&&!editor.stroke&&[12,28,55].includes(Number(k))){editor.size=Number(k);editor.toolSizes[editor.mode]=editor.size;syncTools();}
  if(a==="undo"||a==="redo")stepHistory(a==="undo");
  if(a==="save")openSave();
+ if(a==="restart-paint")openRestartPaint();
  if(a==="new-color"&&editor){editor.deletePaintMode=false;syncTools();openPicker();}
  if(a==="edit-text")editCaption();
  if(a==="export")exportArt();
@@ -2205,6 +2206,11 @@ function showPaint(p,serial){
   board.dataset.inkResolution=hd?"1280":"640";
   board.dataset.paintState="ready";board.setAttribute("aria-busy","false");status.hidden=true;
   syncTools();
+  // An older filled-in draft keeps its original map. Offer the corrected blank
+  // artwork explicitly, once per page per session, without discarding a single op.
+  if(!revision&&BOUNDARY_REVISIONS[p.id]&&ops.some(op=>op.type==="fill")&&!legacyNoticeShown.has(p.id)&&!dialog.open){
+   legacyNoticeShown.add(p.id);openRestartPaint();
+  }
  }).catch(()=>{
   if(!current())return;
   board.dataset.paintState="error";board.setAttribute("aria-busy","false");
@@ -2296,6 +2302,44 @@ function openCaption(head,initial,preview,allowBlank,ok){
   try{await ok(text);resetDialog();}catch{bs.forEach(b=>b.disabled=false);tell("저장하지 못했어요. 기기의 저장 공간을 확인해 주세요.");}
  };
  dialog.showModal();
+ $("#modal-title",dialog).focus({preventScroll:true});
+}
+// Archive the exact draft and clear only this drawing together, or do neither.
+// A failed/unavailable durable database must never cause a destructive restart.
+async function archiveAndRestart(e){
+ await dbReady;
+ if(!db)throw Error("보관할 저장 공간이 없어요.");
+ if(e!==editor||e.stroke||e.pendingFill||!e.ops.length)throw Error("그림이 바뀌었어요.");
+ const id=globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
+ const record={id,page:e.p.id,ops:e.ops.slice(),caption:"",created:Date.now(),format:2,...(e.boundaryRevision?{boundaryRevision:1}:{})};
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(["works","drafts"],"readwrite");
+  tx.oncomplete=()=>resolve();
+  tx.onerror=tx.onabort=()=>reject(tx.error||new Error("저장 공간 오류"));
+  try{
+   tx.objectStore("works").add(record);
+   tx.objectStore("drafts").put({id:e.p.id,ops:[],format:2});
+  }catch(error){try{tx.abort();}catch{}reject(error);}
+ });
+ liveDraftOps.set(e.p.id,[]);
+ readerDraftPictures.delete(e.p.id);
+}
+function openRestartPaint(){
+ const e=editor;if(!e?.scene||e.stroke||e.pendingFill||!e.ops.length)return;
+ const legacy=Boolean(BOUNDARY_REVISIONS[e.p.id]&&!e.boundaryRevision);
+ // A missing updated asset is not a safe time to clear the old draft.
+ if(legacy&&!e.scene.revised){tell("새 도안을 불러오지 못했어요. 나갔다가 다시 열어 주세요.");return;}
+ const title=legacy?"새로운 도안이 생겼어요!":"새 그림으로 색칠할까요?";
+ const detail=legacy?"더 잘 나뉜 색칠칸으로 새로 시작할 수 있어요.":"새 종이에 다시 색칠해요.";
+ dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>'+title+'</h2><p class="dialog-message">'+detail+' 지금 색칠한 그림은 내 그림책에 보관돼요.</p><div class="dialog-actions"><button class="wood" data-action="modal-cancel">그대로 색칠</button><button class="wood" data-action="modal-ok">보관하고 새로 색칠</button></div>';
+ modalCallback=async()=>{
+  const buttons=[...dialog.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);
+  try{
+   await archiveAndRestart(e);
+   if(editor===e){resetDialog();go("paint",e.p.id,false);tell("이전 그림은 내 그림책에 담았어요.");}
+  }catch{if(editor===e){buttons.forEach(b=>b.disabled=false);tell("이전 그림을 보관하지 못했어요. 지금 그림은 그대로예요.");}}
+ };
+ if(!dialog.open)dialog.showModal();
  $("#modal-title",dialog).focus({preventScroll:true});
 }
 function openSave(){

@@ -22,7 +22,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
    return p.evaluate(()=>new Promise((res,rej)=>{
     const q=indexedDB.open("saek7nol2",1);
     q.onupgradeneeded=()=>{for(const n of ["drafts","works"])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:"id"})};
-    q.onsuccess=()=>{const db=q.result,t=db.transaction("drafts","readwrite");t.objectStore("drafts").put({id:"animals-r20",format:2,ops:[{type:"fill",region:1,color:"#112233"}]});t.oncomplete=()=>{db.close();res()};t.onerror=()=>rej(t.error)};
+    q.onsuccess=()=>{const db=q.result,t=db.transaction("drafts","readwrite");t.objectStore("drafts").put({id:"animals-r20",format:2,ops:[{type:"fill",region:1,color:"#112233"},{type:"fill",region:59,color:"#df5b58"}]});t.oncomplete=()=>{db.close();res()};t.onerror=()=>rej(t.error)};
     q.onerror=()=>rej(q.error);
    }));
   }
@@ -55,8 +55,10 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   assert.equal(exportPreview.w,640);assert.equal(exportPreview.h,640);
   // Existing works/drafts retain their original map and 640 coordinates (including previously painted margin).
   await storeLegacy();await p.reload({waitUntil:"domcontentloaded"});await enter();
+  await p.getByRole("button",{name:"그대로 색칠",exact:true}).click();
   assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),null);assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"640");
   for(const xy of [[284,509],[121,255],[509,252],[20,20]])assert.deepEqual(await at(...xy),[17,34,51,255]);
+  assert.deepEqual(await at(189,357),[223,91,88,255]);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy.png")});
   // Save and reopen the legacy draft with no revision marker, then export the original 640x640 view.
   await p.getByRole("button",{name:"그림 저장",exact:true}).click();
@@ -75,7 +77,61 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   const oldPNG=fs.readFileSync(await (await legacyDownload).path());
   assert.equal(oldPNG.readUInt32BE(16),640);assert.equal(oldPNG.readUInt32BE(20),640);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy-gallery.png")});
-  assert.deepEqual(errors,[]);await p.close();console.log(dims.join("x"),"new native view separated, old saved region/pixels retained");
+  // Restart existing pre-revision artwork only after explicit confirmation; save the
+  // whole legacy work and the new empty draft atomically. Reopen proves durable.
+  await p.reload({waitUntil:"domcontentloaded"});await enter();
+  const restart=p.getByRole("button",{name:"보관하고 새로 색칠",exact:true});
+  await restart.waitFor();
+  const read=()=>p.evaluate(()=>new Promise((resolve,reject)=>{
+   const q=indexedDB.open("saek7nol2",1);q.onsuccess=()=>{const d=q.result,t=d.transaction(["works","drafts"]);const wr=t.objectStore("works").getAll(),dr=t.objectStore("drafts").get("animals-r20");t.oncomplete=()=>{d.close();resolve({works:wr.result,draft:dr.result})};t.onerror=()=>reject(t.error)};
+   q.onerror=()=>reject(q.error);
+  }));
+  const beforeRestart=await read();
+  assert.equal(beforeRestart.works.length,2);
+  assert.deepEqual(beforeRestart.draft.ops.map(o=>o.region),[1,59]);
+  // Intentional storage failure is fail-closed: neither archive nor draft is replaced.
+  if(dims[0]===390){
+   await p.evaluate(()=>{window.__originalAdd=IDBObjectStore.prototype.add;IDBObjectStore.prototype.add=function(...args){if(this.name==="works")throw new DOMException("test failure","QuotaExceededError");return window.__originalAdd.apply(this,args);};});
+   await restart.click();await p.waitForFunction(()=>document.querySelector("#toast").textContent.includes("보관하지 못했어요"));
+   assert.deepEqual(await read(),beforeRestart,"failed archive changed stored records");
+   assert.deepEqual(await at(20,20),[17,34,51,255]);assert.deepEqual(await at(189,357),[223,91,88,255]);
+   await p.evaluate(()=>{IDBObjectStore.prototype.add=window.__originalAdd;delete window.__originalAdd;});
+  }
+  await restart.click();
+  await p.waitForFunction(()=>document.querySelector(".board")?.dataset.boundaryCrop==="true"&&document.querySelector(".board")?.dataset.paintState==="ready");
+  const afterRestart=await read(), archived=afterRestart.works.find(w=>!beforeRestart.works.some(old=>old.id===w.id));
+  assert(archived&&archived.id!==legacyWork.id);
+  assert.deepEqual(archived.ops,beforeRestart.draft.ops);
+  assert.equal(archived.boundaryRevision,undefined);
+  assert.deepEqual(afterRestart.works.find(w=>w.id===legacyWork.id),legacyWork);
+  assert.deepEqual(afterRestart.draft.ops,[]);
+  assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"1280");
+  for(const xy of [[284,509],[121,255],[509,252],[20,20],[189,357]])assert.deepEqual(await at(...xy),[0,0,0,0]);
+  await p.reload({waitUntil:"domcontentloaded"});await enter();
+  assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");
+  assert.deepEqual(await read(),afterRestart);
+  await p.getByRole("button",{name:"초록",exact:true}).click();await hit(121,255);
+  assert.deepEqual(await at(121,255),[64,141,100,255]);assert.deepEqual(await at(284,509),[0,0,0,0]);assert.deepEqual(await at(509,252),[0,0,0,0]);
+  if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-new-after-restart.png")});
+  // New-version/non-legacy drafts also can be archived/restarted using the existing help.
+  await p.getByRole("button",{name:"그리의 도움말",exact:true}).click();
+  await p.getByRole("button",{name:"새 그림으로 색칠하기",exact:true}).click();
+  await p.getByRole("button",{name:"그대로 색칠",exact:true}).click();
+  assert.deepEqual(await at(121,255),[64,141,100,255]);
+  await p.getByRole("button",{name:"그리의 도움말",exact:true}).click();
+  await p.getByRole("button",{name:"새 그림으로 색칠하기",exact:true}).click();
+  await restart.click();await p.waitForFunction(()=>document.querySelector(".board")?.dataset.paintState==="ready"&&document.querySelector('[data-action="undo"]')?.disabled);
+  const normal=await read(),normalArchive=normal.works.find(w=>!afterRestart.works.some(old=>old.id===w.id));
+  assert.equal(normalArchive.boundaryRevision,1);assert.deepEqual(normalArchive.ops,[{type:"fill",region:86,color:"#408d64",boundaryRevision:1}]);
+  assert.deepEqual(normal.draft.ops,[]);assert(normal.works.some(w=>w.id===archived.id));assert(normal.works.some(w=>w.id===legacyWork.id));
+  // Open archived legacy art in the gallery and prove its original margin and red otter remain.
+  await p.getByRole("button",{name:"뒤로"}).click();await p.getByRole("button",{name:"뒤로"}).click();
+  await p.getByRole("button",{name:"내 그림책 열기"}).click();
+  await p.locator('[data-action="work"][data-key="'+archived.id+'"]').click();
+  await p.waitForFunction(()=>document.querySelector('[data-action=export]')?.disabled===false);
+  const archivedAt=(x,y)=>p.locator(".work-art canvas").evaluate((c,[x,y])=>[...c.getContext("2d").getImageData(x,y,1,1).data],[x,y]);
+  assert.deepEqual(await archivedAt(20,20),[17,34,51,255]);assert.deepEqual(await archivedAt(189,357),[223,91,88,255]);
+  assert.deepEqual(errors,[]);await p.close();console.log(dims.join("x"),"new native view separated, legacy map preserved, atomic restart + reload + archived work verified");
  }
  // New map bundles are genuinely loaded for non-pilot drawings, including a manual
  // visible contour repair, an uncropped map-only repair, and square native crop.
