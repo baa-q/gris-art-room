@@ -123,3 +123,11 @@
 @media (orientation:portrait){
  .painter .header:has(.gri-tools) h1{justify-self:stretch;width:auto;max-width:100%;font-size:clamp(17px,4.7vw,27px)}
 }
+@media (orientation:landscape) and (min-width:620px){
+ /* The nested header grid's implicit second column otherwise influences
+    absolutely positioned utility children; fix the rail to the viewport. */
+ .painter .header .gri-tools{
+  position:fixed;grid-area:auto;justify-self:auto;
+  left:max(6px,env(safe-area-inset-left),calc((100vw - 1600px)/2 + 6px));
+ }
+}

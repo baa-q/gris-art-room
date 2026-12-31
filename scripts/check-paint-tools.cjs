@@ -59,6 +59,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    assert(geo.controls.every(within)&&within(geo.title),"header bounds: "+debug);
    assert(geo.controls.every((c,i)=>!overlap(c,geo.title)&&!overlap(c,geo.board)&&geo.controls.slice(i+1).every(d=>!overlap(c,d))),"header controls overlap: "+debug);
    assert(!overlap(geo.title,geo.board),"title/art overlap: "+debug);
+   assert(geo.controls.every(c=>geo.fixed.every(d=>!overlap(c,d))),"utility/painting control overlap: "+debug);
    if(width<height){
     const modeRow=geo.panels.find(v=>v.class==="modes"),panRow=geo.panels.find(v=>v.class==="paint-pans"),optRow=geo.panels.find(v=>v.class==="brush-controls");
     assert(geo.board.d<=modeRow.y+1&&modeRow.d<=panRow.y+1,"portrait controls below art: "+debug);
@@ -123,6 +124,25 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   }
   assert.deepEqual(errors,[]);await p.close();
   console.log(width+"x"+height+" paint tools, options, 20 paints, scroll area, canvas and bounds verified");
+ }
+ // Exercise the exact report (Saturn's title) on landscape widths.
+ for(const [width,height] of [[620,360],[844,390],[1024,600]]){
+  const p=await b.newPage({viewport:{width,height},reducedMotion:"reduce"});
+  await p.goto(base,{waitUntil:"domcontentloaded"});
+  await p.getByRole("button",{name:"책 고르기"}).click();
+  await p.getByRole("button",{name:"우주 탐험",exact:true}).click();
+  const saturn=p.getByRole("button",{name:"고리가 예쁜 토성",exact:true});
+  await saturn.waitFor({state:"visible"});await p.waitForTimeout(250);await saturn.click();
+  await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+  await p.getByRole("button",{name:"붓으로",exact:true}).click();
+  const result=await p.evaluate(()=>{
+   const h=document.querySelector(".painter h1"),r=h.getBoundingClientRect(),s=getComputedStyle(h),board=document.querySelector(".board").getBoundingClientRect();
+   return {name:h.textContent,width:r.width,lines:Math.round((r.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom))/parseFloat(s.lineHeight)),board:board.width};
+  });
+  console.log("SATURN",JSON.stringify({width,height,...result}));
+  assert.equal(result.name,"고리가 예쁜 토성");assert.equal(result.lines,1,JSON.stringify(result));
+  if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn.png"),animations:"disabled"});
+  await p.close();
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
