@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780]];
+const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780],[420,570],[390,600],[480,680],[620,360],[384,560]];
 const dir=process.env.GRI_PAINT_QA_DIR; if(dir)fs.mkdirSync(dir,{recursive:true});
 const base=process.argv[2]||"http://127.0.0.1:8814/";
 (async()=>{
@@ -33,19 +33,45 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   const opts=p.locator(".brush-controls");
   async function geometry(mode){
    await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
+   const baseline=await p.evaluate(()=>{
+    const css=document.getElementById("paint-layout");if(!css)return null;
+    css.sheet.disabled=true;
+    const b=document.querySelector(".board").getBoundingClientRect(),h=document.querySelector(".painter .header h1").getBoundingClientRect();
+    const r={board:b.width,title:h.width};css.sheet.disabled=false;return r;
+   });
    const geo=await p.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
     const board=document.querySelector(".board");const panels=[...document.querySelectorAll(".painter .modes,.painter .paint-pans,.painter .custom-paint-row,.painter .actions,.painter .header")];
     const opts=document.querySelector(".brush-controls");if(!opts.hidden)panels.push(opts);
     const fixed=[...document.querySelectorAll(".paint-tool,.paint-pans .paint-pan,.custom-color,.custom-trash")];
     if(!opts.hidden)fixed.push(...opts.querySelectorAll(".paint-size"));
-    return {w:innerWidth,h:innerHeight,board:rect(board),panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
+    const title=document.querySelector(".painter .header h1"), style=getComputedStyle(title);
+    const controls=[...document.querySelectorAll(".painter .header button")].map(x=>({name:x.getAttribute("aria-label"),...rect(x)}));
+    const rows=new Set([...document.querySelectorAll(".paint-pans .paint-pan")].map(x=>Math.round(rect(x).y)));
+    return {w:innerWidth,h:innerHeight,board:rect(board),title:rect(title),titleLine:parseFloat(style.lineHeight),titlePadding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),controls,paletteRows:rows.size,panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
    });
    const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1&&a.w>0&&a.h>0;
    const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.d-.5&&a.d>b.y+.5;
    const debug=JSON.stringify({width,height,mode,geo});
    if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-"+mode+".png"),animations:"disabled"});
    assert.equal(geo.count,20,debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
+   assert(Math.abs(geo.board.w-geo.board.h)<=1,"square board: "+debug);
+   assert(geo.controls.every(within)&&within(geo.title),"header bounds: "+debug);
+   assert(geo.controls.every((c,i)=>!overlap(c,geo.title)&&!overlap(c,geo.board)&&geo.controls.slice(i+1).every(d=>!overlap(c,d))),"header controls overlap: "+debug);
+   assert(!overlap(geo.title,geo.board),"title/art overlap: "+debug);
+   if(width<height){
+    const modeRow=geo.panels.find(v=>v.class==="modes"),panRow=geo.panels.find(v=>v.class==="paint-pans"),optRow=geo.panels.find(v=>v.class==="brush-controls");
+    assert(geo.board.d<=modeRow.y+1&&modeRow.d<=panRow.y+1,"portrait controls below art: "+debug);
+    if(optRow)assert(modeRow.d<=optRow.y+1&&optRow.d<=panRow.y+1,"distinct options row: "+debug);
+    assert.equal(geo.paletteRows,width>=420?2:3,debug);
+    if(baseline)assert(geo.board.w>=baseline.board-1,"portrait canvas became smaller: "+JSON.stringify({width,height,mode,baseline,geo}));
+   }
+   if(width>height&&width>=620){
+    assert(geo.title.h-geo.titlePadding<=geo.titleLine*1.15+1,"short title should fit one line: "+debug);
+    assert(geo.controls.every(c=>c.r<geo.board.x+1),"left rail overlap: "+debug);
+    if(baseline)assert(geo.title.w>baseline.title+10,"title did not grow: "+JSON.stringify({baseline,geo}));
+   }
+   if(baseline)console.log("LAYOUT",JSON.stringify({width,height,mode,boardBefore:Math.round(baseline.board),boardAfter:Math.round(geo.board.w),titleBefore:Math.round(baseline.title),titleAfter:Math.round(geo.title.w),paletteRows:geo.paletteRows}));
    assert(geo.panels.every(within)&&geo.fixed.every(within),debug);
    assert(geo.panels.filter(v=>!v.class.includes("header")).every(v=>!overlap(geo.board,v)),debug);
    assert(geo.customScroll>geo.customClient,debug);

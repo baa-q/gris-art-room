@@ -1,0 +1,122 @@
+/* A physical square painting board has priority over decoration and supplies.
+   Portrait: art first, two distinct low tool rows. Landscape: full title strip,
+   utility buttons in their own left rail. Original imagery and 640^2 coordinates
+   are not modified by the layout. */
+.painter .board{
+ aspect-ratio:1 / 1;
+ width:min(100cqw,100cqh);
+ height:min(100cqw,100cqh);
+ max-width:100%;max-height:100%;
+}
+.painter .painted-palette{
+ grid-template-rows:none;grid-auto-rows:max-content;
+}
+@media (orientation:portrait){
+ .page.painter{
+  --compact-pad:clamp(4px,1.4vw,10px);
+  padding:calc(4px + env(safe-area-inset-top)) max(var(--compact-pad),env(safe-area-inset-right))
+   calc(4px + env(safe-area-inset-bottom)) max(var(--compact-pad),env(safe-area-inset-left));
+  height:min(100dvh,var(--shown-height,100dvh));min-height:0;
+ }
+ .painter .header:has(.gri-tools){
+  grid-template-columns:auto minmax(0,1fr) auto;gap:2px;margin:0 0 3px;
+ }
+ .painter .header:has(.gri-tools) h1{
+  font-size:clamp(15px,4.7vw,27px);line-height:1.13;
+  border-width:0 clamp(10px,3vw,20px);border-image-width:0 clamp(10px,3vw,20px);
+  padding:3px 2px;overflow-wrap:anywhere;text-align:center;
+ }
+ .painter .header .icon,.painter .gri-help-button{
+  width:clamp(32px,5.4dvh,44px);height:clamp(32px,5.4dvh,44px);min-height:0;
+ }
+ .painter .gri-face{width:clamp(25px,4.5dvh,33px)}
+ .painter .paint-grid{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto auto auto;
+  grid-template-areas:"art" "modes" "palette" "actions";
+  width:min(100%,980px);gap:3px;
+ }
+ .painter .canvas-zone{padding:0}
+ .painter .modes{
+  width:min(100%,480px);padding:0;gap:4px;justify-self:center;
+ }
+ .painter .mode.paint-tool{
+  height:clamp(32px,4.7dvh,41px);min-height:0;padding:1px 4px;
+ }
+ .painter .painted-palette{
+  width:100%;gap:3px;padding:0 1px;align-content:end;
+ }
+ /* Options form a separate physical tray, with no blank row in fill mode. */
+ .painter .painted-palette .brush-controls{
+  width:min(100%,480px);padding:2px;gap:3px;
+  border:1px solid #c7a77968;border-radius:9px;background:#f4e4c54d;
+ }
+ .painter .painted-palette .paint-size{
+  height:clamp(28px,4.0dvh,36px);min-height:0;padding:1px 4px;
+  border-radius:6px;
+ }
+ .painter .painted-palette .paint-pans{
+  grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,470px);gap:2px;
+ }
+ .painter .painted-palette .paint-pan{max-width:clamp(30px,5.1dvh,40px);height:auto}
+ .painter .custom-paint-row{
+  width:min(100%,480px);grid-template-columns:clamp(30px,4.6dvh,39px) minmax(0,1fr) clamp(30px,4.6dvh,39px);gap:3px;
+ }
+ .painter .custom-paint-row .custom-color,.painter .custom-paint-row .custom-trash{
+  height:clamp(30px,4.6dvh,39px);padding:1px;
+ }
+ .painter .custom-saved-list{
+  min-height:clamp(32px,4.7dvh,40px);padding:2px;gap:3px;
+ }
+ .painter .custom-saved-list .paint-pan{flex-basis:clamp(29px,4.4dvh,36px);max-width:none}
+ .painter .actions{gap:4px;padding:0;min-height:0}
+ .painter .actions .undo-pair{gap:5px}
+ .painter .actions .icon{
+  width:clamp(32px,5.1dvh,42px);height:clamp(32px,5.1dvh,42px);min-height:0;padding:0;
+ }
+ .painter .actions [data-action=save]{min-height:clamp(34px,5.2dvh,45px);padding-block:3px;font-size:clamp(16px,4.6vw,24px)}
+}
+/* A wider portrait viewport supports two rows of ten at safe physical sizes.
+   Do not squeeze ten tiny controls into narrow phones. */
+@media (orientation:portrait) and (min-width:420px){
+ .painter .painted-palette .paint-pans{
+  grid-template-columns:repeat(10,minmax(0,1fr));width:min(100%,540px);gap:2px;
+ }
+ .painter .painted-palette .paint-pan{max-width:clamp(34px,5.1dvh,45px)}
+ .painter .custom-saved-list .paint-pan{max-width:none}
+}
+@media (orientation:portrait) and (max-height:600px){
+ .painter .header:has(.gri-tools) h1{font-size:clamp(15px,4.4vw,22px);padding-block:1px}
+ .painter .mode.paint-tool{height:32px}
+ .painter .painted-palette .paint-size{height:28px}
+ .painter .painted-palette .paint-pan{max-width:32px}
+ .painter .custom-saved-list .paint-pan{max-width:none;flex-basis:28px}
+}
+@media (orientation:landscape) and (min-width:620px){
+ .page.painter{--left-control:clamp(36px,4.2vw,47px);--rail-pad:calc(var(--left-control) + 5px)}
+ .painter .canvas-zone{padding-left:var(--rail-pad)}
+ /* The title spans the entire right sidebar rather than competing with two icons. */
+ .painter .header:has(.gri-tools){
+  position:static;grid-template-columns:minmax(0,1fr);gap:0;
+ }
+ .painter .header:has(.gri-tools) h1{
+  grid-column:1;justify-self:stretch;width:auto;min-width:0;max-width:100%;
+  font-size:clamp(16px,1.85vw,26px);line-height:1.13;letter-spacing:-.025em;
+  padding:4px 3px;text-align:center;word-break:keep-all;overflow-wrap:anywhere;
+  border-width:0 clamp(10px,1.4vw,18px);border-image-width:0 clamp(10px,1.4vw,18px);
+ }
+ .painter .header [data-action=back]{
+  width:var(--left-control);height:var(--left-control);min-height:0;
+  left:max(6px,env(safe-area-inset-left));top:calc(7px + env(safe-area-inset-top));
+ }
+ .painter .header .gri-tools{
+  position:absolute;z-index:2;left:max(6px,env(safe-area-inset-left));
+  top:calc(7px + var(--left-control) + 4px + env(safe-area-inset-top));
+  display:flex;flex-direction:column;gap:4px;width:var(--left-control);
+ }
+ .painter .header .gri-tools .icon,.painter .header .gri-help-button{
+  width:var(--left-control);height:var(--left-control);min-height:0;
+ }
+ .painter .header .gri-face{width:clamp(26px,3.5vw,35px)}
+ .painter .painted-palette .brush-controls{border:1px solid #c7a77968;border-radius:8px;background:#f4e4c54d;padding:2px}
+}
