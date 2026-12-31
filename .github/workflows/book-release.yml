@@ -61,7 +61,9 @@ jobs:
           reader_status=$?
           GRI_PAINT_READY_QA_DIR=qa-screenshots/paint-ready node scripts/check-paint-ready.cjs http://127.0.0.1:8814/
           ready_status=$?
-          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0 && test "$boundary_status" -eq 0 && test "$reader_status" -eq 0 && test "$ready_status" -eq 0
+          node scripts/check-difficulty-v2.cjs http://127.0.0.1:8814/
+          difficulty_status=$?
+          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0 && test "$boundary_status" -eq 0 && test "$reader_status" -eq 0 && test "$ready_status" -eq 0 && test "$difficulty_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -103,6 +103,13 @@ def measure_all(root):
     bundles={}
     for name in {r['bundle'] for r in revision.values()}:
         bundles[name]=json.loads((root/'assets/revised'/f'{name}.mjs').read_text().strip().removeprefix('export default ').removesuffix(';'))
+    versions={}
+    vp=root/'gris-difficulty-art.mjs'
+    if vp.exists():
+        v=re.search(r'export const DIFFICULTY_ART=Object.freeze\((\{[^\n]*\})\);',vp.read_text())
+        if not v:raise ValueError('Difficulty artwork manifest cannot be parsed')
+        versions=json.loads(v.group(1))
+        if not set(versions)<=set(ids):raise ValueError('Unpublished ID in difficulty manifest')
     reports=[]
     for page in pages:
         id=page['id'];ink=raw(f'assets/art/{id}-ink.png');m=raw(f'assets/art/{id}-map.png')
@@ -114,9 +121,43 @@ def measure_all(root):
             side=max(r['w'],r['h']);x=(2*r['x']+r['w']-side)//2;y=(2*r['y']+r['h']-side)//2
         if not(0<=x and 0<=y and 0<side<=640 and x+side<=640 and y+side<=640):
             raise ValueError(f'Invalid native crop: {id} {(x,y,side)}')
+        v=versions.get(id)
+        if v:
+            if v['version']!=2 or v['ink']!=f'./assets/difficulty-v2/{id}-ink.png' or v['map']!=f'./assets/difficulty-v2/{id}-map.png':
+                raise ValueError(f'Invalid version 2 asset paths: {id}')
+            ink=raw(v['ink'][2:]);m=raw(v['map'][2:]);patch=b''
+            if hashlib.sha256(ink).hexdigest()!=v['inkSha256'] or hashlib.sha256(m).hexdigest()!=v['mapSha256']:
+                raise ValueError(f'Version 2 asset digest mismatch: {id}')
+            i=Image.open(io.BytesIO(ink)).convert('RGBA')
+            if i.size!=(1280,1280):raise ValueError(f'Version 2 ink must be native padded 1280px: {id}')
+            x,y,side=v['crop']
+            if not(0<=x and 0<=y and 0<side<=640 and x+side<=640 and y+side<=640):raise ValueError(f'Invalid version 2 crop: {id}')
         a=rgba(m)[y:y+side,x:x+side].astype(np.int32)
         effective=a[:,:,0]+256*a[:,:,1];effective[a[:,:,3]==0]=0
         metrics=measure(effective)
+        if v:
+            # Each new ID must represent one real connected visible interior.
+            # Check continuity and independently reconstructed visible contour
+            # at the same crop coordinates; prevents invisible ID-only merging.
+            aa=np.asarray(i)[2*y:2*(y+side),2*x:2*(x+side)].astype(np.float32)
+            lum=(aa[:,:,:3]@np.array([.2126,.7152,.0722]))*(aa[:,:,3]/255)+255*(1-aa[:,:,3]/255)
+            for threshold in (100,155,210):
+                visible,n=ndi.label(lum>threshold)
+                vs=np.bincount(visible.ravel());meaning=np.flatnonzero(vs>=visible.size*MIN_AREA_FRACTION);meaning=meaning[meaning>0]
+                if len(meaning)!=metrics['cells']:raise ValueError(f'Visible regions differ from map: {id} threshold {threshold}')
+                seen=set()
+                for k in np.unique(effective):
+                    if not k:continue
+                    select=effective==k
+                    if select.sum()<side*side*MIN_AREA_FRACTION:continue
+                    d=ndi.distance_transform_edt(np.pad(select,1))
+                    py,px=np.unravel_index(d.argmax(),d.shape)
+                    label=int(visible[2*(py-1)+1,2*(px-1)+1])
+                    if label not in meaning or label in seen:raise ValueError(f'Visible paint region correspondence failed: {id} {k} threshold {threshold}')
+                    seen.add(label)
+                if seen!=set(map(int,meaning)):raise ValueError(f'Unmapped visible region: {id}')
+            for k in np.unique(effective):
+                if k and ndi.label(effective==k)[1]!=1:raise ValueError(f'Disconnected map region {k}: {id}')
         reasons=classify(page,metrics)
         fingerprint=hash_parts(ink,m,patch,json.dumps([x,y,side,page['level']],separators=(',',':')).encode())
         reports.append(dict(id=id,book=page['book'],title=page['title'],declared=page['level'],

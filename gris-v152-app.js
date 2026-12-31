@@ -1,6 +1,27 @@
 import {canDisplayBook} from "./book-release.js";
 import {READER_PREVIEW_BOXES} from "./gris-reader-preview.mjs";
 import {HD_ART_PACKS} from "./gris-hd-art.mjs";
+import {DIFFICULTY_ART} from "./gris-difficulty-art.mjs";
+// v2 artwork is an independent pair of ink/map assets. Original and boundary
+// revision 1 files remain immutable for existing drafts and saved works.
+function difficultyVersion(id,ops,explicit=false){
+ const hasV2=ops.some(op=>op.difficultyRevision===2);
+ if(hasV2&&ops.some(op=>op.difficultyRevision!==2))throw Error("mixed artwork revisions");
+ if(hasV2||explicit)return 2;
+ return !ops.length&&DIFFICULTY_ART[id]?2:0;
+}
+function difficultyCrop(id){
+ const a=DIFFICULTY_ART[id];if(!a)throw Error("missing difficulty manifest");
+ const [x,y,side]=a.crop;return {x,y,side};
+}
+function difficultyInk(id){return DIFFICULTY_ART[id]?.ink||null;}
+async function loadDifficultyArt(id){
+ const a=DIFFICULTY_ART[id];if(!a)return null;
+ const [ink,map]=await Promise.all([loadImage(a.ink),loadImage(a.map)]);
+ if(ink.naturalWidth!==1280||ink.naturalHeight!==1280||map.naturalWidth!==640||map.naturalHeight!==640)
+  throw Error("difficulty art dimensions");
+ return {ink,...regionMasks(map)};
+}
 const hdPackCache=new Map();
 async function loadHighResInk(id){
  const pack=HD_ART_PACKS[id];if(!pack)return null;
@@ -1466,8 +1487,8 @@ const N=640, PAPER="#fffaf0";
 const BOUNDARY_REVISIONS=Object.freeze(/*REVISED_MANIFEST*/{"animals-1":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-2":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-3":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"animals"},"animals-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r08":{"x":83,"y":83,"w":473,"h":473,"version":1,"patch":true,"bundle":"animals"},"animals-r09":{"x":82,"y":81,"w":477,"h":477,"version":1,"patch":true,"bundle":"animals"},"animals-r10":{"x":82,"y":82,"w":476,"h":476,"version":1,"patch":true,"bundle":"animals"},"animals-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r12":{"x":82,"y":82,"w":475,"h":475,"version":1,"patch":true,"bundle":"animals"},"animals-r13":{"x":76,"y":76,"w":487,"h":487,"version":1,"patch":true,"bundle":"animals"},"animals-r14":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r15":{"x":39,"y":39,"w":562,"h":562,"version":1,"patch":true,"bundle":"animals"},"animals-r16":{"x":40,"y":39,"w":561,"h":561,"version":1,"patch":true,"bundle":"animals"},"animals-r17":{"x":39,"y":39,"w":562,"h":562,"version":1,"patch":true,"bundle":"animals"},"animals-r18":{"x":79,"y":79,"w":482,"h":482,"version":1,"patch":true,"bundle":"animals"},"animals-r19":{"x":78,"y":78,"w":483,"h":483,"version":1,"patch":true,"bundle":"animals"},"animals-r20":{"x":78,"y":79,"w":484,"h":484,"version":1,"patch":true,"bundle":"animals"},"animals-r21":{"x":78,"y":78,"w":483,"h":483,"version":1,"patch":true,"bundle":"animals"},"animals-r22":{"x":79,"y":79,"w":481,"h":481,"version":1,"patch":true,"bundle":"animals"},"animals-r23":{"x":78,"y":78,"w":483,"h":483,"version":1,"patch":true,"bundle":"animals"},"animals-r24":{"x":39,"y":38,"w":562,"h":562,"version":1,"patch":true,"bundle":"animals"},"animals-r25":{"x":39,"y":39,"w":562,"h":562,"version":1,"patch":true,"bundle":"animals"},"animals-r26":{"x":39,"y":38,"w":562,"h":562,"version":1,"patch":true,"bundle":"animals"},"animals-r27":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r28":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"animals-r29":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"animals"},"sea-1":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"sea"},"sea-2":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"sea"},"sea-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r09":{"x":22,"y":21,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r10":{"x":22,"y":22,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r12":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r13":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"sea"},"sea-r14":{"x":22,"y":21,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r15":{"x":22,"y":21,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r16":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r17":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sea"},"sea-r18":{"x":24,"y":24,"w":592,"h":592,"version":1,"patch":true,"bundle":"sea"},"sea-r19":{"x":23,"y":22,"w":594,"h":594,"version":1,"patch":true,"bundle":"sea"},"sea-r20":{"x":23,"y":23,"w":593,"h":593,"version":1,"patch":true,"bundle":"sea"},"sea-r21":{"x":22,"y":21,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r22":{"x":22,"y":22,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r23":{"x":22,"y":21,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r24":{"x":22,"y":22,"w":595,"h":595,"version":1,"patch":true,"bundle":"sea"},"sea-r25":{"x":22,"y":22,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"sea-r26":{"x":22,"y":22,"w":596,"h":596,"version":1,"patch":true,"bundle":"sea"},"space-1":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"space"},"space-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"space"},"space-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r12":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r13":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r14":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r15":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r16":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r17":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r18":{"x":38,"y":38,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r19":{"x":38,"y":38,"w":562,"h":562,"version":1,"patch":true,"bundle":"space"},"space-r20":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"space"},"space-r21":{"x":38,"y":38,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r22":{"x":38,"y":38,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r23":{"x":38,"y":39,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r24":{"x":38,"y":38,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r25":{"x":39,"y":38,"w":563,"h":563,"version":1,"patch":true,"bundle":"space"},"space-r26":{"x":39,"y":38,"w":562,"h":562,"version":1,"patch":true,"bundle":"space"},"dino-1":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"dino"},"dino-2":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-3":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"dino"},"dino-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r10":{"x":47,"y":47,"w":546,"h":546,"version":1,"patch":true,"bundle":"dino"},"dino-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r12":{"x":42,"y":44,"w":551,"h":551,"version":1,"patch":true,"bundle":"dino"},"dino-r13":{"x":48,"y":47,"w":544,"h":544,"version":1,"patch":true,"bundle":"dino"},"dino-r14":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r15":{"x":47,"y":47,"w":546,"h":546,"version":1,"patch":true,"bundle":"dino"},"dino-r16":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r17":{"x":47,"y":47,"w":546,"h":546,"version":1,"patch":true,"bundle":"dino"},"dino-r18":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r19":{"x":47,"y":47,"w":545,"h":545,"version":1,"patch":true,"bundle":"dino"},"dino-r20":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r21":{"x":47,"y":46,"w":546,"h":546,"version":1,"patch":true,"bundle":"dino"},"dino-r22":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r23":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r24":{"x":46,"y":45,"w":549,"h":549,"version":1,"patch":true,"bundle":"dino"},"dino-r25":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"dino"},"dino-r26":{"x":47,"y":47,"w":545,"h":545,"version":1,"patch":true,"bundle":"dino"},"rides-1":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-2":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"rides"},"rides-r10":{"x":34,"y":32,"w":573,"h":573,"version":1,"patch":true,"bundle":"rides"},"rides-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r12":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r13":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r14":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r15":{"x":33,"y":32,"w":575,"h":575,"version":1,"patch":false,"bundle":"rides"},"rides-r16":{"x":33,"y":31,"w":575,"h":575,"version":1,"patch":true,"bundle":"rides"},"rides-r17":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r18":{"x":34,"y":33,"w":573,"h":573,"version":1,"patch":true,"bundle":"rides"},"rides-r19":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r20":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r21":{"x":33,"y":32,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r22":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r23":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r24":{"x":33,"y":32,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"rides-r25":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"rides"},"rides-r26":{"x":33,"y":32,"w":574,"h":574,"version":1,"patch":true,"bundle":"rides"},"treats-3":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":false,"bundle":"treats"},"treats-4":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r11":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r12":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r13":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r14":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r15":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r16":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"treats"},"treats-r17":{"x":26,"y":25,"w":589,"h":589,"version":1,"patch":true,"bundle":"treats"},"treats-r18":{"x":25,"y":26,"w":589,"h":589,"version":1,"patch":true,"bundle":"treats"},"treats-r19":{"x":25,"y":24,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"treats-r20":{"x":25,"y":25,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"treats-r21":{"x":25,"y":25,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"treats-r22":{"x":23,"y":23,"w":594,"h":594,"version":1,"patch":true,"bundle":"treats"},"treats-r23":{"x":24,"y":25,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"treats-r24":{"x":25,"y":24,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"treats-r25":{"x":25,"y":24,"w":591,"h":591,"version":1,"patch":true,"bundle":"treats"},"treats-r26":{"x":25,"y":25,"w":590,"h":590,"version":1,"patch":true,"bundle":"treats"},"sports-e04":{"x":33,"y":33,"w":574,"h":574,"version":1,"patch":true,"bundle":"sports"},"sports-e05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m02":{"x":35,"y":35,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-m03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-m10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-h01":{"x":35,"y":34,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h02":{"x":35,"y":35,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"sports"},"sports-h04":{"x":35,"y":34,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h05":{"x":35,"y":34,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h06":{"x":35,"y":34,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h07":{"x":35,"y":35,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h08":{"x":35,"y":35,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h09":{"x":35,"y":35,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"sports-h10":{"x":35,"y":34,"w":570,"h":570,"version":1,"patch":true,"bundle":"sports"},"travel-e04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m03":{"x":51,"y":52,"w":536,"h":536,"version":1,"patch":true,"bundle":"travel"},"travel-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-m08":{"x":53,"y":53,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-m09":{"x":53,"y":53,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-m10":{"x":53,"y":52,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-h01":{"x":51,"y":51,"w":536,"h":536,"version":1,"patch":true,"bundle":"travel"},"travel-h02":{"x":53,"y":53,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-h03":{"x":52,"y":52,"w":538,"h":538,"version":1,"patch":true,"bundle":"travel"},"travel-h04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"travel"},"travel-h05":{"x":53,"y":53,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-h06":{"x":53,"y":52,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-h07":{"x":53,"y":53,"w":533,"h":533,"version":1,"patch":true,"bundle":"travel"},"travel-h08":{"x":53,"y":48,"w":539,"h":539,"version":1,"patch":true,"bundle":"travel"},"travel-h09":{"x":53,"y":53,"w":534,"h":534,"version":1,"patch":true,"bundle":"travel"},"travel-h10":{"x":52,"y":55,"w":535,"h":535,"version":1,"patch":true,"bundle":"travel"},"princess-e01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-e10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-m10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"princess-h10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"princess"},"korean-folktales-e01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-e10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-m10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"korean-folktales-h10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"korean-folktales"},"european-folktales-e01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-e10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-m10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"european-folktales-h10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"european-folktales"},"aesop-fables-e01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-e10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-m10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h01":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h02":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h03":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h04":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h05":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h06":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h07":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h08":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h09":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"},"aesop-fables-h10":{"x":0,"y":0,"w":640,"h":640,"version":1,"patch":true,"bundle":"aesop-fables"}});
 function useBoundaryRevision(id,ops){return !!BOUNDARY_REVISIONS[id]&&(!ops.length||ops.every(op=>op.boundaryRevision===1));}
 function nativeCropBox(id){const b=BOUNDARY_REVISIONS[id];if(!b||Math.max(b.w,b.h)>=N)return null;const side=Math.max(b.w,b.h);return {x:Math.floor(b.x-(side-b.w)/2),y:Math.floor(b.y-(side-b.h)/2),side};}
-function applyNativeCrop(board,id){
- const b=nativeCropBox(id);if(!board||!b)return;
+function applyNativeCrop(board,id,version=1){
+ const b=version===2?difficultyCrop(id):nativeCropBox(id);if(!board||!b||b.side===N)return;
  board.dataset.boundaryCrop="true";
  for(const el of board.querySelectorAll("canvas,img")){
   Object.assign(el.style,{inset:"auto",width:(N/b.side*100)+"%",height:(N/b.side*100)+"%",left:(-b.x/b.side*100)+"%",top:(-b.y/b.side*100)+"%",maxWidth:"none",maxHeight:"none"});
@@ -1815,18 +1836,28 @@ function addPaintLayer(ink,src){
 function refreshReaderDraft(img,preparing=false){
  const id=img.closest("[data-key]").dataset.key;
  return paintingDraft(id).then(async ops=>{
-  if(!ops.length||(!preparing&&!img.isConnected)||view!=="theme")return;
+  if((!preparing&&!img.isConnected)||view!=="theme")return;
+  const dv=difficultyVersion(id,ops),revised=useBoundaryRevision(id,ops);
+  if(DIFFICULTY_ART[id]){
+   const leaf=img.closest("[data-key]");
+   const src=dv?difficultyInk(id):asset("assets/art/"+id+"-ink.png");
+   leaf.setAttribute("style",readerPreviewStyle(id,dv));
+   if(img.getAttribute("src")!==src){img.src=src;await img.decode();}
+   if(liveDraftOps.get(id)!==ops||(!preparing&&!img.isConnected)||view!=="theme")return;
+   img.style.visibility="";
+  }
+  if(!ops.length)return;
   let cached=readerDraftPictures.get(id);
   if(cached?.ops!==ops){
    const picture=await scene(id);
-   if(ops.some(op=>op.boundaryRevision===1)&&!picture.revised)return;
+   if((dv&&!picture.difficulty)||(!dv&&ops.some(op=>op.boundaryRevision===1)&&!picture.revised))return;
    if(liveDraftOps.get(id)!==ops||(!preparing&&!img.isConnected)||view!=="theme")return;
    // Keep the paper texture visible through unpainted areas in the book preview.
    const paint=canvas(),preview=canvas(400,400);
    let url;
    try{
     const ctx=paint.getContext("2d");renderOps(ctx,picture,ops);
-    if(ops.some(op=>op.boundaryRevision===1)&&picture.boundary)ctx.drawImage(picture.boundary,0,0);
+    if(!dv&&ops.some(op=>op.boundaryRevision===1)&&picture.boundary)ctx.drawImage(picture.boundary,0,0);
     preview.getContext("2d").drawImage(paint,0,0,400,400);
     url=preview.toDataURL("image/png");
    }finally{
@@ -1845,19 +1876,23 @@ function readerBase(theme){
  const i=Math.max(0,Math.min(readerPages(theme).length-1,readerPositions.get(readerKey(theme))||0));
  return readerSpread.matches?Math.floor(i/2)*2:i;
 }
-function readerLeaf(p){
- // Only the reader view is normalized; the ink, maps, drafts, and paint coordinates stay original.
- const [x,y,side]=READER_PREVIEW_BOXES[p.id]||[0,0,N];
+function readerPreviewStyle(id,dv=0){
+ // v2 crop follows its separate artwork, legacy keeps its original preview box.
+ const [x,y,side]=(dv===2?DIFFICULTY_ART[id]?.crop:READER_PREVIEW_BOXES[id])||[0,0,N];
  const pct=v=>(100*v/N).toFixed(5)+"%";
- const style="--reader-size:"+((86*N/side).toFixed(5))+"%;--reader-tx:"+pct(-x-side/2)+";--reader-ty:"+pct(-y-side/2)+";--reader-clip:inset("+pct(y)+" "+pct(N-x-side)+" "+pct(N-y-side)+" "+pct(x)+")";
- return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'" data-reader-preview="true" style="'+style+'"><img class="leaf-ink" src="'+asset("assets/art/"+p.id+"-ink.png")+'" alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
+ return "--reader-size:"+((86*N/side).toFixed(5))+"%;--reader-tx:"+pct(-x-side/2)+";--reader-ty:"+pct(-y-side/2)+";--reader-clip:inset("+pct(y)+" "+pct(N-x-side)+" "+pct(N-y-side)+" "+pct(x)+")";
+}
+function readerLeaf(p){
+ const dv=DIFFICULTY_ART[p.id]?2:0,style=readerPreviewStyle(p.id,dv);
+ const src=dv?difficultyInk(p.id):asset("assets/art/"+p.id+"-ink.png");
+ return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'" data-reader-preview="true" style="'+style+'"><img class="leaf-ink" src="'+src+'" '+(dv?'style="visibility:hidden"':"")+' alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
 }
 let readerWarmImages=[];
 function warmReaderNeighbors(list,index,step){
  const pages=[...list.slice(Math.max(0,index-step),index),...list.slice(index+step,index+step*2)];
  readerWarmImages=pages.map(p=>{
   const image=new Image();image.fetchPriority="low";
-  image.src=asset("assets/art/"+p.id+"-ink.png");
+  image.src=difficultyInk(p.id)||asset("assets/art/"+p.id+"-ink.png");
   image.decode().catch(()=>{});
   return image;
  });
@@ -2109,23 +2144,24 @@ function scene(id){
   loadImage(asset("assets/art/"+id+"-map.png")),
   historicalMasks.has(id)?loadImage(asset("assets/legacy/"+id+"-map.png")):null,
   id==="animals-2"?loadImage(asset("assets/legacy/animals-2-ink.png")):null,
-  loadBoundaryAssets(id).catch(()=>null)
- ]).then(([ink,map,previous,legacyInk,revision])=>{
+  loadBoundaryAssets(id).catch(()=>null),
+  loadDifficultyArt(id).catch(()=>null)
+ ]).then(([ink,map,previous,legacyInk,revision,difficulty])=>{
   const {revisedMap,boundary}=revision||{};
   // A revised fill map without its matching visible ink overlay must never be used.
   const revisionReady=!!revisedMap&&(!BOUNDARY_REVISIONS[id]?.patch||!!boundary);
-  if(BOUNDARY_REVISIONS[id]&&!revisionReady)sceneCache.delete(id);
+  if((BOUNDARY_REVISIONS[id]&&!revisionReady)||(DIFFICULTY_ART[id]&&!difficulty))sceneCache.delete(id);
   let revisedInk=null;
   if(revisionReady&&boundary){
    revisedInk=canvas();const cx=revisedInk.getContext("2d");cx.drawImage(ink,0,0);cx.drawImage(boundary,0,0);
   }
-  return {id,ink,legacyInk,...regionMasks(map),legacy:previous?regionMasks(previous).bounds:null,revised:revisionReady?regionMasks(revisedMap):null,revisedInk,boundary};
+  return {id,ink,legacyInk,...regionMasks(map),legacy:previous?regionMasks(previous).bounds:null,revised:revisionReady?regionMasks(revisedMap):null,revisedInk,boundary,difficulty};
  }).catch(e=>{if(sceneCache.get(id)===promise)sceneCache.delete(id);throw e;});
  return evictLRU(sceneCache,id,promise,8);
 }
 const tint=canvas(), tc=tint.getContext("2d");
 function fillOp(ctx,s,op){
- const b=(op.legacy?s.legacy:op.boundaryRevision===1?s.revised?.bounds:s.bounds)?.get(op.region);if(!b)return;
+ const b=(op.difficultyRevision===2?s.difficulty?.bounds:op.legacy?s.legacy:op.boundaryRevision===1?s.revised?.bounds:s.bounds)?.get(op.region);if(!b)return;
  const {width:w,height:h}=b.mask;
  if(tint.width!==w)tint.width=w;if(tint.height!==h)tint.height=h;
  tc.globalCompositeOperation="source-over";tc.clearRect(0,0,w,h);tc.drawImage(b.mask,0,0);
@@ -2184,26 +2220,29 @@ function showPaint(p,serial){
  const current=()=>serial===visit&&editor===e&&board.isConnected;
  Promise.all([scene(p.id),paintingDraft(p.id)]).then(async ([s,ops])=>{
   if(!current())return;
-  const revision=useBoundaryRevision(p.id,ops);
+  const dv=difficultyVersion(p.id,ops),revision=!dv&&useBoundaryRevision(p.id,ops);
+  if(dv&&!s.difficulty)throw Error("missing new difficulty artwork");
   if(revision&&!s.revised)throw Error("missing corrected artwork");
   // Determine the exact saved/new revision and apply final geometry before any ink is visible.
   // The canvas remains at original 640 coordinates: only its viewport placement is adjusted.
-  if(revision)applyNativeCrop(board,p.id);
+  if(dv)applyNativeCrop(board,p.id,2);
+  else if(revision)applyNativeCrop(board,p.id);
   // Do not replace legacy art on pages using their pre-correction paint map.
   // High resolution is a separately lazy-loaded visual layer. Coordinates and maps stay 640.
-  const hdEligible=Boolean(HD_ART_PACKS[p.id])&&(!BOUNDARY_REVISIONS[p.id]||revision);
+  const hdEligible=!dv&&Boolean(HD_ART_PACKS[p.id])&&(!BOUNDARY_REVISIONS[p.id]||revision);
   let hd=null;
   if(hdEligible){
    try{hd=await loadHighResInk(p.id);if(hd.naturalWidth!==1280||hd.naturalHeight!==1280)hd=null;}
    catch{hd=null;}
   }
   if(!current())return;
-  ink.src=hd?hd.src:revision&&s.revisedInk?s.revisedInk.toDataURL("image/png"):s.ink.src;
+  ink.src=dv?s.difficulty.ink.src:hd?hd.src:revision&&s.revisedInk?s.revisedInk.toDataURL("image/png"):s.ink.src;
   await ink.decode();
   if(!current())return;
-  e.scene=s;e.ops=ops.slice();e.boundaryRevision=revision?1:0;
+  e.scene=s;e.ops=ops.slice();e.boundaryRevision=revision?1:0;e.difficultyRevision=dv;
+  if(dv)board.dataset.difficultyRevision="2";
   renderOps(e.ctx,e.scene,e.ops);
-  board.dataset.inkResolution=hd?"1280":"640";
+  board.dataset.inkResolution=dv||hd?"1280":"640";
   board.dataset.paintState="ready";board.setAttribute("aria-busy","false");status.hidden=true;
   syncTools();
  }).catch(()=>{
@@ -2240,15 +2279,15 @@ function pointerDown(ev){
  const e=editor;if(!e?.scene||e.pointer!==null||ev.button!==0||ev.isPrimary===false)return;
  const pt=coord(e.el,ev);
  if(e.mode==="fill"){
-  const id=(e.boundaryRevision?e.scene.revised.ids:e.scene.ids)[pt[1]*N+pt[0]];
+  const id=(e.difficultyRevision===2?e.scene.difficulty.ids:e.boundaryRevision?e.scene.revised.ids:e.scene.ids)[pt[1]*N+pt[0]];
   if(!id)return;
-  const op={type:"fill",region:id,color:e.color,...(e.boundaryRevision?{boundaryRevision:1}:{})};
+  const op={type:"fill",region:id,color:e.color,...(e.difficultyRevision===2?{difficultyRevision:2}:e.boundaryRevision?{boundaryRevision:1}:{})};
   if(ev.pointerType==="touch"){e.pendingFill={id:ev.pointerId,op};return;}
   fillOp(e.ctx,e.scene,op);commit(op);return;
  }
  e.pointer=ev.pointerId;e.el.setPointerCapture(ev.pointerId);
  e.strokeState={};const sample=strokeSample(pt,ev.timeStamp,ev.pressure,ev.pointerType,e.mode,e.size,e.strokeState);
- e.stroke={type:"brush",tool:e.mode,color:e.color,size:e.size,points:[sample],...(e.boundaryRevision?{boundaryRevision:1}:{})};paintSegment(e.ctx,e.stroke,sample,sample);
+ e.stroke={type:"brush",tool:e.mode,color:e.color,size:e.size,points:[sample],...(e.difficultyRevision===2?{difficultyRevision:2}:e.boundaryRevision?{boundaryRevision:1}:{})};paintSegment(e.ctx,e.stroke,sample,sample);
 }
 function pointerMove(ev){
  const e=editor;if(!e?.stroke||ev.pointerId!==e.pointer)return;
@@ -2276,14 +2315,19 @@ function stepHistory(undo){
  if(undo&&e.ops.length)e.redo.push(e.ops.pop());else if(!undo&&e.redo.length)e.ops.push(e.redo.pop());else return;
  renderOps(e.ctx,e.scene,e.ops);persist(e);syncTools();
 }
-function art(s,ops,side=N,previousInk=false,crop=false){
+function art(s,ops,side=N,previousInk=false,crop=false,difficulty=false){
  const p=canvas(),ctx=p.getContext("2d");renderOps(ctx,s,ops);
  const result=canvas(side,side),r=result.getContext("2d");r.fillStyle=PAPER;r.fillRect(0,0,side,side);
- const revised=!previousInk&&(crop||ops.some(op=>op.boundaryRevision===1));
+ // Never infer new artwork for an empty OLD gallery work. Only explicit
+ // revision markers select v2 in exports or saved works.
+ const dv=(difficulty||ops.some(op=>op.difficultyRevision===2))?2:0;
+ if(dv&&!s.difficulty)throw Error("missing new difficulty artwork");
+ if(dv&&ops.some(op=>op.difficultyRevision!==2))throw Error("mixed old/new artwork");
+ const revised=!dv&&!previousInk&&(crop||ops.some(op=>op.boundaryRevision===1));
  if(revised&&!s.revised)throw Error("missing corrected artwork");
- const b=revised?nativeCropBox(s.id):null;
- const im=previousInk&&s.legacyInk?s.legacyInk:revised&&s.revisedInk?s.revisedInk:s.ink;
- if(b){r.drawImage(p,b.x,b.y,b.side,b.side,0,0,side,side);r.drawImage(im,b.x,b.y,b.side,b.side,0,0,side,side);}
+ const b=dv?difficultyCrop(s.id):revised?nativeCropBox(s.id):null;
+ const im=dv?s.difficulty.ink:previousInk&&s.legacyInk?s.legacyInk:revised&&s.revisedInk?s.revisedInk:s.ink;
+ if(b){const ratio=dv?2:1;r.drawImage(p,b.x,b.y,b.side,b.side,0,0,side,side);r.drawImage(im,b.x*ratio,b.y*ratio,b.side*ratio,b.side*ratio,0,0,side,side);}
  else{r.drawImage(p,0,0,side,side);r.drawImage(im,0,0,side,side);}
  return result;
 }
@@ -2326,7 +2370,7 @@ async function clearCurrentDraft(e){
 function openRestartPaint(){
  const e=editor;if(!e?.scene||e.stroke||e.pendingFill||!e.ops.length||dialog.open)return;
  // Never discard a legacy draft if its corrected new map failed to load.
- if(BOUNDARY_REVISIONS[e.p.id]&&!e.scene.revised){tell("새 도안을 불러오지 못했어요. 나갔다가 다시 열어 주세요.");return;}
+ if((DIFFICULTY_ART[e.p.id]&&!e.scene.difficulty)||(!DIFFICULTY_ART[e.p.id]&&BOUNDARY_REVISIONS[e.p.id]&&!e.scene.revised)){tell("새 도안을 불러오지 못했어요. 나갔다가 다시 열어 주세요.");return;}
  dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>새로 그릴까요?</h2><p class="dialog-message">지금 색칠한 그림은 지워져요. 내 그림책에 저장한 그림은 그대로예요.</p><div class="dialog-actions"><button class="wood" data-action="modal-cancel">그대로 색칠</button><button class="wood" data-action="modal-ok">새로 그리기</button></div>';
  modalCallback=async()=>{
   const buttons=[...dialog.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);
@@ -2341,9 +2385,9 @@ function openRestartPaint(){
 }
 function openSave(){
  const e=editor;if(!e?.scene||e.stroke)return;const ops=e.ops.slice();
- openCaption("그림 저장","",art(e.scene,ops,300,false,!!e.boundaryRevision),true,async caption=>{
+ openCaption("그림 저장","",art(e.scene,ops,300,false,!!e.boundaryRevision,e.difficultyRevision===2),true,async caption=>{
   const id=globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
-  await io("works","put",{id,page:e.p.id,ops,caption,created:Date.now(),format:2,...(e.boundaryRevision?{boundaryRevision:1}:{})});
+  await io("works","put",{id,page:e.p.id,ops,caption,created:Date.now(),format:2,...(e.difficultyRevision===2?{difficultyRevision:2}:e.boundaryRevision?{boundaryRevision:1}:{})});
   tell(db?"내 그림책에 담았어요!":"이번에 연 동안 내 그림책에 담았어요!");
  });
 }
@@ -2364,7 +2408,7 @@ function showGallery(serial){
    grid.append(el);
    const cache=thumbs.get(w.id);
    if(cache)img.src=cache;
-   else scene(w.page).then(s=>{if(serial!==visit)return;const data=art(s,readOps(w.page,w),200,previousWork(w.page,w),w.boundaryRevision===1).toDataURL("image/jpeg",.82);thumbs.set(w.id,data);img.src=data;}).catch(()=>{});
+   else scene(w.page).then(s=>{if(serial!==visit)return;const data=art(s,readOps(w.page,w),200,previousWork(w.page,w),w.boundaryRevision===1,w.difficultyRevision===2).toDataURL("image/jpeg",.82);thumbs.set(w.id,data);img.src=data;}).catch(()=>{});
   }
  }).catch(()=>tell("내 그림책을 열지 못했어요."));
 }
@@ -2374,12 +2418,12 @@ function showWork(id,serial){
  io("works","get",id).then(async w=>{
   if(serial!==visit)return;if(!w||!PAGES.has(w.page)){go("gallery",null,false);return;}
   const s=await scene(w.page);if(serial!==visit)return;shownWork={w,s};
-  $(".work-art").append(art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1));const c=$(".drawing-view .art-caption");c.textContent=w.caption;c.hidden=!w.caption;
+  $(".work-art").append(art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1,w.difficultyRevision===2));const c=$(".drawing-view .art-caption");c.textContent=w.caption;c.hidden=!w.caption;
   for(const a of ["edit-text","export","delete"])$('[data-action="'+a+'"]').disabled=false;
  }).catch(()=>tell("그림을 열지 못했어요."));
 }
 function editCaption(){if(!shownWork)return;const {w,s}=shownWork;
- openCaption("글씨 수정",w.caption,art(s,readOps(w.page,w),300,previousWork(w.page,w),w.boundaryRevision===1),false,async caption=>{
+ openCaption("글씨 수정",w.caption,art(s,readOps(w.page,w),300,previousWork(w.page,w),w.boundaryRevision===1,w.difficultyRevision===2),false,async caption=>{
   await io("works","put",{...w,caption});go("work",w.id,false);tell("글씨를 바꿨어요.");
  });
 }
@@ -2392,7 +2436,7 @@ let exporting=false;
 async function exportArt(){
  if(!shownWork||exporting)return;const {w,s}=shownWork;exporting=true;
  try{
-  const im=art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1),h=w.caption?88:0,out=canvas(N,N+h),ctx=out.getContext("2d");ctx.fillStyle=PAPER;ctx.fillRect(0,0,N,N+h);ctx.drawImage(im,0,0);
+  const im=art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1,w.difficultyRevision===2),h=w.caption?88:0,out=canvas(N,N+h),ctx=out.getContext("2d");ctx.fillStyle=PAPER;ctx.fillRect(0,0,N,N+h);ctx.drawImage(im,0,0);
   if(w.caption){
    await document.fonts?.load("40px Gamja",w.caption).catch(()=>{});
    let size=41;ctx.font=size+"px Gamja, sans-serif";while(ctx.measureText(w.caption).width>588&&size>15){size--;ctx.font=size+"px Gamja, sans-serif";}

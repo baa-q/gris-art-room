@@ -1,1 +1,12 @@
-{}
+{
+  "animals-1": {
+    "fingerprint": "4f105a2afc7c367148de3daf622e261e35ce404f63ea9db6883b6d05da9f0ab9",
+    "main_objects": 1,
+    "supporting_objects": 4,
+    "background_complexity": "simple",
+    "scene_band": "easy",
+    "scene_preserved": true,
+    "reviewer": "페퍼포츠 개발팀 시각 검수",
+    "notes": "원본과 재제작 비교: 우산 쓴 오리, 장화, 물웅덩이 두 개, 수풀 및 지면 유지. 우산 살·손잡이 세부·장화 상단 틈 간소화, 원본 22 유효칸→12, 12px 미만 6→0. 별도 랜덤 채움 검증과 실제 공개 전 브라우저/저장 회귀 필수."
+  }
+}

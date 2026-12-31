@@ -1,0 +1,183 @@
+{
+  "id": "animals-1",
+  "title": "우산 쓴 오리",
+  "book": "동물 마을",
+  "intendedLevel": "easy",
+  "difficultyRevision": 2,
+  "sourceNativeSize": [
+    1254,
+    1254
+  ],
+  "paddedNativeSize": [
+    1280,
+    1280
+  ],
+  "mapSize": [
+    640,
+    640
+  ],
+  "crop": {
+    "x": 7,
+    "y": 7,
+    "w": 626,
+    "h": 626
+  },
+  "eligibleCells": 12,
+  "rawCells": 12,
+  "minTapDiameterAt280": 16.64,
+  "small12": 0,
+  "small8": 0,
+  "baseline": {
+    "cells": 22,
+    "small12": 6,
+    "small8": 0,
+    "minTapDiameterAt280": 8.3
+  },
+  "thresholdChecks": {
+    "100": {
+      "raw": 12,
+      "significant": 12
+    },
+    "130": {
+      "raw": 12,
+      "significant": 12
+    },
+    "155": {
+      "raw": 12,
+      "significant": 12
+    },
+    "180": {
+      "raw": 12,
+      "significant": 12
+    },
+    "210": {
+      "raw": 12,
+      "significant": 12
+    },
+    "230": {
+      "raw": 12,
+      "significant": 12
+    }
+  },
+  "regions": [
+    {
+      "id": 1,
+      "pixels": 160983,
+      "tapDiameterAt280": 84.089,
+      "point640": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": 2,
+      "pixels": 14623,
+      "tapDiameterAt280": 45.262,
+      "point640": [
+        313,
+        109
+      ]
+    },
+    {
+      "id": 3,
+      "pixels": 19536,
+      "tapDiameterAt280": 53.105,
+      "point640": [
+        440,
+        129
+      ]
+    },
+    {
+      "id": 4,
+      "pixels": 42312,
+      "tapDiameterAt280": 37.614,
+      "point640": [
+        250,
+        237
+      ]
+    },
+    {
+      "id": 5,
+      "pixels": 3163,
+      "tapDiameterAt280": 16.64,
+      "point640": [
+        290,
+        297
+      ]
+    },
+    {
+      "id": 6,
+      "pixels": 11309,
+      "tapDiameterAt280": 36.721,
+      "point640": [
+        492,
+        430
+      ]
+    },
+    {
+      "id": 7,
+      "pixels": 4748,
+      "tapDiameterAt280": 26.05,
+      "point640": [
+        194,
+        420
+      ]
+    },
+    {
+      "id": 8,
+      "pixels": 44640,
+      "tapDiameterAt280": 31.31,
+      "point640": [
+        395,
+        512
+      ]
+    },
+    {
+      "id": 9,
+      "pixels": 4826,
+      "tapDiameterAt280": 28.682,
+      "point640": [
+        172,
+        549
+      ]
+    },
+    {
+      "id": 10,
+      "pixels": 4627,
+      "tapDiameterAt280": 28.09,
+      "point640": [
+        259,
+        548
+      ]
+    },
+    {
+      "id": 11,
+      "pixels": 11592,
+      "tapDiameterAt280": 25.617,
+      "point640": [
+        87,
+        561
+      ]
+    },
+    {
+      "id": 12,
+      "pixels": 9819,
+      "tapDiameterAt280": 32.204,
+      "point640": [
+        487,
+        562
+      ]
+    }
+  ],
+  "hashes": {
+    "animals-1-before.png": "beb8c5ed295fd44e97ed49982390d37152ac9cfdb2ac364d482ae9f47f16e21b",
+    "animals-1-generated-v3.png": "c1463ff1e45f8e9fdc7e520b39759880034a171cc720557132fd783267692727",
+    "animals-1-difficulty-v2-ink.png": "af1914cd4793526c3a65db0d9a66a86b3fa0412005330da3dc124b8a964ac185",
+    "animals-1-difficulty-v2-map.png": "775f272e33394894f3da53d7101da3912ffa142de921209fdea20bd663fe852e"
+  },
+  "visualReview": {
+    "preserved": "One happy duck holding umbrella in rain boots; two puddles, one bush, ground contour; original warm hand-inked style, same arrangement.",
+    "changed": "Simplified umbrella 3→2 panels; removed thin enclosed pole, two tiny boot/arm pockets, unnecessary face and body seams. Both boots individually colorable; umbrella and puddles separate. No map-only merges."
+  },
+  "proof": "/workspace/scratch/b76bbd765cd8/difficulty-art-pilot/animals-1-difficulty-v2-proof.png"
+}
