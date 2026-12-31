@@ -12,9 +12,15 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   async function enter(){
    await p.getByRole("button",{name:"책 고르기"}).click();
    await p.getByRole("button",{name:"동물 마을"}).click();
-   await p.getByRole("button",{name:"어려움",exact:true}).waitFor({state:"visible"});await p.waitForTimeout(250);await p.getByRole("button",{name:"어려움",exact:true}).click();await p.waitForTimeout(250);
+   const hard=p.getByRole("button",{name:"어려움",exact:true});await hard.waitFor({state:"visible"});await hard.click();
+   await p.waitForFunction(()=>[...document.querySelectorAll(".reader button")].some(b=>b.textContent.trim()==="어려움"&&b.getAttribute("aria-pressed")==="true"));
    const title=p.getByRole("button",{name:"수달이 지키는 연못의 아기 오리",exact:true});
-   for(let i=0;i<12&&!(await title.isVisible());i++){await p.getByRole("button",{name:"다음 장"}).click();await p.waitForTimeout(100);}
+   for(let i=0;i<12&&!(await title.isVisible());i++){
+    await p.locator(".open-leaves:not([aria-busy=true])").waitFor({state:"visible"});
+    const out=p.locator(".reader-nav output"),before=await out.innerText(),next=p.getByRole("button",{name:"다음 장",exact:true});
+    assert(await next.isEnabled(),"otter not reached: "+before);
+    await next.click();await p.waitForFunction(prev=>document.querySelector(".reader-nav output")?.textContent.trim()!==prev.trim(),before);
+   }
    await p.waitForTimeout(250);await title.click();
    await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
   }
