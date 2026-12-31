@@ -148,3 +148,16 @@
 @media(orientation:landscape) and (max-height:480px){
  .home .shelf-carousel .painted-shelf{--shelf-top-reserve:40px}
 }
+
+
+/* Contact with the actual shelf plank: set the book and sign stand down onto the wood. */
+.room-scene .painted-shelf .shelf-scrapbook{top:27.1%}
+.room-scene .painted-shelf .shelf-scrapbook::before{
+ content:"";position:absolute;left:5%;right:4%;bottom:3%;height:12%;z-index:-1;
+ background:radial-gradient(ellipse,#67381466 10%,#60371126 52%,transparent 73%);pointer-events:none;
+}
+.room-scene .shelf-scrapbook img{filter:drop-shadow(0 1.1px .6px #58381766)}
+.shelf-carousel .peek-left .shelf-peek-tag{inset-inline:4px 1px}
+.shelf-carousel .peek-right .shelf-peek-tag{inset-inline:1px 4px}
+.shelf-carousel .shelf-peek-tag img{filter:drop-shadow(1px 2px .8px #543419aa)}
+@media(orientation:landscape){.room-scene .painted-shelf .shelf-scrapbook{top:24.1%}}

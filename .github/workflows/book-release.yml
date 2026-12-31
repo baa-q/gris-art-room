@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-book-release.mjs --self-test .
+      - run: node scripts/check-paint-strokes.mjs
   ui:
     runs-on: ubuntu-latest
     steps:
@@ -24,7 +25,12 @@ jobs:
           python3 -m http.server 8814 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8814/ -o /dev/null
-          GRI_SHELF_QA_DIR=qa-screenshots node scripts/check-gri-ui.cjs http://127.0.0.1:8814/
+          set +e
+          GRI_SHELF_QA_DIR=qa-screenshots/shelf node scripts/check-gri-ui.cjs http://127.0.0.1:8814/
+          shelf_status=$?
+          GRI_PAINT_QA_DIR=qa-screenshots/paint node scripts/check-paint-tools.cjs http://127.0.0.1:8814/
+          paint_status=$?
+          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -32,4 +38,5 @@ jobs:
           path: qa-screenshots/
           if-no-files-found: ignore
           retention-days: 7
+
 

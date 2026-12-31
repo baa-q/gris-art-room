@@ -1,4 +1,5 @@
 import {canDisplayBook} from "./book-release.js";
+import {strokeSample,paintSegment,canonicalPaintColor,addCustomPaint} from "./gris-paint-strokes.mjs";
 const EXTRA={
  "animals": [
   [
@@ -1494,6 +1495,22 @@ const memory={drafts:new Map(),works:new Map()};
 let db=null, toastTimer=0, entered=false, view="intro", key=null, visit=0, editor=null, modalCallback=null;
 let muted=false, lastCustom=null;
 try{lastCustom=JSON.parse(localStorage.getItem("saek7-custom")||"null");}catch{}
+const PALETTE_HEX=PALETTE.map(v=>v[1]),CUSTOM_KEY="saek7-custom-colors-v1";
+let customPaints=[];
+function loadCustomPaints(){
+ try{
+  const raw=localStorage.getItem(CUSTOM_KEY);
+  if(raw!==null){
+   const arr=JSON.parse(raw);
+   if(Array.isArray(arr))for(const col of arr)customPaints=addCustomPaint(customPaints,col,PALETTE_HEX);
+  }else{
+   if(lastCustom?.color)customPaints=addCustomPaint([],lastCustom.color,PALETTE_HEX);
+   localStorage.setItem(CUSTOM_KEY,JSON.stringify(customPaints));
+  }
+ }catch{}
+}
+loadCustomPaints();
+function saveCustomPaints(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customPaints));}catch{tell("이번에 연 동안만 내 색을 사용할 수 있어요.");}}
 try{muted=localStorage.getItem("saek7-muted")==="1"}catch{}
 const music=new Audio(); music.loop=true; music.preload="none"; music.volume=.33;
 let track=null;
@@ -1551,7 +1568,7 @@ const GRI_HELP={
  },
  paint:{
   title:"같이 색칠해요",
-  tips:[["채우기","색을 고른 뒤 그림을 톡 누르면 그 안이 채워져요."],["붓으로","손가락을 움직여 원하는 곳을 직접 칠해요."],["내 색","팔레트 옆 ‘내 색’에서 원하는 색을 만들어요."],["그림 저장","‘그림 저장’을 누르면 내 그림책에 담겨요."]]
+  tips:[["채우기","색을 고른 뒤 그림을 톡 누르면 그 안이 채워져요."],["그리는 도구","붓은 천천히 굵게, 빠르게 가늘게 그려져요. 펜은 일정한 선, 색연필은 종이에 쓱쓱 그려져요."],["내 색","물감 짜는 그림을 눌러 내 색을 만들어요. 내 색은 옆으로 밀어서 보고, 휴지통을 눌러 버릴 색을 골라요."],["그림 저장","‘그림 저장’을 누르면 내 그림책에 담겨요."]]
  },
  gallery:{
   title:"내 그림책",
@@ -1986,12 +2003,14 @@ function action(e){
  }
  if(a==="work")go(a,k);
  if(a==="gallery"||a==="shelf")go(a);
- if(a==="mode"&&editor){editor.mode=k;syncTools();}
- if(a==="color"&&editor){editor.color=PALETTE[Number(k)]?.[1]||PALETTE[0][1];syncTools();}
- if(a==="size"&&editor){editor.size=Number(k);syncTools();}
+ if(a==="mode"&&editor&&!editor.stroke&&!editor.pendingFill&&["fill","brush","pen","pencil"].includes(k)){editor.mode=k;editor.size=editor.toolSizes[k]||28;syncTools();}
+ if(a==="color"&&editor){editor.deletePaintMode=false;editor.color=PALETTE[Number(k)]?.[1]||PALETTE[0][1];syncTools();}
+ if(a==="custom-color"&&editor&&customPaints.includes(k)){if(editor.deletePaintMode){openCustomPaintDelete(k);}else{editor.color=k;syncTools();}}
+ if(a==="custom-trash"&&editor&&customPaints.length){editor.deletePaintMode=!editor.deletePaintMode;if(editor.deletePaintMode)tell("지울 물감 칸을 골라요.");syncTools();}
+ if(a==="size"&&editor&&!editor.stroke&&[12,28,55].includes(Number(k))){editor.size=Number(k);editor.toolSizes[editor.mode]=editor.size;syncTools();}
  if(a==="undo"||a==="redo")stepHistory(a==="undo");
  if(a==="save")openSave();
- if(a==="new-color")openPicker();
+ if(a==="new-color"&&editor){editor.deletePaintMode=false;syncTools();openPicker();}
  if(a==="edit-text")editCaption();
  if(a==="export")exportArt();
  if(a==="delete")deleteArt();
@@ -2059,26 +2078,53 @@ function fillOp(ctx,s,op){
  tc.globalCompositeOperation="source-in";tc.fillStyle=op.color;tc.fillRect(0,0,w,h);
  ctx.drawImage(tint,b.x,b.y);
 }
-function brushSegment(ctx,color,size,a,b){
- ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineJoin=ctx.lineCap="round";
- ctx.beginPath();
- if(a[0]===b[0]&&a[1]===b[1]){ctx.arc(b[0],b[1],size/2,0,Math.PI*2);ctx.fill();}
- else {ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
-}
 function renderOps(ctx,s,ops){
  ctx.clearRect(0,0,N,N);
  for(const op of ops){
   if(op.type==="fill")fillOp(ctx,s,op);
   else if(op.type==="brush"&&op.points.length){
-   brushSegment(ctx,op.color,op.size,op.points[0],op.points[0]);
-   for(let i=1;i<op.points.length;i++)brushSegment(ctx,op.color,op.size,op.points[i-1],op.points[i]);
+   paintSegment(ctx,op,op.points[0],op.points[0]);
+   for(let i=1;i<op.points.length;i++)paintSegment(ctx,op,op.points[i-1],op.points[i]);
   }
  }
 }
+const TOOL_DEFS=[["fill","채우기","fill"],["brush","붓으로","brush"],["pen","펜","pen"],["pencil","색연필","pencil"]];
+const TOOL_SIZES=[12,28,55];
+const TOOL_WORDS=["가는","보통","굵은"];
+const PENCIL_WORDS=["연한","보통","진한"];
+function toolImage(name,cls=""){return '<img class="'+cls+'" src="./assets/ui/gris-'+name+'.webp" alt="" aria-hidden="true" draggable="false">';}
+function paintPan(action,key,name,color){
+ return '<button type="button" class="swatch paint-pan" data-action="'+action+'" data-key="'+key+'" aria-label="'+name+'" style="--color:'+color+'"></button>';
+}
+function customPaintMarkup(){return customPaints.map((color,i)=>paintPan("custom-color",color,"내 색 "+(i+1)+" "+color,color)).join("");}
+function optionLabel(mode,index){
+ if(mode==="pencil")return PENCIL_WORDS[index]+" 색연필";
+ return TOOL_WORDS[index]+" "+(mode==="pen"?"펜":"붓");
+}
+function optionMarkup(){
+ return TOOL_SIZES.map((n,i)=>'<button type="button" class="brush-size paint-size" data-action="size" data-key="'+n+'" aria-label="'+optionLabel("brush",i)+'">'+toolImage(["brush-fine","brush-medium","brush-thick"][i],"paint-size-art")+'<i class="paint-size-example" aria-hidden="true"></i></button>').join("");
+}
+function renderCustomPaints(scrollToEnd=false){
+ const row=$(".custom-saved-list");if(!row)return;
+ const prev=row.scrollLeft;row.innerHTML=customPaintMarkup();
+ row.scrollLeft=scrollToEnd?row.scrollWidth:prev;
+ syncTools();
+}
+function openCustomPaintDelete(color){
+ if(!customPaints.includes(color)||dialog.open)return;
+ resetDialog();
+ dialog.innerHTML='<h2 class="paper-dialog-title" id="modal-title" tabindex="-1" autofocus>이 물감을 버릴까요?</h2><div class="paint-delete-preview" style="--color:'+color+'"></div><p class="dialog-message">내가 만든 이 색만 지워져요. 이미 그린 그림은 그대로예요.</p><div class="dialog-actions"><button type="button" class="wood" data-action="modal-cancel">그대로 두기</button><button type="button" class="wood" data-action="modal-ok">색 지우기</button></div>';
+ modalCallback=()=>{
+  customPaints=customPaints.filter(x=>x!==color);saveCustomPaints();
+  if(editor){if(editor.color===color)editor.color=PALETTE[6][1];editor.deletePaintMode=false;renderCustomPaints();}
+  resetDialog();tell("이 색만 지웠어요.");
+ };
+ dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
+}
 function showPaint(p,serial){
- page(p.title,'<div class="paint-grid"><div class="modes"><button class="mode" data-action="mode" data-key="fill">채우기</button><button class="mode" data-action="mode" data-key="brush">붓으로</button></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false" src="'+asset("assets/art/"+p.id+"-ink.png")+'"></div></div><div class="palette" aria-label="색과 붓 굵기">'+PALETTE.map(([name,color],i)=>'<button class="swatch" data-action="color" data-key="'+i+'" aria-label="'+name+'" style="--color:'+color+'"></button>').join("")+
- '<button class="custom-color" type="button" data-action="new-color" aria-label="내 색 만들기"><span aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M20 3C10 2 4 7 3 14c-2 8 5 16 14 17 6 1 8-2 8-5 0-3 2-4 5-4 7 1 9-5 7-10C34 6 28 3 20 3Z" fill="#eac38a" stroke="#996840" stroke-width="1.4"/><path d="M7 17c1 6 6 11 12 11m-9-18c2-2 6-4 11-4" stroke="#ffe2aa" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="12" rx="3.3" ry="2.8" fill="#fff1d1" stroke="#af7a47" stroke-width=".8"/><path d="M15 10c2-1 5 0 5 2 0 2-3 3-5 2-2 0-2-3 0-4Z" fill="#d27463"/><path d="M11 17c2-1 4 0 4 2 0 2-2 3-4 2-2-1-2-3 0-4Z" fill="#e0a849"/><path class="mixed-paint" d="M18 21c3-1 6 1 5 3-1 2-5 3-7 1-2-1 0-3 2-4Z"/><path d="M23 7q3 2 1 4" stroke="#fff1d4" fill="none" opacity=".8"/></svg></span><b>내 색</b></button><div class="brush-controls" aria-label="붓 굵기">'+[[12,"가는 붓"],[28,"보통 붓"],[55,"굵은 붓"]].map(([n,name])=>'<button class="brush-size" data-action="size" data-key="'+n+'" aria-label="'+name+'"><span style="width:'+Math.round(5+n/4)+'px;height:'+Math.round(5+n/4)+'px"></span></button>').join("")+'</div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
- const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,stroke:null,pointer:null};
+ const modes=TOOL_DEFS.map(([key,label,assetKey])=>'<button type="button" class="mode paint-tool" data-action="mode" data-key="'+key+'" aria-label="'+label+'">'+toolImage("tool-"+assetKey)+'</button>').join("");
+ page(p.title,'<div class="paint-grid"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false" src="'+asset("assets/art/"+p.id+"-ink.png")+'"></div></div><div class="palette painted-palette" aria-label="색과 도구 옵션"><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
+ const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,toolSizes:{brush:28,pen:28,pencil:28},deletePaintMode:false,stroke:null,strokeState:null,pointer:null};
  syncTools();
  Promise.all([scene(p.id),paintingDraft(p.id)]).then(([s,ops])=>{
   if(serial!==visit||editor!==e)return;
@@ -2089,15 +2135,21 @@ function showPaint(p,serial){
 }
 function syncTools(){
  const ed=editor;if(!ed)return;
- for(const a of ["mode","color","size"]){
+ for(const a of ["mode","color","size","custom-color"]){
   document.querySelectorAll('[data-action="'+a+'"]').forEach(b=>{
-   const v=a==="mode"?b.dataset.key===ed.mode:a==="color"?PALETTE[Number(b.dataset.key)][1]===ed.color:Number(b.dataset.key)===ed.size;
+   const v=a==="mode"?b.dataset.key===ed.mode:a==="color"?PALETTE[Number(b.dataset.key)][1]===ed.color:a==="custom-color"?b.dataset.key===ed.color:Number(b.dataset.key)===ed.size;
    b.setAttribute("aria-pressed",String(v));
   });
  }
- $(".brush-controls").hidden=ed.mode!=="brush";
- const custom=$(".custom-color");
- if(custom){custom.setAttribute("aria-pressed",String(!!lastCustom&&ed.color===lastCustom.color));custom.style.setProperty("--mixed-color",lastCustom?.color||"#739c6c");}
+ const opts=$(".brush-controls");opts.hidden=ed.mode==="fill";opts.dataset.tool=ed.mode;
+ opts.setAttribute("aria-label",ed.mode==="pencil"?"색연필 진하기":ed.mode==="pen"?"펜 굵기":"붓 굵기");
+ opts.querySelectorAll(".paint-size").forEach((b,i)=>{
+  b.setAttribute("aria-label",optionLabel(ed.mode,i));const img=b.querySelector("img"),icon=ed.mode==="brush"?["brush-fine","brush-medium","brush-thick"][i]:ed.mode==="pen"?"tool-pen":"tool-pencil";
+  const src="./assets/ui/gris-"+icon+".webp";if(img.getAttribute("src")!==src)img.src=src;
+ });
+ const row=$(".custom-paint-row"),trash=$(".custom-trash");
+ row?.classList.toggle("is-removing",ed.deletePaintMode);
+ if(trash){trash.disabled=!customPaints.length;trash.setAttribute("aria-pressed",String(ed.deletePaintMode));}
  $('[data-action="undo"]').disabled=!ed.scene||ed.ops.length===0;
  $('[data-action="redo"]').disabled=!ed.scene||ed.redo.length===0;
  $('[data-action="save"]').disabled=!ed.scene;
@@ -2113,8 +2165,9 @@ function pointerDown(ev){
   if(ev.pointerType==="touch"){e.pendingFill={id:ev.pointerId,op};return;}
   fillOp(e.ctx,e.scene,op);commit(op);return;
  }
- e.pointer=ev.pointerId;e.el.setPointerCapture(ev.pointerId);e.stroke={type:"brush",color:e.color,size:e.size,points:[pt]};
- brushSegment(e.ctx,e.color,e.size,pt,pt);
+ e.pointer=ev.pointerId;e.el.setPointerCapture(ev.pointerId);
+ e.strokeState={};const sample=strokeSample(pt,ev.timeStamp,ev.pressure,ev.pointerType,e.mode,e.size,e.strokeState);
+ e.stroke={type:"brush",tool:e.mode,color:e.color,size:e.size,points:[sample]};paintSegment(e.ctx,e.stroke,sample,sample);
 }
 function pointerMove(ev){
  const e=editor;if(!e?.stroke||ev.pointerId!==e.pointer)return;
@@ -2122,16 +2175,16 @@ function pointerMove(ev){
  const samples=ev.getCoalescedEvents?.();
  for(const x of samples?.length?samples:[ev]){
   const p=coord(e.el,x),prev=op.points.at(-1);
-  if(p[0]!==prev[0]||p[1]!==prev[1]){op.points.push(p);brushSegment(e.ctx,op.color,op.size,prev,p);}
+  if(p[0]!==prev[0]||p[1]!==prev[1]){const sample=strokeSample(p,x.timeStamp,x.pressure,x.pointerType,op.tool,op.size,e.strokeState);op.points.push(sample);paintSegment(e.ctx,op,prev,sample);}
  }
 }
 function pointerUp(ev){
  const ed=editor;
  if(ed?.pendingFill?.id===ev.pointerId){const op=ed.pendingFill.op;ed.pendingFill=null;fillOp(ed.ctx,ed.scene,op);commit(op);return;}
  if(!ed?.stroke||ed.pointer!==ev.pointerId)return;
- pointerMove(ev);const op=ed.stroke;ed.stroke=null;ed.pointer=null;commit(op);
+ pointerMove(ev);const op=ed.stroke;ed.stroke=null;ed.strokeState=null;ed.pointer=null;commit(op);
 }
-function cancelStroke(ev){const e=editor;if(e&&(!ev||e.pendingFill?.id===ev.pointerId))e.pendingFill=null;if(!e?.stroke||(ev&&e.pointer!==ev.pointerId))return;e.stroke=null;e.pointer=null;renderOps(e.ctx,e.scene,e.ops);}
+function cancelStroke(ev){const e=editor;if(e&&(!ev||e.pendingFill?.id===ev.pointerId))e.pendingFill=null;if(!e?.stroke||(ev&&e.pointer!==ev.pointerId))return;e.stroke=null;e.strokeState=null;e.pointer=null;renderOps(e.ctx,e.scene,e.ops);}
 function commit(op){const e=editor;if(!e)return;e.ops.push(op);e.redo=[];persist(e);syncTools();}
 function persist(e){
  const ops=e.ops.slice();liveDraftOps.set(e.p.id,ops);readerDraftPictures.delete(e.p.id);
@@ -2253,6 +2306,12 @@ function openPicker(){
  function choose(e){const b=plane.getBoundingClientRect();x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));show();}
  plane.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();x=Math.max(0,Math.min(1,x+(e.key==="ArrowLeft"?-.04:e.key==="ArrowRight"?.04:0)));y=Math.max(0,Math.min(1,y+(e.key==="ArrowUp"?-.04:e.key==="ArrowDown"?.04:0)));show();});
  plane.addEventListener("pointerdown",e=>{plane.setPointerCapture(e.pointerId);choose(e);});plane.addEventListener("pointermove",e=>{if(plane.hasPointerCapture(e.pointerId))choose(e);});hue.addEventListener("input",show);show();
- modalCallback=()=>{if(editor){editor.color=color;lastCustom={h:Number(hue.value),x,y,color};try{localStorage.setItem("saek7-custom",JSON.stringify(lastCustom));}catch{}syncTools();}resetDialog();};
+ modalCallback=()=>{if(editor){
+ const selected=canonicalPaintColor(color)||"#65bdb4";editor.color=selected;editor.deletePaintMode=false;
+ const previous=customPaints.length;customPaints=addCustomPaint(customPaints,selected,PALETTE_HEX);saveCustomPaints();
+ lastCustom={h:Number(hue.value),x,y,color:selected};try{localStorage.setItem("saek7-custom",JSON.stringify(lastCustom));}catch{}
+ renderCustomPaints(customPaints.length>previous);
+ if(customPaints.length===previous){const list=$(".custom-saved-list");const btn=[...list.querySelectorAll("button")].find(b=>b.dataset.key===selected);btn?.scrollIntoView({block:"nearest",inline:"nearest"});}
+ }resetDialog();};
  dialog.addEventListener("close",()=>dialog.classList.remove("picker-concept"),{once:true});dialog.showModal();$("#modal-title",dialog).focus({preventScroll:true});
 }

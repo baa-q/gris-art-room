@@ -1,0 +1,100 @@
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright");
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const frames=[[320,568],[360,640],[390,844],[670,720],[568,320],[844,390],[768,1024],[1024,600],[1280,800],[280,800],[344,882],[360,900],[420,780]];
+const dir=process.env.GRI_PAINT_QA_DIR; if(dir)fs.mkdirSync(dir,{recursive:true});
+const base=process.argv[2]||"http://127.0.0.1:8814/";
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:["--no-sandbox"]});
+ for(const [width,height] of frames){
+  const full=width===390&&height===844;
+  const p=await b.newPage({viewport:{width,height}});const errors=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  await p.addInitScript(()=>{
+   if(!localStorage.getItem("saek7-custom-colors-v1"))localStorage.setItem("saek7-custom-colors-v1",JSON.stringify(["#0ababc","#b1a2f0","#f4a511","#79bd4a","#06ac55","#ac5632","#c09d77","#e14c9f"]));
+  });
+  await p.goto(base,{waitUntil:"domcontentloaded"});
+  const seed=async()=>{
+   await p.evaluate(()=>new Promise((res,rej)=>{
+    const req=indexedDB.open("saek7nol2",1);
+    req.onupgradeneeded=()=>{for(const n of ["drafts","works"])if(!req.result.objectStoreNames.contains(n))req.result.createObjectStore(n,{keyPath:"id"})};
+    req.onsuccess=()=>{const db=req.result,t=db.transaction("drafts","readwrite");t.objectStore("drafts").put({id:"animals-1",format:2,ops:[{type:"brush",color:"#654321",size:14,points:[[35,35],[80,35]]}]});t.oncomplete=()=>{db.close();res()};t.onerror=()=>rej(t.error)};
+    req.onerror=()=>rej(req.error);
+   }));
+  };
+  if(full)await seed();
+  async function enter(){
+   await p.getByRole("button",{name:"책 고르기"}).click();
+   await p.getByRole("button",{name:"동물 마을"}).click();
+   await p.getByRole("button",{name:"우산 쓴 오리"}).click();
+   await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+  }
+  await enter();
+  const get=a=>p.locator('[data-action="'+a+'"]');
+  const opts=p.locator(".brush-controls");
+  async function geometry(mode){
+   const geo=await p.evaluate(()=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
+    const board=document.querySelector(".board");const panels=[...document.querySelectorAll(".painter .modes,.painter .paint-pans,.painter .custom-paint-row,.painter .actions,.painter .header")];
+    const opts=document.querySelector(".brush-controls");if(!opts.hidden)panels.push(opts);
+    const fixed=[...document.querySelectorAll(".paint-tool,.paint-pans .paint-pan,.custom-color,.custom-trash")];
+    if(!opts.hidden)fixed.push(...opts.querySelectorAll(".paint-size"));
+    return {w:innerWidth,h:innerHeight,board:rect(board),panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
+   });
+   const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1&&a.w>0&&a.h>0;
+   const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.d-.5&&a.d>b.y+.5;
+   const debug=JSON.stringify({width,height,mode,geo});
+   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-"+mode+".png"),animations:"disabled"});
+   assert.equal(geo.count,20,debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
+   assert(geo.panels.every(within)&&geo.fixed.every(within),debug);
+   assert(geo.panels.filter(v=>!v.class.includes("header")).every(v=>!overlap(geo.board,v)),debug);
+   assert(geo.customScroll>geo.customClient,debug);
+  }
+  assert(await opts.isHidden());
+  await geometry("fill");
+  for(const [mode,label,expected] of [["brush","붓으로","보통 붓"],["pen","펜","보통 펜"],["pencil","색연필","보통 색연필"]]){
+   await p.getByRole("button",{name:label,exact:true}).click();
+   assert(await opts.isVisible());
+   assert.equal(await p.getByRole("button",{name:expected,exact:true}).getAttribute("aria-pressed"),"true");
+   assert.equal(await opts.locator("button").count(),3);
+   await geometry(mode);
+  }
+  if(full){
+   const readDraft=()=>p.evaluate(()=>new Promise((res,rej)=>{const q=indexedDB.open("saek7nol2",1);q.onsuccess=()=>{const db=q.result;const r=db.transaction("drafts").objectStore("drafts").get("animals-1");r.onsuccess=()=>{db.close();res(r.result?.ops||[])};r.onerror=()=>rej(r.error)};q.onerror=()=>rej(q.error)}));
+   const board=p.locator(".board canvas");const px=()=>board.evaluate(c=>c.toDataURL());
+   const before=await px();assert.equal((await readDraft()).length,1);
+   // All new operations through real browser pointer events, with three distinguishable tools.
+   for(const [mode,label,y] of [["brush","붓으로",.18],["pen","펜",.35],["pencil","색연필",.55]]){
+    await p.getByRole("button",{name:label,exact:true}).click();const box=await board.boundingBox();
+    await p.mouse.move(box.x+box.width*.16,box.y+box.height*y);
+    await p.mouse.down();
+    for(let i=1;i<=8;i++){await p.mouse.move(box.x+box.width*(.16+i*.065),box.y+box.height*y);if(mode==="brush"&&i<4)await p.waitForTimeout(45);}
+    await p.mouse.up();
+   }
+   await p.waitForFunction(()=>!document.querySelector('[data-action="undo"]').disabled);
+   await p.waitForTimeout(150);
+   let ops=await readDraft();assert.equal(ops.length,4);assert.deepEqual(ops.slice(1).map(x=>x.tool),["brush","pen","pencil"]);assert(ops.slice(1).every(op=>op.points.length>1&&op.points.every(point=>point.length===3&&point[2]>0)));
+   const rendered=await px();assert.notEqual(rendered,before);
+   await get("undo").click();assert.notEqual(await px(),rendered);
+   await get("redo").click();assert.equal(await px(),rendered);
+   // Create a previously unused color, select it, deduplicate and delete through the basket.
+   const custom=p.locator(".custom-saved-list");
+   await get("new-color").click();await p.locator(".picker-hue").fill("231");await p.getByRole("button",{name:"이 색 쓸래요"}).click();
+   await custom.locator("button").last().waitFor();let n=await custom.locator("button").count();assert.equal(n,9);
+   const added=await custom.locator("button").last().getAttribute("data-key");
+   await get("new-color").click();await p.getByRole("button",{name:"이 색 쓸래요"}).click();assert.equal(await custom.locator("button").count(),n);
+   await custom.locator("button").last().click();assert.equal(await custom.locator("button").last().getAttribute("aria-pressed"),"true");
+   await get("custom-trash").click();await custom.locator("button").last().click();await p.getByRole("button",{name:"그대로 두기"}).click();assert.equal(await custom.locator("button").count(),n);
+   await custom.locator("button").last().click();await p.getByRole("button",{name:"색 지우기"}).click();assert.equal(await custom.locator("button").count(),n-1);
+   assert(!(await p.evaluate(()=>JSON.parse(localStorage.getItem("saek7-custom-colors-v1")))).includes(added));assert.equal(await px(),rendered);
+   // Save existing artwork, re-open after navigation; persisted ops and pixels must remain unchanged.
+   await get("save").click();await p.getByRole("button",{name:"내 그림책에 저장"}).click();await p.locator("dialog").waitFor({state:"hidden"});
+   await p.reload({waitUntil:"domcontentloaded"});await enter();
+   await p.waitForTimeout(200);
+   assert.equal(await px(),rendered);assert.equal(await custom.locator("button").count(),n-1);
+   console.log("Actual canvas legacy draft, 3 drawing tools, custom color creation/dedup/delete, undo/redo, save and reopen verified");
+  }
+  assert.deepEqual(errors,[]);await p.close();
+  console.log(width+"x"+height+" paint tools, options, 20 paints, scroll area, canvas and bounds verified");
+ }
+ await b.close();
+})().catch(e=>{console.error(e);process.exit(1)});
