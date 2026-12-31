@@ -3,16 +3,18 @@ import {inflateSync} from 'node:zlib';
 const N=640;
 const SIGNATURE='89504e470d0a1a0a';
 const bad=msg=>{throw new Error(msg)};
-function readPNG(buf){
+export function readPNG(buf){
  if(buf.subarray(0,8).toString('hex')!==SIGNATURE)bad('PNG가 아닙니다');
  const w=buf.readUInt32BE(16),h=buf.readUInt32BE(20),color=buf[25];
- const channels=({0:1,2:3,4:2,6:4})[color];
+ const channels=({0:1,2:3,3:1,4:2,6:4})[color];
  if(w!==N||h!==N||buf[24]!==8||!channels||buf[28]!==0)bad('도안·색칠 지도는 640×640, 8bit, 비인터레이스 PNG여야 합니다');
- const parts=[];
+ const parts=[];let palette=null,transparency=null;
  for(let i=8;i+12<=buf.length;){
   const n=buf.readUInt32BE(i),name=buf.toString('ascii',i+4,i+8);
   if(i+12+n>buf.length)bad('잘린 PNG');
   if(name==='IDAT')parts.push(buf.subarray(i+8,i+8+n));
+  if(name==='PLTE')palette=buf.subarray(i+8,i+8+n);
+  if(name==='tRNS')transparency=buf.subarray(i+8,i+8+n);
   i+=12+n;
  }
  const stride=w*channels,raw=inflateSync(Buffer.concat(parts),{maxOutputLength:(stride+1)*h});
@@ -28,9 +30,18 @@ function readPNG(buf){
    px[i]=(raw[y*(stride+1)+1+j]+k)&255;
   }
  }
+ if(color===3){
+  if(!palette||palette.length%3)bad('PNG 색상표 오류');
+  const rgba=new Uint8Array(w*h*4);
+  for(let i=0;i<px.length;i++){
+   const n=px[i];if(n*3+2>=palette.length)bad('PNG 색상표 인덱스 오류');
+   rgba[i*4]=palette[n*3];rgba[i*4+1]=palette[n*3+1];rgba[i*4+2]=palette[n*3+2];rgba[i*4+3]=transparency?.[n]??255;
+  }
+  return {color:6,channels:4,px:rgba};
+ }
  return {color,channels,px};
 }
-function reaches(white,from,to,w){
+export function reaches(white,from,to,w){
  const seen=new Uint8Array(white.length),q=new Int32Array(white.length); let head=0,tail=0;
  q[tail++]=from;seen[from]=1;
  while(head<tail){

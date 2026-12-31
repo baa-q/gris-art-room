@@ -12,6 +12,7 @@ jobs:
           node-version: 22
       - run: node scripts/check-book-release.mjs --self-test .
       - run: node scripts/check-paint-strokes.mjs
+      - run: node scripts/check-art-boundaries.mjs .
   ui:
     runs-on: ubuntu-latest
     steps:
@@ -30,7 +31,9 @@ jobs:
           shelf_status=$?
           GRI_PAINT_QA_DIR=qa-screenshots/paint node scripts/check-paint-tools.cjs http://127.0.0.1:8814/
           paint_status=$?
-          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0
+          GRI_BOUNDARY_QA_DIR=qa-screenshots/boundaries node scripts/check-boundary-revision.cjs http://127.0.0.1:8814/
+          boundary_status=$?
+          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0 && test "$boundary_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
