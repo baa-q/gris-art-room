@@ -102,3 +102,28 @@
  .custom-saved-list{min-height:28px;padding:2px}
  .custom-saved-list .paint-pan{flex-basis:24px}
 }
+
+/* Scope away inherited palette controls: exact grid cells and image boxes. */
+.painter .painted-palette .brush-controls{
+ grid-column:1;grid-template-rows:minmax(0,1fr);border:0;align-items:stretch;
+}
+.painter .painted-palette .paint-size{
+ width:100%;min-width:0;grid-template-rows:minmax(0,1fr);align-items:center;
+}
+.painter .painted-palette .paint-size[aria-pressed=true]{
+ background:#ffe5a8;border:1px solid #bd8640;box-shadow:inset 0 0 0 2px #fff9d9,0 1px 2px #8c5a2944;
+}
+.painter .painted-palette .paint-size img,
+.painter .custom-paint-row button img{
+ display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;
+}
+.painter .custom-paint-row .custom-color,
+.painter .custom-paint-row .custom-trash{
+ grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ min-height:0;place-content:stretch;align-items:center;justify-items:center;
+}
+.painter .custom-paint-row .custom-color{background:transparent;}
+.painter .custom-paint-row .custom-trash{background:transparent;}
+.painter .custom-paint-row.is-removing .custom-trash{background:#fbe1c0;}
+.painter .mode.paint-tool{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);min-height:0;}
+.painter .mode.paint-tool img{min-height:0;min-width:0;max-height:100%;}

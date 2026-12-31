@@ -32,13 +32,14 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   const get=a=>p.locator('[data-action="'+a+'"]');
   const opts=p.locator(".brush-controls");
   async function geometry(mode){
+   await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
    const geo=await p.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
     const board=document.querySelector(".board");const panels=[...document.querySelectorAll(".painter .modes,.painter .paint-pans,.painter .custom-paint-row,.painter .actions,.painter .header")];
     const opts=document.querySelector(".brush-controls");if(!opts.hidden)panels.push(opts);
     const fixed=[...document.querySelectorAll(".paint-tool,.paint-pans .paint-pan,.custom-color,.custom-trash")];
     if(!opts.hidden)fixed.push(...opts.querySelectorAll(".paint-size"));
-    return {w:innerWidth,h:innerHeight,board:rect(board),panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
+    return {w:innerWidth,h:innerHeight,board:rect(board),panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
    });
    const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1&&a.w>0&&a.h>0;
    const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.d-.5&&a.d>b.y+.5;
@@ -48,6 +49,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    assert(geo.panels.every(within)&&geo.fixed.every(within),debug);
    assert(geo.panels.filter(v=>!v.class.includes("header")).every(v=>!overlap(geo.board,v)),debug);
    assert(geo.customScroll>geo.customClient,debug);
+   assert(geo.images.every(({image:i,button:b,natural})=>natural>0&&i.w>=12&&i.h>=12&&i.x>=b.x-1&&i.y>=b.y-1&&i.r<=b.r+1&&i.d<=b.d+1),debug);
   }
   assert(await opts.isHidden());
   await geometry("fill");
