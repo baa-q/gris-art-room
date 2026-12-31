@@ -1614,7 +1614,7 @@ function shelfBookProps(entries,picked=null){
 // The personal scrapbook is a real object resting on the top of the cabinet.
 // It opens the existing gallery; neighboring previews and reader backgrounds are inert.
 function shelfScrapbook(interactive=false){
- const art='<img src="'+asset("assets/ui/gris-scrapbook-flat.webp")+'" alt="" draggable="false" decoding="async">';
+ const art='<img src="'+asset("assets/ui/gris-scrapbook-nameplate.webp")+'" alt="" draggable="false" decoding="async">';
  return interactive?'<button type="button" class="shelf-scrapbook" data-action="gallery" aria-label="내 그림책 열기">'+art+'</button>':'<span class="shelf-scrapbook scrapbook-prop" aria-hidden="true">'+art+'</span>';
 }
 function readerRoom(id){
@@ -1633,7 +1633,7 @@ function shelfPeek(step){
  if(!shelfHasNeighbor(step))return "";
  const p=shelfPage+step, label=(step<0?"왼쪽":"오른쪽")+" 책장 · "+shelfEntries(p).length+"권";
  // A real portion of the adjacent cabinet and its book art, not a navigation arrow.
- return '<button type="button" class="shelf-peek '+(step<0?"peek-left":"peek-right")+'" data-action="shelf-turn" data-key="'+step+'" aria-label="'+label+'" title="'+label+'"><span class="painted-shelf" aria-hidden="true">'+paintedShelfScene()+shelfScrapbook()+'<span class="shelf-volumes">'+shelfBookProps(shelfEntries(p),"__peek__")+'</span></span><span class="shelf-peek-tag" aria-hidden="true">다른<br>책장</span></button>';
+ return '<button type="button" class="shelf-peek '+(step<0?"peek-left":"peek-right")+'" data-action="shelf-turn" data-key="'+step+'" aria-label="'+label+'" title="'+label+'"><span class="painted-shelf" aria-hidden="true">'+paintedShelfScene()+shelfScrapbook()+'<span class="shelf-volumes">'+shelfBookProps(shelfEntries(p),"__peek__")+'</span></span><span class="shelf-peek-tag" aria-hidden="true"><img src="./assets/ui/gris-other-shelf-sign.webp" alt="" draggable="false"></span></button>';
 }
 function refreshShelfPeek(slot){
  slot.querySelectorAll(".shelf-peek").forEach(el=>el.remove());

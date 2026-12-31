@@ -24,4 +24,12 @@ jobs:
           python3 -m http.server 8814 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8814/ -o /dev/null
-          node scripts/check-gri-ui.cjs http://127.0.0.1:8814/
+          GRI_SHELF_QA_DIR=qa-screenshots node scripts/check-gri-ui.cjs http://127.0.0.1:8814/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shelf-responsive-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+
