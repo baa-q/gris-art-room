@@ -32,7 +32,10 @@ const output=process.env.GRI_SHELF_QA_DIR;if(output)fs.mkdirSync(output,{recursi
  async function help(title) {
    const anchor=p.getByRole('button',{name:'그리의 도움말'});
    const sound=p.locator('.gri-tools [data-action=sound]');
-   assert((await anchor.boundingBox()).x < (await sound.boundingBox()).x);
+   const aBox=await anchor.boundingBox(),sBox=await sound.boundingBox();
+  const vertical=await p.locator(".painter").count()&&await p.evaluate(()=>matchMedia("(orientation: landscape) and (min-width: 620px)").matches);
+  if(vertical)assert(aBox.y+aBox.height<=sBox.y+1,"help and bell must be distinct in left rail");
+  else assert(aBox.x+aBox.width<=sBox.x+1,"help and bell must be distinct in header");
    await anchor.click();await p.getByRole('dialog').getByRole('heading',{name:title}).waitFor();
    await p.getByRole('button',{name:'알겠어!'}).click();
    await p.getByRole('dialog').waitFor({state:'hidden'});

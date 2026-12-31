@@ -10,7 +10,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   const p=await b.newPage({viewport:{width,height}});const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.addInitScript(()=>{
-   if(!localStorage.getItem("saek7-custom-colors-v1"))localStorage.setItem("saek7-custom-colors-v1",JSON.stringify(["#0ababc","#b1a2f0","#f4a511","#79bd4a","#06ac55","#ac5632","#c09d77","#e14c9f"]));
+   if(!localStorage.getItem("saek7-custom-colors-v1"))localStorage.setItem("saek7-custom-colors-v1",JSON.stringify(["#0ababc","#b1a2f0","#f4a511","#79bd4a","#06ac55","#ac5632","#c09d77","#e14c9f","#102b4d","#b349d9","#d7c600","#a4d3d2","#ffdd88","#f1ada9","#602a83","#b39464","#284127","#97a4ab","#e07b15","#adaaff"]));
   });
   await p.goto(base,{waitUntil:"domcontentloaded"});
   const seed=async()=>{
@@ -107,7 +107,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    // Create a previously unused color, select it, deduplicate and delete through the basket.
    const custom=p.locator(".custom-saved-list");
    await get("new-color").click();await p.locator(".picker-hue").fill("231");await p.getByRole("button",{name:"이 색 쓸래요"}).click();
-   await custom.locator("button").last().waitFor();let n=await custom.locator("button").count();assert.equal(n,9);
+   await custom.locator("button").last().waitFor();let n=await custom.locator("button").count();assert.equal(n,21);
    const added=await custom.locator("button").last().getAttribute("data-key");
    await get("new-color").click();await p.getByRole("button",{name:"이 색 쓸래요"}).click();assert.equal(await custom.locator("button").count(),n);
    await custom.locator("button").last().click();assert.equal(await custom.locator("button").last().getAttribute("aria-pressed"),"true");

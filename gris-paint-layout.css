@@ -120,3 +120,6 @@
  .painter .header .gri-face{width:clamp(26px,3.5vw,35px)}
  .painter .painted-palette .brush-controls{border:1px solid #c7a77968;border-radius:8px;background:#f4e4c54d;padding:2px}
 }
+@media (orientation:portrait){
+ .painter .header:has(.gri-tools) h1{justify-self:stretch;width:auto;max-width:100%;font-size:clamp(17px,4.7vw,27px)}
+}
