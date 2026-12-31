@@ -36,7 +36,9 @@ jobs:
           boundary_status=$?
           GRI_READER_PREVIEW_QA_DIR=qa-screenshots/reader node scripts/check-reader-preview-ui.cjs http://127.0.0.1:8814/
           reader_status=$?
-          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0 && test "$boundary_status" -eq 0 && test "$reader_status" -eq 0
+          GRI_PAINT_READY_QA_DIR=qa-screenshots/paint-ready node scripts/check-paint-ready.cjs http://127.0.0.1:8814/
+          ready_status=$?
+          test "$shelf_status" -eq 0 && test "$paint_status" -eq 0 && test "$boundary_status" -eq 0 && test "$reader_status" -eq 0 && test "$ready_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

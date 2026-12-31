@@ -2169,18 +2169,30 @@ function openCustomPaintDelete(color){
 }
 function showPaint(p,serial){
  const modes=TOOL_DEFS.map(([key,label,assetKey])=>'<button type="button" class="mode paint-tool" data-action="mode" data-key="'+key+'" aria-label="'+label+'">'+toolImage("tool-"+assetKey)+'</button>').join("");
- page(p.title,'<div class="paint-grid"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false" src="'+asset("assets/art/"+p.id+"-ink.png")+'"></div></div><div class="palette painted-palette" aria-label="색과 도구 옵션"><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
+ page(p.title,'<div class="paint-grid"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안" data-paint-state="loading" aria-busy="true"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false"><span class="paint-board-status" role="status">그림을 준비하는 중이에요.</span></div></div><div class="palette painted-palette" aria-label="색과 도구 옵션"><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
  const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,toolSizes:{brush:28,pen:28,pencil:28},deletePaintMode:false,stroke:null,strokeState:null,pointer:null};
  syncTools();
- Promise.all([scene(p.id),paintingDraft(p.id)]).then(([s,ops])=>{
-  if(serial!==visit||editor!==e)return;
-  if(useBoundaryRevision(p.id,ops)&&!s.revised){tell("이 그림의 색칠 데이터를 불러오지 못했어요. 뒤로 갔다가 다시 열어 주세요.");return;}
-  e.scene=s;e.ops=ops.slice();e.boundaryRevision=useBoundaryRevision(p.id,ops)&&s.revised?1:0;if(e.boundaryRevision){
-   if(s.revisedInk)el.parentElement.querySelector("img").src=s.revisedInk.toDataURL("image/png");
-   applyNativeCrop(el.parentElement,p.id);
-  }
-  renderOps(e.ctx,e.scene,e.ops);syncTools();
- }).catch(()=>tell("그림을 불러오지 못했어요. 뒤로 갔다가 다시 열어 주세요."));
+ const board=el.parentElement,ink=board.querySelector("img"),status=board.querySelector(".paint-board-status");
+ const current=()=>serial===visit&&editor===e&&board.isConnected;
+ Promise.all([scene(p.id),paintingDraft(p.id)]).then(async ([s,ops])=>{
+  if(!current())return;
+  const revision=useBoundaryRevision(p.id,ops);
+  if(revision&&!s.revised)throw Error("missing corrected artwork");
+  // Determine the exact saved/new revision and apply final geometry before any ink is visible.
+  // The canvas remains at original 640 coordinates: only its viewport placement is adjusted.
+  if(revision)applyNativeCrop(board,p.id);
+  ink.src=revision&&s.revisedInk?s.revisedInk.toDataURL("image/png"):s.ink.src;
+  await ink.decode();
+  if(!current())return;
+  e.scene=s;e.ops=ops.slice();e.boundaryRevision=revision?1:0;
+  renderOps(e.ctx,e.scene,e.ops);
+  board.dataset.paintState="ready";board.setAttribute("aria-busy","false");status.hidden=true;
+  syncTools();
+ }).catch(()=>{
+  if(!current())return;
+  board.dataset.paintState="error";board.setAttribute("aria-busy","false");
+  status.textContent="그림을 불러오지 못했어요.";tell("뒤로 갔다가 그림을 다시 열어 주세요.");
+ });
  for(const [event,fn] of [["pointerdown",pointerDown],["pointermove",pointerMove],["pointerup",pointerUp],["pointercancel",cancelStroke],["lostpointercapture",cancelStroke]])el.addEventListener(event,fn);
 }
 function syncTools(){

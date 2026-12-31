@@ -136,3 +136,16 @@
     the illustrated strip all the way across the room. */
  .painter .header:has(.gri-tools) h1{justify-self:center;width:min(100%,350px)}
 }
+
+/* Keep the physical paper stationary. The final map/ink/crop are committed
+   together before first reveal, never show the uncropped draft and then zoom. */
+.painter .board[data-paint-state]:not([data-paint-state="ready"]) > canvas,
+.painter .board[data-paint-state]:not([data-paint-state="ready"]) > img {
+ visibility:hidden;
+ pointer-events:none;
+}
+.painter .paint-board-status {
+ position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+ color:#806347;font:inherit;pointer-events:none;opacity:.72;
+}
+.painter .paint-board-status[hidden]{display:none}

@@ -19,3 +19,14 @@
 .reader .leaf-page[data-reader-preview]:active:not(.is-idle) > img {
     transform:translate(var(--reader-tx),var(--reader-ty));
 }
+.reader .leaf-page[data-reader-preview] {
+ padding:0;
+ box-sizing:border-box;
+}
+/* Absolutely positioned grid children must use the leaf itself, not the
+   centered implicit grid track (which may collapse on narrow screens). */
+.reader .leaf-page[data-reader-preview] > img {
+ grid-area:auto;
+ align-self:auto;
+ justify-self:auto;
+}

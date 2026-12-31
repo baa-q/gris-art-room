@@ -18,23 +18,22 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
    await page.locator('.open-leaves>.leaf-page .leaf-ink').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
    return page.locator('.open-leaves>.leaf-page[data-key]').evaluateAll(leaves=>leaves.map(leaf=>{
     const ink=leaf.querySelector('.leaf-ink'),paint=leaf.querySelector('.leaf-paint'),box=i=>{const r=i.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}},css=getComputedStyle(ink);
-    return {id:leaf.dataset.key,leaf:box(leaf),ink:box(ink),paint:paint?box(paint):null,clip:css.clipPath};
+    return {id:leaf.dataset.key,leaf:box(leaf),ink:box(ink),paint:paint?box(paint):null,clip:css.clipPath,style:{width:css.width,height:css.height,position:css.position,grid:css.gridArea,size:css.getPropertyValue('--reader-size')}};
    }));
   }
-  const verify=rows=>rows.forEach(({id,leaf,ink,paint,clip})=>{
+  const verify=rows=>rows.forEach(({id,leaf,ink,paint,clip,style})=>{
    const [x,y,side]=boxes[id],scale=ink.w/640,extent=scale*side;
    assert(Math.abs(ink.w-ink.h)<1,id+' square original');
-   assert(Math.abs(extent-leaf.w*.86)<1,id+' equalized size');
+   assert(Math.abs(extent-leaf.w*.86)<1,id+' equalized size '+JSON.stringify({leaf,ink,extent,style}));
    assert(Math.abs(ink.x+(x+side/2)*scale-leaf.x-leaf.w/2)<1,id+' centered x');
    assert(Math.abs(ink.y+(y+side/2)*scale-leaf.y-leaf.h/2)<1,id+' centered y');
    assert(extent<=leaf.h+1,id+' square viewport fits');
    assert(clip.startsWith('inset('),id+' clip');
    if(paint)for(const k of ['w','h','x','y'])assert(Math.abs(paint[k]-ink[k])<=1,id+' paint alignment '+k);
   });
-  let rows=await geometry();verify(rows);assert.equal(rows[0].id,'animals-4');
+  let rows=await geometry();if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-first.png')});verify(rows);assert.equal(rows[0].id,'animals-4');
   if(width>height)assert.equal(rows[1].id,'animals-r18');
-  if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-first.png')});
-  if(width<height){await page.getByRole('button',{name:'다음 장'}).click();await page.locator('.open-leaves:not([aria-busy])').waitFor();rows=await geometry();verify(rows);assert.equal(rows[0].id,'animals-r18');if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-second.png')});}
+    if(width<height){await page.getByRole('button',{name:'다음 장'}).click();await page.locator('.open-leaves:not([aria-busy])').waitFor();rows=await geometry();verify(rows);assert.equal(rows[0].id,'animals-r18');if(capture)await page.screenshot({path:path.join(capture,width+'x'+height+'-second.png')});}
   if(width===844||width===390){
    // Existing color and original ink must have exactly the same geometry even for a heavily cropped reader page.
    await page.getByRole('button',{name:'다람쥐와 생쥐의 도자기 공방',exact:true}).click();
