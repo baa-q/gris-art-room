@@ -25,6 +25,7 @@ jobs:
       - run: node scripts/check-reader-preview.mjs .
       - run: python3 -m pip install pillow numpy scipy
       - run: python3 scripts/check-hd-art.py
+      - run: python3 scripts/check-symbol-art.py
       - name: Difficulty harness (migration gate)
         run: python3 scripts/check-art-difficulty.py --self-test --report-dir qa-difficulty
       - name: Full artwork difficulty release gate
@@ -71,5 +72,24 @@ jobs:
           path: qa-screenshots/
           if-no-files-found: ignore
           retention-days: 7
-
-
+  symbols-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8814 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8814/ -o /dev/null
+          GRI_SYMBOL_QA_DIR=qa-screenshots/symbols node scripts/check-symbol-ui.cjs http://127.0.0.1:8814/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: symbol-art-touch-screenshots
+          path: qa-screenshots/symbols/
+          if-no-files-found: ignore
+          retention-days: 7

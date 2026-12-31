@@ -117,6 +117,10 @@ def measure_all(root):
     pages=[dict(p,book=t['name']) for t in cats for p in t['pages']]
     ids=[p['id'] for p in pages]
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate published page ID')
+    manifest=json.loads((root/'content/easy-symbol-art.json').read_text())
+    additions={a['id'] for a in manifest['additions']}
+    baseline=json.loads((root/'content/art-difficulty-baseline.json').read_text())
+    if len(baseline)!=363 or set(baseline)&additions or set(ids)!=set(baseline)|additions:raise ValueError('Original 363 IDs must remain intact; only listed new symbols may be added')
     grade_file=root/'content/art-difficulty-levels.json'
     assigned=json.loads(grade_file.read_text()) if grade_file.exists() else None
     if assigned is not None:
@@ -128,8 +132,9 @@ def measure_all(root):
             if page['level']!=expected:raise ValueError(f'Runtime band does not match grade: {page["id"]}')
     # Validate current book quota. A new approved book or changed count must
     # intentionally update this release policy rather than silently disappear.
+    symbols=json.loads((root/'content/easy-symbol-art.json').read_text())['additions']
     for t in cats:
-        expected=33 if t['id']=='animals' else 30
+        expected=(33 if t['id']=='animals' else 30)+sum(p['theme']==t['id'] for p in symbols)
         c=Counter(p['level'] for p in t['pages'])
         if sum(c.values())!=expected or not set(c)<=set(LEVELS):raise ValueError(f'Book total or level differs: {t["id"]}: {c}')
     embedded={}
@@ -188,6 +193,7 @@ def measure_all(root):
             return hash_parts(ink,m,patch,json.dumps([x,y,side,level],separators=(',',':')).encode())
         fingerprint=level_fingerprint(page['level'])
         unchanged_art_fingerprints=[level_fingerprint(l) for l in LEVELS] if not v else [fingerprint]
+        if id in baseline and baseline[id]['fingerprint'] not in unchanged_art_fingerprints:raise ValueError(f'Original art/map/crop changed: {id}')
         numeric_step=metrics['step'];override=overrides.get(id)
         if override:
             if (v or override.get('source_fingerprint') not in unchanged_art_fingerprints

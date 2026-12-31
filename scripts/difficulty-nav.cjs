@@ -12,7 +12,7 @@ async function selectBand(page,level){
 async function selectDrawing(page,id){
  await selectBand(page,band(id));
  const drawing=page.locator('.open-leaves>.leaf-page[data-key="'+id+'"]');
- for(let i=0;i<33&&!(await drawing.isVisible());i++){
+ for(let i=0;i<Object.keys(grades).length&&!(await drawing.isVisible());i++){
   const out=page.locator('.reader-nav output'),before=await out.innerText();
   const next=page.getByRole('button',{name:'다음 장',exact:true});
   assert(await next.isEnabled(),'Drawing not reached '+id+' '+before);

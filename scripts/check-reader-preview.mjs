@@ -7,14 +7,15 @@ const root=process.argv[2]||'.',N=640;
 const read=p=>readFileSync(join(root,p));
 const audit=JSON.parse(read('assets/revised/audit.json'));
 assert.equal(audit.length,363);
-assert.deepEqual(Object.keys(READER_PREVIEW_BOXES).sort(),audit.map(a=>a.id).sort());
+const symbols=JSON.parse(read("content/easy-symbol-art.json")).additions;
+assert.deepEqual(Object.keys(READER_PREVIEW_BOXES).sort(),[...audit.map(a=>a.id),...symbols.map(a=>a.id)].sort());
 const source=read('index.html').toString(),embedded={};
 for(const m of source.matchAll(/<script src="\.\/([^"]+data[^"]+\.js)"/g)){
  const src=read(m[1]).toString(),payload=src.split('Object.assign(globalThis.__SAEK_ASSETS,')[1].trim();
  Object.assign(embedded,JSON.parse(payload.replace(/\);?$/,'')));
 }
 let minRatio=1,maxRatio=0,violations=[];
-for(const a of audit){
+for(const a of [...audit,...symbols]){
  const [x,y,side]=READER_PREVIEW_BOXES[a.id];
  assert(side>0&&side<=N&&Number.isFinite(x)&&Number.isFinite(y));
  const file='assets/art/'+a.id+'-ink.png';
@@ -31,4 +32,4 @@ for(const a of audit){
 }
 assert.equal(violations.length,0,JSON.stringify(violations.slice(0,20)));
 assert(minRatio>=.95&&maxRatio<=1.001,JSON.stringify({minRatio,maxRatio}));
-console.log('Reader preview: 363 original-ink extents preserved, visible side occupancy '+(100*minRatio).toFixed(2)+'–'+(100*maxRatio).toFixed(2)+'%');
+console.log('Reader preview: 363 original + '+symbols.length+' new symbol ink extents preserved, visible side occupancy '+(100*minRatio).toFixed(2)+'–'+(100*maxRatio).toFixed(2)+'%');

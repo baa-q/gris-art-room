@@ -1,0 +1,5369 @@
+{
+  "additions": [
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.426953125,
+              0.280078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.770703125,
+              0.444140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.344140625,
+              0.436328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.205078125,
+              0.534765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.076953125,
+              0.641015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.758203125,
+              0.731640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.647265625,
+              0.756640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.144140625,
+              0.144140625
+            ],
+            [
+              0.159765625,
+              0.755078125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/aesop-fables-symbol-01-hd.webp",
+      "hdSha256": "f20685c1c65442a46276f8decd46c7f57e8e74e40b4fccbcca1d0890cb22f231",
+      "id": "aesop-fables-symbol-01",
+      "ink": "assets/art/aesop-fables-symbol-01-ink.png",
+      "inkSha256": "1548278f0ad161bc83bb98aeca2cf302da1acf9a617dd454a8478da9a24edf0b",
+      "map": "assets/art/aesop-fables-symbol-01-map.png",
+      "mapSha256": "ea40fb51fa7cf6409faa93e5c63212a97410bcf5fb8d83f943575371eec1d737",
+      "probes": [
+        {
+          "region": 1,
+          "x": 92,
+          "y": 92
+        },
+        {
+          "region": 2,
+          "x": 273,
+          "y": 179
+        },
+        {
+          "region": 3,
+          "x": 493,
+          "y": 284
+        },
+        {
+          "region": 4,
+          "x": 220,
+          "y": 279
+        },
+        {
+          "region": 5,
+          "x": 131,
+          "y": 342
+        },
+        {
+          "region": 6,
+          "x": 49,
+          "y": 410
+        },
+        {
+          "region": 7,
+          "x": 485,
+          "y": 468
+        },
+        {
+          "region": 8,
+          "x": 414,
+          "y": 484
+        },
+        {
+          "region": 9,
+          "x": 102,
+          "y": 483
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "a485af94e3c8937b02652f9538786d20b6facf4e887c2abcb461da9edf2d70b7",
+      "theme": "aesop-fables",
+      "title": "천천히 걷는 거북이",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "토끼와 거북이 상징인 거북이 한 마리. 옆모습의 부드러운 얼굴·등껍질·자연스러운 세 발 노출 및 꼬리, 넓은 분리 영역.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.139453125,
+              0.292578125
+            ],
+            [
+              0.447265625,
+              0.178515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.139453125,
+              0.292578125
+            ],
+            [
+              0.795703125,
+              0.484765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.139453125,
+              0.292578125
+            ],
+            [
+              0.451953125,
+              0.426953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.139453125,
+              0.292578125
+            ],
+            [
+              0.717578125,
+              0.350390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.139453125,
+              0.292578125
+            ],
+            [
+              0.503515625,
+              0.753515625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/aesop-fables-symbol-02-hd.webp",
+      "hdSha256": "9fe09be50b45c80868c7fca9872ebd1d3ea1d677ad1d72dcb4d8c236b5b4e428",
+      "id": "aesop-fables-symbol-02",
+      "ink": "assets/art/aesop-fables-symbol-02-ink.png",
+      "inkSha256": "7678065508e9b460f0087de74cc5966cf01ecafa747fb222cfd387d31b9e29b5",
+      "map": "assets/art/aesop-fables-symbol-02-map.png",
+      "mapSha256": "4d0c2958bba2a6111950fcda7a1ddb58b00ba23635c5f58624cfca3d3254d120",
+      "probes": [
+        {
+          "region": 1,
+          "x": 89,
+          "y": 187
+        },
+        {
+          "region": 2,
+          "x": 286,
+          "y": 114
+        },
+        {
+          "region": 3,
+          "x": 509,
+          "y": 310
+        },
+        {
+          "region": 4,
+          "x": 289,
+          "y": 273
+        },
+        {
+          "region": 5,
+          "x": 459,
+          "y": 224
+        },
+        {
+          "region": 6,
+          "x": 322,
+          "y": 482
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "d95991cf27dd13c8c9b6bc95a741e76da798a6c324215096b4ff44a14325b55b",
+      "theme": "aesop-fables",
+      "title": "까마귀의 물병",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "까마귀와 물병의 상징인 둥근 물병 한 개. 입구와 손잡이, 넓은 몸체 띠 구분, 자연스러운 비대칭 곡선.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.320703125,
+              0.250390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.626953125,
+              0.111328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.576953125,
+              0.173828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.650390625,
+              0.425390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.359765625,
+              0.458203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.247265625,
+              0.625390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.501953125,
+              0.630078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.750390625,
+              0.639453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.364453125,
+              0.836328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 11",
+          "points": [
+            [
+              0.839453125,
+              0.209765625
+            ],
+            [
+              0.611328125,
+              0.847265625
+            ]
+          ]
+        }
+      ],
+      "grade": 2,
+      "hd": "assets/symbols/aesop-fables-symbol-03-hd.webp",
+      "hdSha256": "bd4519e56ccac42bc5f49a3e16d3d5d0dfbad264178259fd9a59fc17102d0450",
+      "id": "aesop-fables-symbol-03",
+      "ink": "assets/art/aesop-fables-symbol-03-ink.png",
+      "inkSha256": "ecd5dc4909f87785a7b54998a2d45e78564e4ae11f7f462cba5e0d6db13df924",
+      "map": "assets/art/aesop-fables-symbol-03-map.png",
+      "mapSha256": "4d22acca075ec1fb319dc16d119be582b8d5815c057e6254824e92f7ca98382f",
+      "probes": [
+        {
+          "region": 1,
+          "x": 537,
+          "y": 134
+        },
+        {
+          "region": 2,
+          "x": 205,
+          "y": 160
+        },
+        {
+          "region": 3,
+          "x": 401,
+          "y": 71
+        },
+        {
+          "region": 4,
+          "x": 369,
+          "y": 111
+        },
+        {
+          "region": 5,
+          "x": 416,
+          "y": 272
+        },
+        {
+          "region": 6,
+          "x": 230,
+          "y": 293
+        },
+        {
+          "region": 7,
+          "x": 158,
+          "y": 400
+        },
+        {
+          "region": 8,
+          "x": 321,
+          "y": 403
+        },
+        {
+          "region": 9,
+          "x": 480,
+          "y": 409
+        },
+        {
+          "region": 10,
+          "x": 233,
+          "y": 535
+        },
+        {
+          "region": 11,
+          "x": 391,
+          "y": 542
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "e1b68f8493b7743c1a3e575f86882836b9e6cf34a0cc5d5e0db8041676cfc2e0",
+      "theme": "aesop-fables",
+      "title": "여우가 바라본 포도",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "여우와 포도의 포도송이 한 개. 알 7개, 넓은 잎와 줄기가 실제 경계로 구분되어 독립 채색 가능.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.870703125,
+              0.128515625
+            ],
+            [
+              0.251953125,
+              0.487890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.870703125,
+              0.128515625
+            ],
+            [
+              0.575390625,
+              0.786328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.870703125,
+              0.128515625
+            ],
+            [
+              0.766015625,
+              0.575390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.870703125,
+              0.128515625
+            ],
+            [
+              0.787890625,
+              0.883203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.870703125,
+              0.128515625
+            ],
+            [
+              0.375390625,
+              0.887890625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/animals-symbol-01-hd.webp",
+      "hdSha256": "043cb48d9913c3366b7a647e2ff6a40514311502b0aca3e95c067043acd0289b",
+      "id": "animals-symbol-01",
+      "ink": "assets/art/animals-symbol-01-ink.png",
+      "inkSha256": "314e4e20b3c6da03ab47caf5189f200e9f83e12fefbba116216ef6408e00827e",
+      "map": "assets/art/animals-symbol-01-map.png",
+      "mapSha256": "fb24b20f019351b8f03cea0fc292330546e94bec5ad6524ce3a9934e5483bd44",
+      "probes": [
+        {
+          "region": 1,
+          "x": 557,
+          "y": 82
+        },
+        {
+          "region": 2,
+          "x": 161,
+          "y": 312
+        },
+        {
+          "region": 3,
+          "x": 368,
+          "y": 503
+        },
+        {
+          "region": 4,
+          "x": 490,
+          "y": 368
+        },
+        {
+          "region": 5,
+          "x": 504,
+          "y": 565
+        },
+        {
+          "region": 6,
+          "x": 240,
+          "y": 568
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "8406d0981aaefd5f679a119bbe49fd73867895ebc9aef4e98b6848b9c46146b0",
+      "theme": "animals",
+      "title": "방긋 웃는 고슴도치",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "두 발로 선 귀여운 고슴도치 한 마리. 둥글고 자연스러운 몸통, 큰 가시 영역, 발 2개와 앞발. 처음 후보의 과도하게 작은 코/입 구획만 생성 이미지에서 단색 코·미소로 바꾸어 손그림 자세 유지. Native 유효 6칸 안정, 1px native 안티앨리어스 진단 기록. 640 표준 nearest 다운샘플 후 실지도 6칸 및 작은 ID 없음; 실제 채색 지도와 원본 시각 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.617578125,
+              0.376953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.456640625,
+              0.259765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.856640625,
+              0.362890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.264453125,
+              0.570703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.473828125,
+              0.633203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.159765625,
+              0.159765625
+            ],
+            [
+              0.692578125,
+              0.681640625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/animals-symbol-02-hd.webp",
+      "hdSha256": "ad72f979666e94c79d0a8cba22f5f30ceb2a4ad148eb7b740fccc604fafd791c",
+      "id": "animals-symbol-02",
+      "ink": "assets/art/animals-symbol-02-ink.png",
+      "inkSha256": "1bbd0c5423e4397c7a50c9db94c5142378d9ea9980f261c130e50d049633226c",
+      "map": "assets/art/animals-symbol-02-map.png",
+      "mapSha256": "ea2d07726c24ebe27c27734285dd40b60eb910e9c1587d7c026a707bdc9ec5c9",
+      "probes": [
+        {
+          "region": 1,
+          "x": 102,
+          "y": 102
+        },
+        {
+          "region": 2,
+          "x": 395,
+          "y": 241
+        },
+        {
+          "region": 3,
+          "x": 292,
+          "y": 166
+        },
+        {
+          "region": 4,
+          "x": 548,
+          "y": 232
+        },
+        {
+          "region": 5,
+          "x": 169,
+          "y": 365
+        },
+        {
+          "region": 6,
+          "x": 303,
+          "y": 405
+        },
+        {
+          "region": 7,
+          "x": 443,
+          "y": 436
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "292c8e04826373e89f385543101806b6185f87087b5b0646dd80bf2bffc6391f",
+      "theme": "animals",
+      "title": "잠자는 아기 고양이",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "자연스러운 웅크린 수면 자세, 귀·발·꼬리 구조가 매끄럽고 눈·입은 단선, 넉넉한 칸. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.487890625,
+              0.312890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.189453125,
+              0.428515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.800390625,
+              0.437890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.161328125,
+              0.559765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.328515625,
+              0.666015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.148828125,
+              0.148828125
+            ],
+            [
+              0.822265625,
+              0.562890625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/animals-symbol-03-hd.webp",
+      "hdSha256": "d2fb5381c89aa7ae3f42b28df0e2b667c466af001b6256bba871f10821bc0dcf",
+      "id": "animals-symbol-03",
+      "ink": "assets/art/animals-symbol-03-ink.png",
+      "inkSha256": "1fb6ef8bf0e922879eee3f5fbc4b63c1e0be6f6c9c34ef0947792921433f5ea6",
+      "map": "assets/art/animals-symbol-03-map.png",
+      "mapSha256": "28f3c7f9184495bcfd920e64fa4a036d17f0ddecb51b2601dc15e1cd0b10fd4a",
+      "probes": [
+        {
+          "region": 1,
+          "x": 95,
+          "y": 95
+        },
+        {
+          "region": 2,
+          "x": 312,
+          "y": 200
+        },
+        {
+          "region": 3,
+          "x": 121,
+          "y": 274
+        },
+        {
+          "region": 4,
+          "x": 512,
+          "y": 280
+        },
+        {
+          "region": 5,
+          "x": 103,
+          "y": 358
+        },
+        {
+          "region": 6,
+          "x": 210,
+          "y": 426
+        },
+        {
+          "region": 7,
+          "x": 526,
+          "y": 360
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "c7bdd512981e790569b72e5674bcc71ad2adcb661166a7db1a658afac2033f46",
+      "theme": "animals",
+      "title": "포근한 아기 양",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "부드러운 양 얼굴, 두 귀와 솜털, 눈은 단색이며 선 아래 실제 칸 구분 확인. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.864453125,
+              0.134765625
+            ],
+            [
+              0.489453125,
+              0.269140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.864453125,
+              0.134765625
+            ],
+            [
+              0.439453125,
+              0.612890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.864453125,
+              0.134765625
+            ],
+            [
+              0.230078125,
+              0.644140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.864453125,
+              0.134765625
+            ],
+            [
+              0.701953125,
+              0.641015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.864453125,
+              0.134765625
+            ],
+            [
+              0.436328125,
+              0.795703125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/dino-symbol-01-hd.webp",
+      "hdSha256": "fb0d0e6f89d7849cb162f440aff0199324b827b6962ea96537c35c02ea12f660",
+      "id": "dino-symbol-01",
+      "ink": "assets/art/dino-symbol-01-ink.png",
+      "inkSha256": "6b456b0c0ad81da24154d754c57ab4abce17e0ea44b3b51b85d6f3de54a3b93d",
+      "map": "assets/art/dino-symbol-01-map.png",
+      "mapSha256": "3eeb92361a7d1acf99d5d4d19ec9118bb08986edc16c7639c9513d5f2fafa115",
+      "probes": [
+        {
+          "region": 1,
+          "x": 553,
+          "y": 86
+        },
+        {
+          "region": 2,
+          "x": 313,
+          "y": 172
+        },
+        {
+          "region": 3,
+          "x": 281,
+          "y": 392
+        },
+        {
+          "region": 4,
+          "x": 147,
+          "y": 412
+        },
+        {
+          "region": 5,
+          "x": 449,
+          "y": 410
+        },
+        {
+          "region": 6,
+          "x": 279,
+          "y": 509
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "06ec14258ec0cc0d33a0e4470f675ed4fb4dcd02085810cb5319e492b6d362ae",
+      "theme": "dino",
+      "title": "곧 깨어날 공룡 알",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "공룡을 상징하는 한 개의 둥글고 큰 공룡 알, 넓은 금이 간 경계와 3개의 자연스러운 얼룩, 큰 독립 색칠 영역. 새끼 공룡 후보의 미세 구획을 억지 정리하지 않고 보다 명확한 상징 알 도안을 별도로 생성. 실제 채색과 자연스러운 선형 시각 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.420703125,
+              0.297265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.678515625,
+              0.336328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.351953125,
+              0.345703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.741015625,
+              0.391015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.450390625,
+              0.408203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.634765625,
+              0.670703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.214453125,
+              0.776953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.141015625,
+              0.141015625
+            ],
+            [
+              0.548828125,
+              0.762890625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/dino-symbol-02-hd.webp",
+      "hdSha256": "4f76c7053ae40824b7615b14ff1bdd14d94cc1ede93861059f689375214b3aed",
+      "id": "dino-symbol-02",
+      "ink": "assets/art/dino-symbol-02-ink.png",
+      "inkSha256": "531c6784f847b0d84a827f31b0c210375077dd04fee85e6e1acca7b5017398c3",
+      "map": "assets/art/dino-symbol-02-map.png",
+      "mapSha256": "e090df6b6ecd51983536b46cbc860f6ef19ba7ed0218de2fc6947195669eaa0a",
+      "probes": [
+        {
+          "region": 1,
+          "x": 90,
+          "y": 90
+        },
+        {
+          "region": 2,
+          "x": 269,
+          "y": 190
+        },
+        {
+          "region": 3,
+          "x": 434,
+          "y": 215
+        },
+        {
+          "region": 4,
+          "x": 225,
+          "y": 221
+        },
+        {
+          "region": 5,
+          "x": 474,
+          "y": 250
+        },
+        {
+          "region": 6,
+          "x": 288,
+          "y": 261
+        },
+        {
+          "region": 7,
+          "x": 406,
+          "y": 429
+        },
+        {
+          "region": 8,
+          "x": 137,
+          "y": 497
+        },
+        {
+          "region": 9,
+          "x": 351,
+          "y": 488
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "77622242d202063a1dc8f12bf512f6a107ca306c287fa24172eacdbfc5b95753",
+      "theme": "dino",
+      "title": "등에 판이 달린 스테고",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "세워진 큰 등판과 굵은 다리·꼬리, 한 마리 전체 자연스러운 측면 자세. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.266015625,
+              0.286328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.691015625,
+              0.253515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.472265625,
+              0.420703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.748828125,
+              0.408203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.441015625,
+              0.751953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.880078125,
+              0.456640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.808203125,
+              0.616015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.878515625,
+              0.117578125
+            ],
+            [
+              0.658203125,
+              0.805078125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/dino-symbol-03-hd.webp",
+      "hdSha256": "dbccb3090a580ead837c967675ff80bca32a5cd87f1d47c1c6c3baca76808424",
+      "id": "dino-symbol-03",
+      "ink": "assets/art/dino-symbol-03-ink.png",
+      "inkSha256": "6e6f62fb069ae8a3136922ac363e0b519004d0493cb75f71a6c8a6fe61e2cebe",
+      "map": "assets/art/dino-symbol-03-map.png",
+      "mapSha256": "8667701ed0d9ba2175ec1e7c3a18864e1f3bfb4af7907393e580f9694f5c3d8b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 562,
+          "y": 75
+        },
+        {
+          "region": 2,
+          "x": 170,
+          "y": 183
+        },
+        {
+          "region": 3,
+          "x": 442,
+          "y": 162
+        },
+        {
+          "region": 4,
+          "x": 302,
+          "y": 269
+        },
+        {
+          "region": 5,
+          "x": 479,
+          "y": 261
+        },
+        {
+          "region": 6,
+          "x": 282,
+          "y": 481
+        },
+        {
+          "region": 7,
+          "x": 563,
+          "y": 292
+        },
+        {
+          "region": 8,
+          "x": 517,
+          "y": 394
+        },
+        {
+          "region": 9,
+          "x": 421,
+          "y": 515
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "392a48cb21d44299e888ceff95c95cf45eacacb1e6ca4e7ca40cb21f7949a602",
+      "theme": "dino",
+      "title": "뿔이 멋진 트리케라톱스",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "세 뿔과 넓은 얼굴·프릴, 둥근 자연스러운 표정. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.501953125,
+              0.136328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.483203125,
+              0.380078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.498828125,
+              0.597265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.325390625,
+              0.756640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.667578125,
+              0.755078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.855078125,
+              0.144140625
+            ],
+            [
+              0.495703125,
+              0.897265625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/european-folktales-symbol-01-hd.webp",
+      "hdSha256": "e55e10b311c6ae039d5dbe215ca028bc7da50c4909380a54399c9b5b9fa84829",
+      "id": "european-folktales-symbol-01",
+      "ink": "assets/art/european-folktales-symbol-01-ink.png",
+      "inkSha256": "81324f3596d2e766a0f5cd92d0c497d845bbaa098985741e1361ace7c86b3c70",
+      "map": "assets/art/european-folktales-symbol-01-map.png",
+      "mapSha256": "d82c9937956023e2966c6c67c37573713db52b7531a42891bbea9efb60175e23",
+      "probes": [
+        {
+          "region": 1,
+          "x": 547,
+          "y": 92
+        },
+        {
+          "region": 2,
+          "x": 321,
+          "y": 87
+        },
+        {
+          "region": 3,
+          "x": 309,
+          "y": 243
+        },
+        {
+          "region": 4,
+          "x": 319,
+          "y": 382
+        },
+        {
+          "region": 5,
+          "x": 208,
+          "y": 484
+        },
+        {
+          "region": 6,
+          "x": 427,
+          "y": 483
+        },
+        {
+          "region": 7,
+          "x": 317,
+          "y": 574
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "5c8a7c1f73a9856e1924462ddb60fe58ded698ea033250c18560b0362b0f3a58",
+      "theme": "european-folktales",
+      "title": "빨간 모자",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "빨간 모자의 둥근 후드와 망토를 단일 옷 상징으로 표현. 큰 여밈 장식, 후드 안쪽, 망토 패널 및 밑단의 독립 영역.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.166015625,
+              0.166015625
+            ],
+            [
+              0.569140625,
+              0.198828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.166015625,
+              0.166015625
+            ],
+            [
+              0.291015625,
+              0.694140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.166015625,
+              0.166015625
+            ],
+            [
+              0.686328125,
+              0.701953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.166015625,
+              0.166015625
+            ],
+            [
+              0.323828125,
+              0.850390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.166015625,
+              0.166015625
+            ],
+            [
+              0.628515625,
+              0.859765625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/european-folktales-symbol-02-hd.webp",
+      "hdSha256": "c7d0153b4440248418ddc85734b89223fc6e60577fdf372ee7881efaba8dc9e7",
+      "id": "european-folktales-symbol-02",
+      "ink": "assets/art/european-folktales-symbol-02-ink.png",
+      "inkSha256": "c8ab9d0ae4d477d7bb7e415655cf5cb8a1d9ec645009f95455e474f94d4c4888",
+      "map": "assets/art/european-folktales-symbol-02-map.png",
+      "mapSha256": "65161dd79b79fcbd46fa536eac23b8fa562dc8018dfcac65db1799586aec2eec",
+      "probes": [
+        {
+          "region": 1,
+          "x": 106,
+          "y": 106
+        },
+        {
+          "region": 2,
+          "x": 364,
+          "y": 127
+        },
+        {
+          "region": 3,
+          "x": 186,
+          "y": 444
+        },
+        {
+          "region": 4,
+          "x": 439,
+          "y": 449
+        },
+        {
+          "region": 5,
+          "x": 207,
+          "y": 544
+        },
+        {
+          "region": 6,
+          "x": 402,
+          "y": 550
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "3e3b0a755e731a892479746e9b0837b2864b13e586228dfef1cf77423374762c",
+      "theme": "european-folktales",
+      "title": "잭의 마법 콩",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "두 개로 갈라진 콩에서 싹이 올라오는 한 주제. 잎과 줄기가 한 색칠 영역이고 콩의 넓은 네 부분은 독립. 손그림 곡선 및 균형 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.772265625,
+              0.122265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.458203125,
+              0.262890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.726953125,
+              0.236328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.461328125,
+              0.469140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.183203125,
+              0.637890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.650390625,
+              0.684765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.341015625,
+              0.773828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.156640625,
+              0.773828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.817578125,
+              0.780078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 11",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.166015625,
+              0.887890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 12",
+          "points": [
+            [
+              0.158203125,
+              0.158203125
+            ],
+            [
+              0.545703125,
+              0.892578125
+            ]
+          ]
+        }
+      ],
+      "grade": 2,
+      "hd": "assets/symbols/european-folktales-symbol-03-hd.webp",
+      "hdSha256": "642139778666865b1cc3c82e053fb8d3ae47abf1c46af9d89dbed2b74645481b",
+      "id": "european-folktales-symbol-03",
+      "ink": "assets/art/european-folktales-symbol-03-ink.png",
+      "inkSha256": "4cd6fd3ec38371518654f2fb853806bdd6b12bad4d2161b498dea4586fcdd657",
+      "map": "assets/art/european-folktales-symbol-03-map.png",
+      "mapSha256": "c66b4fddea6e82099d10cc1268b70f6d231c4ff633ced7c49569b25d8c533b3c",
+      "probes": [
+        {
+          "region": 1,
+          "x": 101,
+          "y": 101
+        },
+        {
+          "region": 2,
+          "x": 494,
+          "y": 78
+        },
+        {
+          "region": 3,
+          "x": 293,
+          "y": 168
+        },
+        {
+          "region": 4,
+          "x": 465,
+          "y": 151
+        },
+        {
+          "region": 5,
+          "x": 295,
+          "y": 300
+        },
+        {
+          "region": 6,
+          "x": 117,
+          "y": 408
+        },
+        {
+          "region": 7,
+          "x": 416,
+          "y": 438
+        },
+        {
+          "region": 8,
+          "x": 218,
+          "y": 495
+        },
+        {
+          "region": 9,
+          "x": 100,
+          "y": 495
+        },
+        {
+          "region": 10,
+          "x": 523,
+          "y": 499
+        },
+        {
+          "region": 11,
+          "x": 106,
+          "y": 568
+        },
+        {
+          "region": 12,
+          "x": 349,
+          "y": 571
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "a706bfdca2c50c02d8bac2e134b71e2a5b64bc1fc08a7802aa452a6f70664815",
+      "theme": "european-folktales",
+      "title": "아기 돼지의 벽돌집",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "한 채의 집. 넓은 지붕, 굴뚝, 문과 창문, 넓은 벽돌 띠. 작은 문고리 없이 여백과 각 영역 구분 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.792578125,
+              0.795703125
+            ],
+            [
+              0.789453125,
+              0.236328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.792578125,
+              0.795703125
+            ],
+            [
+              0.436328125,
+              0.178515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.792578125,
+              0.795703125
+            ],
+            [
+              0.319140625,
+              0.300390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.792578125,
+              0.795703125
+            ],
+            [
+              0.642578125,
+              0.505078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.792578125,
+              0.795703125
+            ],
+            [
+              0.170703125,
+              0.842578125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/korean-folktales-symbol-01-hd.webp",
+      "hdSha256": "c41e32b65074435eaebd2b984e6f9a8313a87f80870dca6ff8053774a3ed369a",
+      "id": "korean-folktales-symbol-01",
+      "ink": "assets/art/korean-folktales-symbol-01-ink.png",
+      "inkSha256": "c4d520ae3dcf4c552dd76b0d02ac472855d72234252b4a8b94fb91e135115fe8",
+      "map": "assets/art/korean-folktales-symbol-01-map.png",
+      "mapSha256": "e021658c58fccf677624fb827918df2cbcc4a9883b015a3b4387e7270f775e9b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 507,
+          "y": 509
+        },
+        {
+          "region": 2,
+          "x": 505,
+          "y": 151
+        },
+        {
+          "region": 3,
+          "x": 279,
+          "y": 114
+        },
+        {
+          "region": 4,
+          "x": 204,
+          "y": 192
+        },
+        {
+          "region": 5,
+          "x": 411,
+          "y": 323
+        },
+        {
+          "region": 6,
+          "x": 109,
+          "y": 539
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "041b8c3dcd469586293aa2c134f70e8c37909cc04288e049a6052649dc4d663f",
+      "theme": "korean-folktales",
+      "title": "금도끼",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "금도끼 은도끼의 전통 도끼 상징. 둥근 손잡이와 넓은 날, 연결부가 모두 큰 색칠 영역.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.180078125,
+              0.180078125
+            ],
+            [
+              0.700390625,
+              0.200390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.180078125,
+              0.180078125
+            ],
+            [
+              0.483203125,
+              0.128515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.180078125,
+              0.180078125
+            ],
+            [
+              0.483203125,
+              0.423828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.180078125,
+              0.180078125
+            ],
+            [
+              0.448828125,
+              0.776953125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/korean-folktales-symbol-02-hd.webp",
+      "hdSha256": "480790ac127a7148dfcd8b372b7d61a18271fee7be3e1f3a67ea0b9c76606e6d",
+      "id": "korean-folktales-symbol-02",
+      "ink": "assets/art/korean-folktales-symbol-02-ink.png",
+      "inkSha256": "bca12b29a302458604754b44a9fec283153e3573de3b1f8cad913f380f0e64d0",
+      "map": "assets/art/korean-folktales-symbol-02-map.png",
+      "mapSha256": "883683c8fc8098a613cb4d1d01957af1ba6af86aa343e714953ab1b55805c8f3",
+      "probes": [
+        {
+          "region": 1,
+          "x": 115,
+          "y": 115
+        },
+        {
+          "region": 2,
+          "x": 448,
+          "y": 128
+        },
+        {
+          "region": 3,
+          "x": 309,
+          "y": 82
+        },
+        {
+          "region": 4,
+          "x": 309,
+          "y": 271
+        },
+        {
+          "region": 5,
+          "x": 287,
+          "y": 497
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "71c0686ab14459ce2db7cdc98d1d007c3da0ef1cbad3d3661408f0074886c3c7",
+      "theme": "korean-folktales",
+      "title": "흥부의 보물 박",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "흥부와 놀부의 둥근 박을 단일 상징으로 표현. 잎·줄기·위아래 박 영역 분리, 자연스러운 곡선과 충분한 여백.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.481640625,
+              0.436328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.134765625,
+              0.631640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.395703125,
+              0.778515625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/korean-folktales-symbol-03-hd.webp",
+      "hdSha256": "1172b001af650228c64ea6775e21484ba74df38d12b684df7916938b2f95451a",
+      "id": "korean-folktales-symbol-03",
+      "ink": "assets/art/korean-folktales-symbol-03-ink.png",
+      "inkSha256": "07889667d730e25a4a751de5278949a84c035841a963715d8c61a8e673e8ca31",
+      "map": "assets/art/korean-folktales-symbol-03-map.png",
+      "mapSha256": "575783a5261918c3c6617647a47d6b21a17e4b81861a1e15909df50d2ec53224",
+      "probes": [
+        {
+          "region": 1,
+          "x": 537,
+          "y": 102
+        },
+        {
+          "region": 2,
+          "x": 308,
+          "y": 279
+        },
+        {
+          "region": 3,
+          "x": 86,
+          "y": 404
+        },
+        {
+          "region": 4,
+          "x": 253,
+          "y": 498
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "e073a19d4d9888113fb701330bc3ca352deee9a9d93fbdd0baaa0c448f71b77e",
+      "theme": "korean-folktales",
+      "title": "잎 위의 송편",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "반달 모양 송편 한 개를 잎 위에 올린 전래동화의 떡 상징. 한 중심 대상, 잎은 받침에 한함. 넓은 네 칸으로 실물 채우기 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.845703125,
+              0.151953125
+            ],
+            [
+              0.320703125,
+              0.236328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.845703125,
+              0.151953125
+            ],
+            [
+              0.559765625,
+              0.166015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.845703125,
+              0.151953125
+            ],
+            [
+              0.437890625,
+              0.617578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.845703125,
+              0.151953125
+            ],
+            [
+              0.716015625,
+              0.417578125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/princess-symbol-01-hd.webp",
+      "hdSha256": "17bb58c8d95441c5e16baf1c2139af3a7242a71d3ee1fbab5b02a02fa9beb047",
+      "id": "princess-symbol-01",
+      "ink": "assets/art/princess-symbol-01-ink.png",
+      "inkSha256": "9c16fccd1605c70b062d119772a0a9a0d71a9e303278f2e94ac49233a07701ac",
+      "map": "assets/art/princess-symbol-01-map.png",
+      "mapSha256": "f6ea57fc8b2047ab6396cb1db789e93b45a4267e8a32ded1fd330fd96d5da703",
+      "probes": [
+        {
+          "region": 1,
+          "x": 541,
+          "y": 97
+        },
+        {
+          "region": 2,
+          "x": 205,
+          "y": 151
+        },
+        {
+          "region": 3,
+          "x": 358,
+          "y": 106
+        },
+        {
+          "region": 4,
+          "x": 280,
+          "y": 395
+        },
+        {
+          "region": 5,
+          "x": 458,
+          "y": 267
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "caff09da2ff851e2de43329cc0858e28ce5881a983820565fa39dd6c6cc60995",
+      "theme": "princess",
+      "title": "백설공주의 사과",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "자연스러운 사과 하나, 넓은 잎과 두꺼운 꼭지 및 광택 영역 분리. 155 실제 지도 5칸 및 native 5칸, 유효 영역 모든 threshold 동일. 640의 비기준 threshold210에서 1px AA 점만 검출되고 색칠 지도에는 미세 ID 없음. 원본 및 실제 독립 색칠 화면 육안 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.672265625,
+              0.333203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.223828125,
+              0.720703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.169140625,
+              0.559765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.450390625,
+              0.589453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.301953125,
+              0.573828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.289453125,
+              0.220703125
+            ],
+            [
+              0.780078125,
+              0.655078125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/princess-symbol-02-hd.webp",
+      "hdSha256": "b45ca6e3ce1544353bfd383252f8b220e4672453db126c0d8218d2047484b0c2",
+      "id": "princess-symbol-02",
+      "ink": "assets/art/princess-symbol-02-ink.png",
+      "inkSha256": "36c84434f363af56613e434351b63d2f525d9ddbf3342265beacc87a09d4906f",
+      "map": "assets/art/princess-symbol-02-map.png",
+      "mapSha256": "19d51398568ba8f5eecf0d88dc0d7b2e661e0f1cdd03a7115127c6fb4475d7b1",
+      "probes": [
+        {
+          "region": 1,
+          "x": 185,
+          "y": 141
+        },
+        {
+          "region": 2,
+          "x": 430,
+          "y": 213
+        },
+        {
+          "region": 3,
+          "x": 143,
+          "y": 461
+        },
+        {
+          "region": 4,
+          "x": 108,
+          "y": 358
+        },
+        {
+          "region": 5,
+          "x": 288,
+          "y": 377
+        },
+        {
+          "region": 6,
+          "x": 193,
+          "y": 367
+        },
+        {
+          "region": 7,
+          "x": 499,
+          "y": 419
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "56173a54f43f98a46c88a8169e9be0e96557150cf6dc1c948f4d38a40cc02fba",
+      "theme": "princess",
+      "title": "신데렐라의 유리구두",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "리본 3칸과 부드러운 둥근 앞코, 넓은 내부, 굽을 가진 유리구두 한 짝. 기존 손그림 톤과 어울리는 선, 채우기 분리 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.187890625,
+              0.811328125
+            ],
+            [
+              0.541015625,
+              0.217578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.187890625,
+              0.811328125
+            ],
+            [
+              0.317578125,
+              0.255078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.187890625,
+              0.811328125
+            ],
+            [
+              0.489453125,
+              0.444140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.187890625,
+              0.811328125
+            ],
+            [
+              0.462890625,
+              0.634765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.187890625,
+              0.811328125
+            ],
+            [
+              0.639453125,
+              0.770703125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/princess-symbol-03-hd.webp",
+      "hdSha256": "6825acd36c345a462541e33cfa0709fa518a177b3357890fe3ef778afefec805",
+      "id": "princess-symbol-03",
+      "ink": "assets/art/princess-symbol-03-ink.png",
+      "inkSha256": "2a82479cde591bc01177cfeb7cce31ae7d85d0e3c981a8a5d02ba690e7598ab8",
+      "map": "assets/art/princess-symbol-03-map.png",
+      "mapSha256": "17f641cfc87b48339f938183ea8445714974b3497a3ff0433ae313769aa87abe",
+      "probes": [
+        {
+          "region": 1,
+          "x": 120,
+          "y": 519
+        },
+        {
+          "region": 2,
+          "x": 346,
+          "y": 139
+        },
+        {
+          "region": 3,
+          "x": 203,
+          "y": 163
+        },
+        {
+          "region": 4,
+          "x": 313,
+          "y": 284
+        },
+        {
+          "region": 5,
+          "x": 296,
+          "y": 406
+        },
+        {
+          "region": 6,
+          "x": 409,
+          "y": 493
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "d5bb839605eb29345b23f31f156126afc3f527758254752d7e798c6177654ac0",
+      "theme": "princess",
+      "title": "야수의 장미꽃",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "세 장의 겹친 넓은 꽃잎과 꽃받침, 하나의 줄기·잎으로 반쯤 핀 장미 봉오리를 명확하게 표현. Native 1254px 원본 그대로 1280 패딩, 640 bilinear 표준 다운샘플에서 155 실제 지도 6개, 미세 ID 없음. 원본 및 실제 채색 경계 화면 검토.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.201953125,
+              0.347265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.770703125,
+              0.361328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.373828125,
+              0.381640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.572265625,
+              0.331640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.489453125,
+              0.645703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.701953125,
+              0.605078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.280078125,
+              0.606640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.358203125,
+              0.762890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.850390625,
+              0.850390625
+            ],
+            [
+              0.448828125,
+              0.884765625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/rides-symbol-01-hd.webp",
+      "hdSha256": "bab2d08821abdc1eaacab895304b97424a36beae1aa6b4d51ede92f5b99907b2",
+      "id": "rides-symbol-01",
+      "ink": "assets/art/rides-symbol-01-ink.png",
+      "inkSha256": "fd056543734deff9ac0f71ecb773ebc9cd6fb456bdf5fdc1215612be6221eb8c",
+      "map": "assets/art/rides-symbol-01-map.png",
+      "mapSha256": "30fe548331f57948b1ad8b0ee54376ff8e9a506b5b8d506559cad8d5cfc93a62",
+      "probes": [
+        {
+          "region": 1,
+          "x": 544,
+          "y": 544
+        },
+        {
+          "region": 2,
+          "x": 129,
+          "y": 222
+        },
+        {
+          "region": 3,
+          "x": 493,
+          "y": 231
+        },
+        {
+          "region": 4,
+          "x": 239,
+          "y": 244
+        },
+        {
+          "region": 5,
+          "x": 366,
+          "y": 212
+        },
+        {
+          "region": 6,
+          "x": 313,
+          "y": 413
+        },
+        {
+          "region": 7,
+          "x": 449,
+          "y": 387
+        },
+        {
+          "region": 8,
+          "x": 179,
+          "y": 388
+        },
+        {
+          "region": 9,
+          "x": 229,
+          "y": 488
+        },
+        {
+          "region": 10,
+          "x": 287,
+          "y": 566
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "a3714d4453fd0a518d1f7512cd428f2824210102d546f4645dc9327f28256111",
+      "theme": "rides",
+      "title": "하늘을 나는 열기구",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "둥근 기구 4면, 큰 바구니와 연결부. 실제 지도에서 작은 틈 없이 구획 분리. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.645703125,
+              0.230078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.517578125,
+              0.370703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.276953125,
+              0.391015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.762890625,
+              0.372265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.381640625,
+              0.573828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.097265625,
+              0.581640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.878515625,
+              0.653515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.289453125,
+              0.639453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.680078125,
+              0.645703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 11",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.503515625,
+              0.694140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 12",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.294140625,
+              0.751953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 13",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.712890625,
+              0.751953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 14",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.917578125,
+              0.741015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 15",
+          "points": [
+            [
+              0.137890625,
+              0.137890625
+            ],
+            [
+              0.094140625,
+              0.744140625
+            ]
+          ]
+        }
+      ],
+      "grade": 3,
+      "hd": "assets/symbols/rides-symbol-02-hd.webp",
+      "hdSha256": "a9d19cd0b7731072f7185df65031902b330335b65cf3c99d19f050cbe97bdb9c",
+      "id": "rides-symbol-02",
+      "ink": "assets/art/rides-symbol-02-ink.png",
+      "inkSha256": "0bc5dfeccd27d67f319c989ad183c8fb4d88f9369040b4853444bc2b408d6b8d",
+      "map": "assets/art/rides-symbol-02-map.png",
+      "mapSha256": "f9f8ee7754c37698d15615065b736638ea45b0d99d4b4ba45263d2501faaa371",
+      "probes": [
+        {
+          "region": 1,
+          "x": 88,
+          "y": 88
+        },
+        {
+          "region": 2,
+          "x": 413,
+          "y": 147
+        },
+        {
+          "region": 3,
+          "x": 331,
+          "y": 237
+        },
+        {
+          "region": 4,
+          "x": 177,
+          "y": 250
+        },
+        {
+          "region": 5,
+          "x": 488,
+          "y": 238
+        },
+        {
+          "region": 6,
+          "x": 244,
+          "y": 367
+        },
+        {
+          "region": 7,
+          "x": 62,
+          "y": 372
+        },
+        {
+          "region": 8,
+          "x": 562,
+          "y": 418
+        },
+        {
+          "region": 9,
+          "x": 185,
+          "y": 409
+        },
+        {
+          "region": 10,
+          "x": 435,
+          "y": 413
+        },
+        {
+          "region": 11,
+          "x": 322,
+          "y": 444
+        },
+        {
+          "region": 12,
+          "x": 188,
+          "y": 481
+        },
+        {
+          "region": 13,
+          "x": 456,
+          "y": 481
+        },
+        {
+          "region": 14,
+          "x": 587,
+          "y": 474
+        },
+        {
+          "region": 15,
+          "x": 60,
+          "y": 476
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "fb3c7eef88dcec82821a7823ec024782d7766bf25e8e6edad52e1319ac502383",
+      "theme": "rides",
+      "title": "통통 스쿨버스",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "둥근 버스 1대, 각각 독립 창문, 넓은 바퀴·차체 띠. 15칸과 안전 터치 확인. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.291015625,
+              0.176953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.405078125,
+              0.187890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.419140625,
+              0.398828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.845703125,
+              0.476953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.397265625,
+              0.801953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.262890625,
+              0.653515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.536328125,
+              0.651953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.758203125,
+              0.650390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.881640625,
+              0.672265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 11",
+          "points": [
+            [
+              0.725390625,
+              0.198828125
+            ],
+            [
+              0.823828125,
+              0.822265625
+            ]
+          ]
+        }
+      ],
+      "grade": 2,
+      "hd": "assets/symbols/rides-symbol-03-hd.webp",
+      "hdSha256": "906392c36221342d7c31f64cb10332b3f00bcd0e556a94670dce2bbfb09cc74f",
+      "id": "rides-symbol-03",
+      "ink": "assets/art/rides-symbol-03-ink.png",
+      "inkSha256": "1b4287a0149a3ead087c9e10945505a183312a6d48b13f5eace171488c15a05a",
+      "map": "assets/art/rides-symbol-03-map.png",
+      "mapSha256": "d3b978ff7f06ac8c0cbab2ddfce98f4915e5247927208f8f226640e47f2e92e6",
+      "probes": [
+        {
+          "region": 1,
+          "x": 464,
+          "y": 127
+        },
+        {
+          "region": 2,
+          "x": 186,
+          "y": 113
+        },
+        {
+          "region": 3,
+          "x": 259,
+          "y": 120
+        },
+        {
+          "region": 4,
+          "x": 268,
+          "y": 255
+        },
+        {
+          "region": 5,
+          "x": 541,
+          "y": 305
+        },
+        {
+          "region": 6,
+          "x": 254,
+          "y": 513
+        },
+        {
+          "region": 7,
+          "x": 168,
+          "y": 418
+        },
+        {
+          "region": 8,
+          "x": 343,
+          "y": 417
+        },
+        {
+          "region": 9,
+          "x": 485,
+          "y": 416
+        },
+        {
+          "region": 10,
+          "x": 564,
+          "y": 430
+        },
+        {
+          "region": 11,
+          "x": 527,
+          "y": 526
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "705604feeeab2545a1d322bc92df8a8d1b9a0d9102a6dc8c9dadce59b6e32856",
+      "theme": "rides",
+      "title": "바닷속 잠수함",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "둥근 선체·두 큰 창·잠망경과 프로펠러의 큼직한 영역. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.822265625,
+              0.822265625
+            ],
+            [
+              0.625390625,
+              0.158203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.822265625,
+              0.822265625
+            ],
+            [
+              0.425390625,
+              0.556640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.822265625,
+              0.822265625
+            ],
+            [
+              0.631640625,
+              0.506640625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sea-symbol-01-hd.webp",
+      "hdSha256": "b6e53c546cec2b6310ffbf38b6499bbed4f932e4eb1913c68175b3af704134fc",
+      "id": "sea-symbol-01",
+      "ink": "assets/art/sea-symbol-01-ink.png",
+      "inkSha256": "ab122afc019dce95e1f8a012746add7b70c7e988df6398021edb611a018d1e3f",
+      "map": "assets/art/sea-symbol-01-map.png",
+      "mapSha256": "d0f9952a77420c45da85c4065d53429a1ba411f0130b07ece6a9a128a5736628",
+      "probes": [
+        {
+          "region": 1,
+          "x": 526,
+          "y": 526
+        },
+        {
+          "region": 2,
+          "x": 400,
+          "y": 101
+        },
+        {
+          "region": 3,
+          "x": 272,
+          "y": 356
+        },
+        {
+          "region": 4,
+          "x": 404,
+          "y": 324
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "e01b13115367963b34d86a9b913d255cdb04787b720476e1117ab240277ae71e",
+      "theme": "sea",
+      "title": "꼬리가 동글동글 해마",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "긴 주둥이와 구부러진 목, 자연스럽게 말린 한 꼬리 및 뒤쪽 넓은 부채형 지느러미, 둥근 머리 장식을 가진 해마 한 마리. 실제 네 영역 색칠 검수, 어려운 작은 칸 없음.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.123828125,
+              0.123828125
+            ],
+            [
+              0.481640625,
+              0.180078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.123828125,
+              0.123828125
+            ],
+            [
+              0.826953125,
+              0.491015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.123828125,
+              0.123828125
+            ],
+            [
+              0.397265625,
+              0.651953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.123828125,
+              0.123828125
+            ],
+            [
+              0.583203125,
+              0.511328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.123828125,
+              0.123828125
+            ],
+            [
+              0.170703125,
+              0.631640625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sea-symbol-02-hd.webp",
+      "hdSha256": "3d3e288f19d1ded3661e17f8a8ebaf8a6dbb65ea119bdad960aea101143daa19",
+      "id": "sea-symbol-02",
+      "ink": "assets/art/sea-symbol-02-ink.png",
+      "inkSha256": "fcc94c91449b0a6f1c8300a1892ba44a0f8909fd99f019b875bd21b2be9121ba",
+      "map": "assets/art/sea-symbol-02-map.png",
+      "mapSha256": "a5e701d5755879062de7c10aadce003921b3de8048443984b94d00fd938b0b8b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 79,
+          "y": 79
+        },
+        {
+          "region": 2,
+          "x": 308,
+          "y": 115
+        },
+        {
+          "region": 3,
+          "x": 529,
+          "y": 314
+        },
+        {
+          "region": 4,
+          "x": 254,
+          "y": 417
+        },
+        {
+          "region": 5,
+          "x": 373,
+          "y": 327
+        },
+        {
+          "region": 6,
+          "x": 109,
+          "y": 404
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "4330a99e2ea075ca0f58e02b949d20bc6e32fd6a17d76d4e62f7b05b0b8a50b7",
+      "theme": "sea",
+      "title": "줄무늬 물고기",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "단일 둥근 열대어, 넓은 몸통 줄무늬와 큰 꼬리·지느러미. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.205078125,
+              0.169140625
+            ],
+            [
+              0.498828125,
+              0.161328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.205078125,
+              0.169140625
+            ],
+            [
+              0.192578125,
+              0.448828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.205078125,
+              0.169140625
+            ],
+            [
+              0.669140625,
+              0.726953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.205078125,
+              0.169140625
+            ],
+            [
+              0.303515625,
+              0.716015625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sea-symbol-03-hd.webp",
+      "hdSha256": "92bf20c68bb4e6488b897223a74225964699f26973846ac2781c682c60ec2124",
+      "id": "sea-symbol-03",
+      "ink": "assets/art/sea-symbol-03-ink.png",
+      "inkSha256": "1ecdb24e88ca51ea6c28f1087a7d4000fce6b3d7cec3d42c4514ec1d86509943",
+      "map": "assets/art/sea-symbol-03-map.png",
+      "mapSha256": "1bc8c2947e252d3d690e6398a4eb7ec4c470f34367c0812fff6ca96fa155882b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 131,
+          "y": 108
+        },
+        {
+          "region": 2,
+          "x": 319,
+          "y": 103
+        },
+        {
+          "region": 3,
+          "x": 123,
+          "y": 287
+        },
+        {
+          "region": 4,
+          "x": 428,
+          "y": 465
+        },
+        {
+          "region": 5,
+          "x": 194,
+          "y": 458
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "338057df8115c14f79890e519b9fdca9d64e611e1869a38e9c73604efc76f0ea",
+      "theme": "sea",
+      "title": "웃는 불가사리",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "통통한 불가사리 한 마리, 자연스러운 다섯 팔과 3개의 큰 색칠 무늬. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.770703125,
+              0.161328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.403515625,
+              0.425390625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.586328125,
+              0.380078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.231640625,
+              0.411328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.448828125,
+              0.636328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.750390625,
+              0.664453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.269140625,
+              0.669140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.295703125,
+              0.803515625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 10",
+          "points": [
+            [
+              0.155078125,
+              0.155078125
+            ],
+            [
+              0.431640625,
+              0.847265625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/space-symbol-01-hd.webp",
+      "hdSha256": "b4df5e876c14984430564a073762e984e2f0563bfa3d338866a51f2bd3b074ce",
+      "id": "space-symbol-01",
+      "ink": "assets/art/space-symbol-01-ink.png",
+      "inkSha256": "a8f3f9ff50b82d8451a248e7913de7c217f3d2e21364437a5eaa83cb67e903c2",
+      "map": "assets/art/space-symbol-01-map.png",
+      "mapSha256": "31574fa30ec8bc8487b2649b878b68d364bbf4ecf001a9798175dab060f4565e",
+      "probes": [
+        {
+          "region": 1,
+          "x": 99,
+          "y": 99
+        },
+        {
+          "region": 2,
+          "x": 493,
+          "y": 103
+        },
+        {
+          "region": 3,
+          "x": 258,
+          "y": 272
+        },
+        {
+          "region": 4,
+          "x": 375,
+          "y": 243
+        },
+        {
+          "region": 5,
+          "x": 148,
+          "y": 263
+        },
+        {
+          "region": 6,
+          "x": 287,
+          "y": 407
+        },
+        {
+          "region": 7,
+          "x": 480,
+          "y": 425
+        },
+        {
+          "region": 8,
+          "x": 172,
+          "y": 428
+        },
+        {
+          "region": 9,
+          "x": 189,
+          "y": 514
+        },
+        {
+          "region": 10,
+          "x": 276,
+          "y": 542
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "e4fbe0ac63b2ea4214a2e6a9e32686647c0265a11f19924e3371f70425b1b978",
+      "theme": "space",
+      "title": "하늘로 가는 우주 로켓",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "둥근 우주 로켓 한 개, 크고 명확한 창문·몸체·꼬리 날개·불꽃이 넓게 독립 채색됨. 따뜻한 갈색 둥근 손그림 선형, 장난감 같은 형태와 자연스러운 비례, 실제 색칠 결과 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.514453125,
+              0.142578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.545703125,
+              0.501953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.278515625,
+              0.370703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.100390625,
+              0.483203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.859765625,
+              0.498828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.766015625,
+              0.684765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.766015625,
+              0.786328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.878515625,
+              0.119140625
+            ],
+            [
+              0.778515625,
+              0.881640625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/space-symbol-02-hd.webp",
+      "hdSha256": "73331a3a7a72993edd542e3bedaa689af1cdef583f5f4ecc1a9e3874db76c769",
+      "id": "space-symbol-02",
+      "ink": "assets/art/space-symbol-02-ink.png",
+      "inkSha256": "a6f6c5796cc750ed7f062d36587bfc72a23fecdb6ca359753661bcb0d676e753",
+      "map": "assets/art/space-symbol-02-map.png",
+      "mapSha256": "e55321db4cb950bc0b1ac1648e2f9f24ea8f0040608f074c87e3d967f1791cc4",
+      "probes": [
+        {
+          "region": 1,
+          "x": 562,
+          "y": 76
+        },
+        {
+          "region": 2,
+          "x": 329,
+          "y": 91
+        },
+        {
+          "region": 3,
+          "x": 349,
+          "y": 321
+        },
+        {
+          "region": 4,
+          "x": 178,
+          "y": 237
+        },
+        {
+          "region": 5,
+          "x": 64,
+          "y": 309
+        },
+        {
+          "region": 6,
+          "x": 550,
+          "y": 319
+        },
+        {
+          "region": 7,
+          "x": 490,
+          "y": 438
+        },
+        {
+          "region": 8,
+          "x": 490,
+          "y": 503
+        },
+        {
+          "region": 9,
+          "x": 498,
+          "y": 564
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "7d63ca174e78ec56a43d2370e46501ef8c35127e2484f6ae77ac89717790bc2f",
+      "theme": "space",
+      "title": "우주비행사 헬멧",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "커다란 투명 바이저·귀 덮개·연결 띠의 단일 장비이며 구획 넓음. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.489453125,
+              0.319140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.647265625,
+              0.658203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.233203125,
+              0.562890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.766015625,
+              0.562890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.501953125,
+              0.589453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.839453125,
+              0.159765625
+            ],
+            [
+              0.558203125,
+              0.797265625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/space-symbol-03-hd.webp",
+      "hdSha256": "cff65bb43705846ea51d05c36713a5ee374cd2b87b732f92b468fba121915172",
+      "id": "space-symbol-03",
+      "ink": "assets/art/space-symbol-03-ink.png",
+      "inkSha256": "cb95212f8aeb61fdcf0d31975077726a5445af5ccc24beca26697f71af94e943",
+      "map": "assets/art/space-symbol-03-map.png",
+      "mapSha256": "21c9f7b1a4079d5e57eaea98eb14d4ac25de401b478da7b154e4262469b8a021",
+      "probes": [
+        {
+          "region": 1,
+          "x": 537,
+          "y": 102
+        },
+        {
+          "region": 2,
+          "x": 313,
+          "y": 204
+        },
+        {
+          "region": 3,
+          "x": 414,
+          "y": 421
+        },
+        {
+          "region": 4,
+          "x": 149,
+          "y": 360
+        },
+        {
+          "region": 5,
+          "x": 490,
+          "y": 360
+        },
+        {
+          "region": 6,
+          "x": 321,
+          "y": 377
+        },
+        {
+          "region": 7,
+          "x": 357,
+          "y": 510
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "427f91b95dcd7ba3616e88526ff6b33c9d21a6bcc1bfae3d27d7f152b999aa44",
+      "theme": "space",
+      "title": "동글동글 우주 비행접시",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "한 개의 비행접시, 넓은 돔·둥근 창문 3개·넓은 몸체. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.491015625,
+              0.180078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.769140625,
+              0.284765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.233203125,
+              0.423828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.834765625,
+              0.466015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.380078125,
+              0.737890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.109765625,
+              0.109765625
+            ],
+            [
+              0.766015625,
+              0.684765625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sports-symbol-01-hd.webp",
+      "hdSha256": "cc9004403bbf175df820b9f699b87db7eac2399b31050163e2ae323bb1f5e2e4",
+      "id": "sports-symbol-01",
+      "ink": "assets/art/sports-symbol-01-ink.png",
+      "inkSha256": "5107213a61f67e0187513f908627dde9fba56f21cbb41cf44d20d0f0c1722eb9",
+      "map": "assets/art/sports-symbol-01-map.png",
+      "mapSha256": "cedc3b0068d9213a111b6442472e5a675861fa496ea3e878234c51ec01489561",
+      "probes": [
+        {
+          "region": 1,
+          "x": 70,
+          "y": 70
+        },
+        {
+          "region": 2,
+          "x": 314,
+          "y": 115
+        },
+        {
+          "region": 3,
+          "x": 492,
+          "y": 182
+        },
+        {
+          "region": 4,
+          "x": 149,
+          "y": 271
+        },
+        {
+          "region": 5,
+          "x": 534,
+          "y": 298
+        },
+        {
+          "region": 6,
+          "x": 243,
+          "y": 472
+        },
+        {
+          "region": 7,
+          "x": 490,
+          "y": 438
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "1bcbe1084e353aa934ef32af057e83affc0f39905d14c934e8c0ad32aea5c31a",
+      "theme": "sports",
+      "title": "농구공",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "단일 농구공, 넓은 곡선 패널 6개와 외곽 배경; 닫힌 선과 따뜻한 수채화풍 잉크. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.347265625,
+              0.208203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.497265625,
+              0.230078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.170703125,
+              0.370703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.842578125,
+              0.491015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.158203125,
+              0.497265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.425390625,
+              0.519140625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.881640625,
+              0.117578125
+            ],
+            [
+              0.434765625,
+              0.764453125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sports-symbol-02-hd.webp",
+      "hdSha256": "d82e8f5efb7d776f7c012c4fe02c47dbdb0105eaf6dd174e1482745eb858b134",
+      "id": "sports-symbol-02",
+      "ink": "assets/art/sports-symbol-02-ink.png",
+      "inkSha256": "569fa9408af22864663b1ea6455c53c89b9d252ba021d889cf1e77b31159142d",
+      "map": "assets/art/sports-symbol-02-map.png",
+      "mapSha256": "756a32c68dc2d2ccd9c1b287df76ba3dfe45e295ad1c6360d889e8a227d8e93b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 564,
+          "y": 75
+        },
+        {
+          "region": 2,
+          "x": 222,
+          "y": 133
+        },
+        {
+          "region": 3,
+          "x": 318,
+          "y": 147
+        },
+        {
+          "region": 4,
+          "x": 109,
+          "y": 237
+        },
+        {
+          "region": 5,
+          "x": 539,
+          "y": 314
+        },
+        {
+          "region": 6,
+          "x": 101,
+          "y": 318
+        },
+        {
+          "region": 7,
+          "x": 272,
+          "y": 332
+        },
+        {
+          "region": 8,
+          "x": 278,
+          "y": 489
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "3fff1e4b4b806eaf5e925a9653615e12b49f01452ddbede1c44483ba38cb2241",
+      "theme": "sports",
+      "title": "운동 유니폼",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "목·소매·가슴의 넓은 구획, 글자나 작은 장식 없는 한 벌의 운동복. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.301953125,
+              0.208203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.489453125,
+              0.231640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.680078125,
+              0.298828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.800390625,
+              0.462890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.344140625,
+              0.655078125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.800390625,
+              0.801953125
+            ],
+            [
+              0.228515625,
+              0.800390625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/sports-symbol-03-hd.webp",
+      "hdSha256": "12836a7ec9d56d3dc869c9f28d0b8879ad1f05fa4007ced99fe54b8e53b9a518",
+      "id": "sports-symbol-03",
+      "ink": "assets/art/sports-symbol-03-ink.png",
+      "inkSha256": "718afcd4ad029b9445320f7104a2b19958cc93c2eea9759863d55d33c5db4f9d",
+      "map": "assets/art/sports-symbol-03-map.png",
+      "mapSha256": "1ace7bd7161987733c8f02f6eefd280486046f50c64092b1233f5cce42ecdbf1",
+      "probes": [
+        {
+          "region": 1,
+          "x": 512,
+          "y": 513
+        },
+        {
+          "region": 2,
+          "x": 193,
+          "y": 133
+        },
+        {
+          "region": 3,
+          "x": 313,
+          "y": 148
+        },
+        {
+          "region": 4,
+          "x": 435,
+          "y": 191
+        },
+        {
+          "region": 5,
+          "x": 512,
+          "y": 296
+        },
+        {
+          "region": 6,
+          "x": 220,
+          "y": 419
+        },
+        {
+          "region": 7,
+          "x": 146,
+          "y": 512
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "3f781d40d004f135719e3f91880ebccd63d4634efe26a718f0cb85ad42ec308a",
+      "theme": "sports",
+      "title": "배드민턴 셔틀콕",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "넓은 깃털과 둥근 코르크를 단일 셔틀콕으로 표현한 자연스러운 선. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.495703125,
+              0.287890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.286328125,
+              0.342578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.703515625,
+              0.342578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.841015625,
+              0.483203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.151953125,
+              0.484765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.092578125,
+              0.612890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.900390625,
+              0.614453125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.856640625,
+              0.856640625
+            ],
+            [
+              0.491015625,
+              0.798828125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/travel-symbol-01-hd.webp",
+      "hdSha256": "7c09b707235f5a1109185c20af9110abe71c636f27123d4d84eee0ce75e30128",
+      "id": "travel-symbol-01",
+      "ink": "assets/art/travel-symbol-01-ink.png",
+      "inkSha256": "73ee70f3a7f01e17becd589b55f4ae20bf3b31bebf7b2f399fd129ca41318a3e",
+      "map": "assets/art/travel-symbol-01-map.png",
+      "mapSha256": "56b0cfbfa12dd5fb26bd1d05caf4abaeadcddb02711f9f07556a8fcd51dda999",
+      "probes": [
+        {
+          "region": 1,
+          "x": 548,
+          "y": 548
+        },
+        {
+          "region": 2,
+          "x": 317,
+          "y": 184
+        },
+        {
+          "region": 3,
+          "x": 183,
+          "y": 219
+        },
+        {
+          "region": 4,
+          "x": 450,
+          "y": 219
+        },
+        {
+          "region": 5,
+          "x": 538,
+          "y": 309
+        },
+        {
+          "region": 6,
+          "x": 97,
+          "y": 310
+        },
+        {
+          "region": 7,
+          "x": 59,
+          "y": 392
+        },
+        {
+          "region": 8,
+          "x": 576,
+          "y": 393
+        },
+        {
+          "region": 9,
+          "x": 314,
+          "y": 511
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "2fc91127662c70a913a060bc5557c233dee491191b204e9cea525a523aa73f1d",
+      "theme": "travel",
+      "title": "스페인의 부채",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "부채의 넓게 펼쳐진 부채살과 접는 손잡이 축; 명확한 단일 상징. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.495703125,
+              0.281640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.509765625,
+              0.501953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.178515625,
+              0.495703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.816015625,
+              0.497265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.536328125,
+              0.698828125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.712890625,
+              0.576953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.173828125,
+              0.173828125
+            ],
+            [
+              0.542578125,
+              0.823828125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/travel-symbol-02-hd.webp",
+      "hdSha256": "2cc984388605e83bbd399ca82831912c8782609223bed45f22ef3013bb5412ad",
+      "id": "travel-symbol-02",
+      "ink": "assets/art/travel-symbol-02-ink.png",
+      "inkSha256": "7bff1666bb8d50090373e41696530f0b381b9b081654ccb5d4da60e0ae8fa3bf",
+      "map": "assets/art/travel-symbol-02-map.png",
+      "mapSha256": "94d7857cf4bbc44b185b67ff9760d7c30585c8a82c012c66f710983c0680f5e0",
+      "probes": [
+        {
+          "region": 1,
+          "x": 111,
+          "y": 111
+        },
+        {
+          "region": 2,
+          "x": 317,
+          "y": 180
+        },
+        {
+          "region": 3,
+          "x": 326,
+          "y": 321
+        },
+        {
+          "region": 4,
+          "x": 114,
+          "y": 317
+        },
+        {
+          "region": 5,
+          "x": 522,
+          "y": 318
+        },
+        {
+          "region": 6,
+          "x": 343,
+          "y": 447
+        },
+        {
+          "region": 7,
+          "x": 456,
+          "y": 369
+        },
+        {
+          "region": 8,
+          "x": 347,
+          "y": 527
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "7cf624d86c651bd27013e5e5b583be1d73fbe9e3b337cd5671495097e3675962",
+      "theme": "travel",
+      "title": "멕시코 솜브레로",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "솜브레로 특유의 넓은 챙·모자 띠·둥근 꼭대기, 충분히 큰 색칠 면. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.431640625,
+              0.311328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.570703125,
+              0.309765625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.587890625,
+              0.466015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.372265625,
+              0.462890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.673828125,
+              0.617578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.400390625,
+              0.641015625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 8",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.564453125,
+              0.811328125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 9",
+          "points": [
+            [
+              0.189453125,
+              0.189453125
+            ],
+            [
+              0.386328125,
+              0.803515625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/travel-symbol-03-hd.webp",
+      "hdSha256": "72f4a15b673252cc33dfaba1959804a8a204fd19ee1fa00d2b349cab192e8c0d",
+      "id": "travel-symbol-03",
+      "ink": "assets/art/travel-symbol-03-ink.png",
+      "inkSha256": "b1cba18325bda509c6d6d840a6908a168732efcc9f043162bd0b2848430fc30b",
+      "map": "assets/art/travel-symbol-03-map.png",
+      "mapSha256": "39116290716814dd5cf1619c6fd7456bdb88a07ecec39a2ebac5cf3eee958919",
+      "probes": [
+        {
+          "region": 1,
+          "x": 121,
+          "y": 121
+        },
+        {
+          "region": 2,
+          "x": 276,
+          "y": 199
+        },
+        {
+          "region": 3,
+          "x": 365,
+          "y": 198
+        },
+        {
+          "region": 4,
+          "x": 376,
+          "y": 298
+        },
+        {
+          "region": 5,
+          "x": 238,
+          "y": 296
+        },
+        {
+          "region": 6,
+          "x": 431,
+          "y": 395
+        },
+        {
+          "region": 7,
+          "x": 256,
+          "y": 410
+        },
+        {
+          "region": 8,
+          "x": 361,
+          "y": 519
+        },
+        {
+          "region": 9,
+          "x": 247,
+          "y": 514
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "f17e1b48376310d6af8b5746c081a5bf0816883e0e169c8638b463b4b0683e0b",
+      "theme": "travel",
+      "title": "이집트의 피라미드",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "한 개 피라미드의 두 면과 넓은 돌층, 부드럽게 손으로 그린 직선. 9개의 큰 실제 색칠 칸과 채우기 proof를 육안으로 확인.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.475390625,
+              0.819140625
+            ],
+            [
+              0.572265625,
+              0.342578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.475390625,
+              0.819140625
+            ],
+            [
+              0.305078125,
+              0.417578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.475390625,
+              0.819140625
+            ],
+            [
+              0.783203125,
+              0.462890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.475390625,
+              0.819140625
+            ],
+            [
+              0.175390625,
+              0.617578125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.475390625,
+              0.819140625
+            ],
+            [
+              0.841015625,
+              0.669140625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/treats-symbol-01-hd.webp",
+      "hdSha256": "d26cc320d6ca5b088081fb638a87bc35e6cf52fe4eb08a4c5bcc789b289d365b",
+      "id": "treats-symbol-01",
+      "ink": "assets/art/treats-symbol-01-ink.png",
+      "inkSha256": "f47f3c3cd1526577d3153050220f1e772c31cc4d379781672ced7d441241933f",
+      "map": "assets/art/treats-symbol-01-map.png",
+      "mapSha256": "d64bedf0c4494a403dd4b0ffdb07748b931b30ff05ec9c26a7f867cc2e00eb2e",
+      "probes": [
+        {
+          "region": 1,
+          "x": 304,
+          "y": 524
+        },
+        {
+          "region": 2,
+          "x": 366,
+          "y": 219
+        },
+        {
+          "region": 3,
+          "x": 195,
+          "y": 267
+        },
+        {
+          "region": 4,
+          "x": 501,
+          "y": 296
+        },
+        {
+          "region": 5,
+          "x": 112,
+          "y": 395
+        },
+        {
+          "region": 6,
+          "x": 538,
+          "y": 428
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "141275627f79bdcc66da767f0c2a90e1da7d7b3c519d36927dce166e6fe91e38",
+      "theme": "treats",
+      "title": "소라 모양 크루아상",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "하나의 초승달형 크루아상, 다섯 개의 큰 빵 조각과 외부. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.548828125,
+              0.133203125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.586328125,
+              0.287890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.450390625,
+              0.397265625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 5",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.708203125,
+              0.526953125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 6",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.503515625,
+              0.670703125
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 7",
+          "points": [
+            [
+              0.842578125,
+              0.841015625
+            ],
+            [
+              0.492578125,
+              0.880078125
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/treats-symbol-02-hd.webp",
+      "hdSha256": "2e8f3bddf2bccc61adf6a956be1c24d9833850af8456c5a4326ddfc7a9d5cffd",
+      "id": "treats-symbol-02",
+      "ink": "assets/art/treats-symbol-02-ink.png",
+      "inkSha256": "df729d0e1f72e38b075c2e8fa7a8b1cb55ece0b34da1a060eb6148f471270b08",
+      "map": "assets/art/treats-symbol-02-map.png",
+      "mapSha256": "125ed97b5bc360c6de5c67e017c096cbbdb521e2ab87125d79d5875af14a683b",
+      "probes": [
+        {
+          "region": 1,
+          "x": 539,
+          "y": 538
+        },
+        {
+          "region": 2,
+          "x": 351,
+          "y": 85
+        },
+        {
+          "region": 3,
+          "x": 375,
+          "y": 184
+        },
+        {
+          "region": 4,
+          "x": 288,
+          "y": 254
+        },
+        {
+          "region": 5,
+          "x": 453,
+          "y": 337
+        },
+        {
+          "region": 6,
+          "x": 322,
+          "y": 429
+        },
+        {
+          "region": 7,
+          "x": 315,
+          "y": 563
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "9d04c38951f546c21c7c58c570a96d0a7b8ece6f8ae0fcd82af05b72607edff6",
+      "theme": "treats",
+      "title": "무지개 아이스바",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "아이스바 1개와 일체형 막대, 색 띠 모두 큼직하고 별도 색칠 가능. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    },
+    {
+      "boundaryChecks": [
+        {
+          "kind": "region 1 vs 2",
+          "points": [
+            [
+              0.119140625,
+              0.119140625
+            ],
+            [
+              0.745703125,
+              0.262890625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 3",
+          "points": [
+            [
+              0.119140625,
+              0.119140625
+            ],
+            [
+              0.841015625,
+              0.556640625
+            ]
+          ]
+        },
+        {
+          "kind": "region 1 vs 4",
+          "points": [
+            [
+              0.119140625,
+              0.119140625
+            ],
+            [
+              0.511328125,
+              0.591015625
+            ]
+          ]
+        }
+      ],
+      "grade": 1,
+      "hd": "assets/symbols/treats-symbol-03-hd.webp",
+      "hdSha256": "4c4c4bb92b1d01c52ac42bfabfee3ed65317b9563e4ac2d91eea710b7872ac5e",
+      "id": "treats-symbol-03",
+      "ink": "assets/art/treats-symbol-03-ink.png",
+      "inkSha256": "d46a25f80db3f72e55ac3d7998db07fd600eabbcbd183bb115722504d79cdd02",
+      "map": "assets/art/treats-symbol-03-map.png",
+      "mapSha256": "79cea1066734a485378faa7c776f0d85d350a0ceba22d2c283324e9afe5416c0",
+      "probes": [
+        {
+          "region": 1,
+          "x": 76,
+          "y": 76
+        },
+        {
+          "region": 2,
+          "x": 477,
+          "y": 168
+        },
+        {
+          "region": 3,
+          "x": 538,
+          "y": 356
+        },
+        {
+          "region": 4,
+          "x": 327,
+          "y": 378
+        }
+      ],
+      "sourceNativeHeight": 1254,
+      "sourceNativeWidth": 1254,
+      "sourceNoUpscale": true,
+      "sourceSha256": "1b6c7b77020056942e387de797d6542b1d2f0b6ac4216699bf05562124478d46",
+      "theme": "treats",
+      "title": "하트 롤케이크",
+      "visualReview": {
+        "anatomyAndProportions": true,
+        "naturalHandDrawn": true,
+        "noArtifacts": true,
+        "notes": "단일 하트 모양 단면의 롤케이크, 말린 스펀지와 겉면이 크고 자연스러움. 실제 blank/채우기 proof 육안 검수.",
+        "themeSymbol": true
+      }
+    }
+  ],
+  "schema": 1
+}

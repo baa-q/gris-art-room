@@ -89,3 +89,23 @@ python3 scripts/check-art-difficulty.py --strict --report-dir qa-difficulty
 ## 원본 유지 재분류
 
 실제 카탈로그 363개의 1–9 단계는 content/art-difficulty-levels.json과 앱의 공개 카탈로그에 동일하게 반영된다. 단계별 색칠칸 수에 따르되 여러 중심 대상 또는 복잡한 장면인 기존 저칸수 도안은 검수 기록·원본 fingerprint로 증명한 경우에만 상향(art-difficulty-scene-overrides.json). 낮은 등급으로 임의 강등 금지. 모든 ID/책별 총수/원본 데이터는 그대로 유지. 실제 가로·세로 책 탐색에서 모든 363개 도안 접근과 grade 오름차순, 비어 있는 난이도 탭 제외를 검증한다. 후보 분류는 쉬움 37, 보통 49, 어려움 277. 원본 40개 저칸수 도안 시각 검토 기록 별도 보존; 작은 영역·미검수 도안은 여전히 엄격 출시 검사에서 장애로 표시된다.
+
+## 2027-01-01: additive easy symbols
+
+Owner selected **preserve all 363 existing drawings and add easy symbolic drawings**.
+The 363 baseline IDs, source/map/crop fingerprints and historic QA packs remain
+immutable, including complex story scenes. New additions are explicit records in
+`content/easy-symbol-art.json`, not replacements, and contribute to the book's
+total separately from the historic 30/33. The planned cohort is three per book
+(12 books), each a clear, recognizable thematic subject with minimal backdrop.
+The release framework checks the actual catalog ID union and three separately
+verified symbols per book; no baseline exceptions for new art.
+
+New 1280 display assets preserve native source pixels with padding (no enlargement);
+their 640 coordinate ink and actual region map must agree with visible closed
+regions across thresholds 100/155/210. Every actual mapped region requires a
+safe 280 CSS px tap diameter ≥12px, 4–15 meaningful regions, grade 1–3, and
+hash-bound visual review of natural hand-drawn style, anatomy/proportions and
+theme. New symbols are independently checked, while the original 363 HD,
+boundary and reader proof remains in place. Real browser QA fills each region,
+checks isolation, undo/redo, durable draft reload and gallery save.

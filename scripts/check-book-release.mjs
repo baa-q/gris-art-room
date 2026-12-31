@@ -109,7 +109,15 @@ function verify(root){
    hashes.add(sig);
   }
  }
- console.log('책 출시 검사 통과: 기본 '+BASE.length+'권, 승인한 새 책 '+extensions.length+'권');
+ const symbols=JSON.parse(readFileSync(join(root,"content/easy-symbol-art.json"),"utf8"));
+ assert.equal(symbols.schema,1);const allSymbolIds=new Set();
+ for(const a of symbols.additions){
+  assert(ids.includes(a.theme));assert.match(a.id,/^[a-z-]+-symbol-\d{2}$/);assert(a.id.startsWith(a.theme+"-symbol-"));assert(!allSymbolIds.has(a.id));allSymbolIds.add(a.id);
+  assert(grades&&grades[a.id]>=1&&grades[a.id]<=3);
+  assert.equal(a.ink,"assets/art/"+a.id+"-ink.png");assert.equal(a.map,"assets/art/"+a.id+"-map.png");
+  verifyColorBoundaries(safeRead(root,a.ink),safeRead(root,a.map),a.boundaryChecks);
+ }
+ console.log('책 출시 검사 통과: 기본 '+BASE.length+'권, 승인한 새 책 '+extensions.length+'권, 기존 363장 + 상징 도안 '+symbols.additions.length+'장');
 }
 if(process.argv.includes('--self-test')){
  testColorBoundaries();
