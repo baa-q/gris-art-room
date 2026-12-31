@@ -35,9 +35,14 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
    const baseline=await p.evaluate(()=>{
     const css=document.getElementById("paint-layout");if(!css)return null;
+    // The pre-layout UI had no restart control. Hide it in the synthetic baseline only,
+    // otherwise disabling its stylesheet creates an unstyled extra flex item and measures overflow.
+    const restart=document.querySelector(".restart-paint-action"),oldDisplay=restart?.style.display;
+    if(restart)restart.style.display="none";
     css.sheet.disabled=true;
     const b=document.querySelector(".board").getBoundingClientRect(),h=document.querySelector(".painter .header h1").getBoundingClientRect();
-    const r={board:b.width,title:h.width};css.sheet.disabled=false;return r;
+    const r={board:b.width,title:h.width};css.sheet.disabled=false;
+    if(restart)restart.style.display=oldDisplay;return r;
    });
    const geo=await p.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
@@ -49,17 +54,23 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
     const title=document.querySelector(".painter .header h1"), style=getComputedStyle(title);
     const controls=[...document.querySelectorAll(".painter .header button")].map(x=>({name:x.getAttribute("aria-label"),...rect(x)}));
     const rows=new Set([...document.querySelectorAll(".paint-pans .paint-pan")].map(x=>Math.round(rect(x).y)));
-    return {tray:rect(tray),trayFrame:getComputedStyle(tray,"::before").backgroundImage,paletteFrame:getComputedStyle(palette,"::before").backgroundImage,gri:rect(gri),griImage:griImg.naturalWidth,griSrc:griImg.getAttribute("src"),griBorder:getComputedStyle(gri).borderTopWidth,bell:rect(bell),w:innerWidth,h:innerHeight,board:rect(board),title:rect(title),titleLine:parseFloat(style.lineHeight),titlePadding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),controls,paletteRows:rows.size,panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
+    return {tray:rect(tray),trayFrame:getComputedStyle(tray,"::before").backgroundImage,modeFrame:rect(tray.querySelector(".modes")),optionFrame:opts.hidden?null:rect(opts),paletteInset:{top:parseFloat(getComputedStyle(palette).paddingTop),left:parseFloat(getComputedStyle(palette).paddingLeft)},paletteFrame:getComputedStyle(palette,"::before").backgroundImage,gri:rect(gri),griImage:griImg.naturalWidth,griSrc:griImg.getAttribute("src"),griBorder:getComputedStyle(gri).borderTopWidth,bell:rect(bell),w:innerWidth,h:innerHeight,board:rect(board),title:rect(title),titleLine:parseFloat(style.lineHeight),titlePadding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),controls,paletteRows:rows.size,panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
    });
    const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1&&a.w>0&&a.h>0;
    const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.d-.5&&a.d>b.y+.5;
    const debug=JSON.stringify({width,height,mode,geo});
    if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-"+mode+".png"),animations:"disabled"});
    assert.equal(geo.count,20,debug);
-   assert(within(geo.tray)&&geo.trayFrame.includes(mode==="fill"?"gris-tool-case-single.webp":"gris-tool-case-double.webp")&&geo.paletteFrame.includes("gris-watercolor-case.webp"),"physical cases: "+debug);
+   assert(within(geo.tray)&&geo.trayFrame.includes(mode==="fill"?"gris-reference-case-single.webp":"gris-reference-case-double.webp")&&geo.paletteFrame.includes("gris-reference-palette-"),"physical cases: "+debug);
    assert(geo.griImage>0&&geo.griSrc.includes("gris-gri-help.webp")&&geo.griBorder==="0px"&&geo.gri.w>=geo.bell.w*.85,"uncircled bear help: "+debug);
    const enclosed=(parent,child)=>child.x>=parent.x-1&&child.y>=parent.y-1&&child.r<=parent.r+1&&child.d<=parent.d+1;
    assert(geo.panels.filter(v=>["modes","brush-controls"].includes(v.class)).every(v=>enclosed(geo.tray,v)),"tools and options in one case: "+debug);
+   assert(Math.abs(geo.tray.w/geo.tray.h-(mode==="fill"?875/193:596/295))<.08,"native connected tool case aspect ratio: "+debug);
+   const expectedRatio=geo.paletteFrame.includes("-five")?603/430:902/395;
+   const paletteRect=geo.panels.find(p=>p.class==="paint-pans");
+   assert(Math.abs(paletteRect.w/paletteRect.h-expectedRatio)<.08,"native palette aspect ratio: "+debug);
+   assert(Math.abs(geo.tray.w-paletteRect.w)<=2,"reference same-width toolbox and palette: "+debug);
+   assert(geo.fixed.filter(v=>v.class.includes("paint-pan")).every(v=>v.x>=paletteRect.x+geo.paletteInset.left-1&&v.y>=paletteRect.y+geo.paletteInset.top-1&&v.r<=paletteRect.r-geo.paletteInset.left+1&&v.d<=paletteRect.d-geo.paletteInset.top+1&&Math.abs(v.w-v.h)<=1),"paint cake inside rim and square: "+debug);
    assert(!overlap(geo.board,geo.tray),"art/tool case overlap: "+debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
    assert(Math.abs(geo.board.w-geo.board.h)<=1,"square board: "+debug);
    assert(geo.controls.every(within)&&within(geo.title),"header bounds: "+debug);
@@ -70,7 +81,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
     const modeRow=geo.panels.find(v=>v.class==="modes"),panRow=geo.panels.find(v=>v.class==="paint-pans"),optRow=geo.panels.find(v=>v.class==="brush-controls");
     assert(geo.board.d<=modeRow.y+1&&modeRow.d<=panRow.y+1,"portrait controls below art: "+debug);
     if(optRow)assert(modeRow.d<=optRow.y+1&&optRow.d<=panRow.y+1,"distinct options row: "+debug);
-    assert.equal(geo.paletteRows,width>=420?2:3,debug);
+    assert.equal(geo.paletteRows,3,debug);
     if(baseline)assert(geo.board.w>=baseline.board-1,"portrait canvas became smaller: "+JSON.stringify({width,height,mode,baseline,geo}));
    }
    if(width>height&&width>=620){
@@ -132,14 +143,15 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   console.log(width+"x"+height+" paint tools, options, 20 paints, scroll area, canvas and bounds verified");
  }
  // Exercise the exact report (Saturn's title) on landscape widths.
- for(const [width,height] of [[620,360],[844,390],[1024,600]]){
+ for(const [width,height] of [[620,360],[844,390],[1024,600],[1363,936],[820,912],[390,844]]){
   const p=await b.newPage({viewport:{width,height},reducedMotion:"reduce"});
   await p.goto(base,{waitUntil:"domcontentloaded"});
   await p.getByRole("button",{name:"책 고르기"}).click();
   await p.getByRole("button",{name:"우주 탐험",exact:true}).click();
   const saturn=p.getByRole("button",{name:"고리가 예쁜 토성",exact:true});
-  await saturn.waitFor({state:"visible"});await p.waitForTimeout(250);await saturn.click();
+  if(!await saturn.isVisible()){await p.getByRole("button",{name:"다음 장",exact:true}).click();}await saturn.waitFor({state:"visible"});await p.waitForTimeout(250);await saturn.click();
   await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+  if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn-fill.png"),animations:"disabled"});
   await p.getByRole("button",{name:"붓으로",exact:true}).click();
   const result=await p.evaluate(()=>{
    const h=document.querySelector(".painter h1"),r=h.getBoundingClientRect(),s=getComputedStyle(h),board=document.querySelector(".board").getBoundingClientRect();
@@ -149,6 +161,31 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   console.log("SATURN",JSON.stringify({width,height,...result}));
   assert.equal(result.name,"고리가 예쁜 토성");assert.equal(result.lines,1,JSON.stringify(result));
   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn.png"),animations:"disabled"});
+  await p.close();
+ }
+ // Exact source drawing from the approved mockup, through normal book navigation.
+ for(const [width,height] of [[1363,936],[820,912],[390,844]]){
+  const p=await b.newPage({viewport:{width,height},reducedMotion:"reduce"});
+  await p.goto(base,{waitUntil:"domcontentloaded"});
+  await p.getByRole("button",{name:"책 고르기"}).click();
+  await p.getByRole("button",{name:"동물 마을"}).click();
+  const hard=p.getByRole("button",{name:"어려움",exact:true});
+  await hard.waitFor({state:"visible"});await hard.click();
+  await p.waitForFunction(()=>[...document.querySelectorAll(".reader button")].some(b=>b.textContent.trim()==="어려움"&&b.getAttribute("aria-pressed")==="true"));
+  const fox=p.getByRole("button",{name:"왜가리를 바라보는 여우",exact:true});
+  for(let i=0;i<15&&!(await fox.isVisible());i++){
+   await p.locator(".open-leaves:not([aria-busy=true])").waitFor({state:"visible"});
+   const out=p.locator(".reader-nav output"),before=await out.innerText();
+   const next=p.getByRole("button",{name:"다음 장",exact:true});
+   assert(await next.isEnabled(),"reference fox not reached: "+before);
+   await next.click();
+   await p.waitForFunction(prev=>document.querySelector(".reader-nav output")?.textContent.trim()!==prev.trim(),before);
+  }
+  await fox.click();await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+  await p.getByRole("button",{name:"붓으로",exact:true}).click();
+  await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode())));
+  console.log("REFERENCE_FOX",width,height);
+  if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-reference-fox.png"),animations:"disabled"});
   await p.close();
  }
  await b.close();

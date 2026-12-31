@@ -1,46 +1,106 @@
-/* The whole hand-painted object is the background, rather than a CSS panel.
-   Separate one- and two-compartment artwork retains its sculpted edges. */
-.tool-case,.painter .paint-pans{
- position:relative;isolation:isolate;
-}
-.tool-case::before,.painter .paint-pans::before{
- content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
- border:0;background:var(--physical-case) center / 100% 100% no-repeat;
- filter:drop-shadow(0 1px 1px #79502e26);
+/* Direct implementation of the approved reference: one continuous two-row
+   wooden toolbox, aligned with matching watercolor case. No separate trays,
+   no vertical partitions, no stretched background asset. */
+.page.painter{
+ --kit-width:clamp(137px,35dvh,250px);
+ --kit-rim-x:clamp(5px,.85dvh,10px);
+ --kit-rim-y:clamp(4px,.8dvh,8px);
+ --kit-gap:clamp(3px,.65dvh,7px);
 }
 .painter .tool-case{
- --physical-case:url(./assets/ui/gris-tool-case-single.webp);
- grid-area:modes;display:grid;grid-template-columns:minmax(0,1fr);
- align-content:start;justify-self:center;width:min(100%,480px);min-width:0;
- gap:0;padding:3px 6px;
+ --tray-art:url(./assets/ui/gris-reference-case-single.webp);
+ grid-area:modes;isolation:isolate;position:relative;display:grid;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ width:min(calc(100% - 4px),var(--kit-width));min-width:0;justify-self:center;align-self:start;
+ aspect-ratio:875 / 193;
+ padding:var(--kit-rim-y) var(--kit-rim-x);
+ gap:var(--kit-gap);
 }
-.painter .tool-case:has(.brush-controls:not([hidden])){--physical-case:url(./assets/ui/gris-tool-case-double.webp)}
-.painter .tool-case .modes{
- grid-area:auto;width:100%;min-width:0;padding:0;gap:3px;
+.painter .tool-case:has(.brush-controls:not([hidden])){
+ --tray-art:url(./assets/ui/gris-reference-case-double.webp);
+ aspect-ratio:596 / 295;grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);
 }
-.painter .tool-case .brush-controls{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
- width:100%;min-width:0;gap:3px;margin:1px 0 0;padding:2px 1px 0;
- border:0;border-radius:0;
- background:transparent;box-shadow:none;
+.painter .tool-case::before,.painter .painted-palette .paint-pans::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:var(--tray-art) center/contain no-repeat;
+ filter:drop-shadow(0 1px 1px #8a613847);
 }
+.painter .tool-case .modes,.painter .tool-case .brush-controls{
+ grid-area:auto;display:grid;width:100%;min-width:0;min-height:0;height:100%;margin:0;padding:0;
+ grid-template-rows:minmax(0,1fr);align-items:center;justify-items:center;
+ background:none;border:0;border-radius:0;box-shadow:none;gap:0;
+}
+.painter .tool-case .modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.painter .tool-case .brush-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
 .painter .tool-case .brush-controls[hidden]{display:none!important}
-.painter .tool-case .paint-size{
- background:transparent;border:1px solid transparent;border-radius:12px;box-shadow:none;
+.painter .tool-case .mode.paint-tool,.painter .tool-case .paint-size{
+ position:relative;isolation:isolate;background:none;border:0;border-image:none;box-shadow:none;
+ width:100%;min-width:0;height:100%;min-height:0;margin:0;padding:2px 4px;
 }
-.painter .tool-case .paint-size[aria-pressed=true],.painter .mode.paint-tool[aria-pressed=true]{
- background:#fff0c6d9;border-color:#f9e2b2a8;border-radius:13px;box-shadow:inset 0 0 0 1px #fff7e4aa,0 1px 2px #78472044;
+.painter .tool-case .mode.paint-tool img,.painter .tool-case .paint-size img{
+ height:100%;width:100%;max-height:none;min-width:0;min-height:0;object-fit:contain;
 }
-.painter .painted-palette .paint-pans{
- --physical-case:url(./assets/ui/gris-watercolor-case.webp);
- padding:3px 6px;gap:2px;align-content:center;
+.painter .tool-case .mode.paint-tool[aria-pressed=true],.painter .tool-case .paint-size[aria-pressed=true]{
+ border:0;border-image:none;background:none;box-shadow:none;
 }
-.painter .painted-palette .paint-pans::before{
- inset:-2px -2px -2px;
+.painter .tool-case .mode.paint-tool[aria-pressed=true]::before,
+.painter .tool-case .paint-size[aria-pressed=true]::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1;max-width:100%;
+ border-radius:22%;background:#ffe8b5da;border:2px solid #fff7da;
+ box-shadow:0 1px 2px #80512c52,inset 0 0 4px #fff3d2;
 }
-.painter .painted-palette .paint-pan{z-index:0}
-/* Gri is the original golden teddy bear with a green beret, not a fruit.
-   A painted question mark is part of the isolated asset; no round badge. */
+.painter .painted-palette{align-content:start;padding:2px;gap:3px}
+.painter .painted-palette .paint-pans {
+ --tray-art:url(./assets/ui/gris-reference-palette-five.webp);
+ --palette-ratio:1.402325581;--palette-cols:5;--palette-rows:4;
+ --rim-x:clamp(7px,1dvh,13px);--rim-y:clamp(8px,1.35dvh,15px);
+ --pan-gap:clamp(1px,.32dvh,3px);
+ position:relative;isolation:isolate;container-type:inline-size;
+ width:min(100%,var(--kit-width));min-width:0;justify-self:center;
+ aspect-ratio:603 / 430;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ grid-template-rows:repeat(4,minmax(0,1fr));
+ align-content:stretch;align-items:center;justify-items:center;
+ padding:var(--rim-y) var(--rim-x);gap:var(--pan-gap);
+}
+.painter .painted-palette .paint-pans .paint-pan{
+ --pan-by-width:calc((100cqw - (var(--palette-cols) - 1)*var(--pan-gap))/var(--palette-cols));
+ --pan-by-height:calc(((100cqw + 2*var(--rim-x))/var(--palette-ratio) - 2*var(--rim-y) - (var(--palette-rows) - 1)*var(--pan-gap))/var(--palette-rows));
+ width:min(100%,var(--pan-by-width),var(--pan-by-height));height:auto;
+ max-width:100%;max-height:none;min-width:0;min-height:0;aspect-ratio:1;
+}
+.painter .painted-palette .paint-pan[aria-pressed=true]{
+ outline:2px solid #a47b3a;outline-offset:0;border-radius:19%;
+ box-shadow:0 0 0 1px #fff3be,0 0 5px #ffc85b9c;
+}
+.painter .custom-paint-row{width:min(100%,var(--kit-width));}
+@media(orientation:portrait){
+ .page.painter{--kit-width:clamp(196px,36dvh,346px)}
+ .painter .tool-case{width:min(calc(100% - 2px),var(--kit-width))}
+ .painter .painted-palette{padding:0 1px;align-content:end}
+ .painter .painted-palette .paint-pans{
+  --tray-art:url(./assets/ui/gris-reference-palette-seven.webp);
+  --palette-ratio:2.283544304;--palette-cols:7;--palette-rows:3;
+  aspect-ratio:902 / 395;grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  --rim-x:clamp(7px,1dvh,13px);--rim-y:clamp(7px,1.25dvh,13px);
+ }
+}
+@media(orientation:portrait) and (max-height:600px){
+ .page.painter{--kit-width:clamp(205px,36dvh,230px);--kit-rim-y:4px;--kit-rim-x:6px;--kit-gap:3px}
+ .painter .painted-palette .paint-pans{--rim-x:5px;--rim-y:6px;--pan-gap:1px}
+}
+@media(orientation:landscape) and (max-width:619px){
+ .painter .paint-grid{grid-template-columns:minmax(0,1fr) minmax(142px,29vw);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"art modes" "art palette" "actions actions";gap:2px 4px}
+ .painter .painted-palette{padding:1px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .page.painter{--kit-width:clamp(124px,35dvh,142px);--kit-rim-x:4px;--kit-rim-y:3px;--kit-gap:3px}
+ .painter .painted-palette .paint-pans{--rim-x:5px;--rim-y:6px;--pan-gap:1px}
+ .painter .tool-case .mode.paint-tool,.painter .tool-case .paint-size{padding:1px}
+}
+/* Existing bear and other scene furniture remain unchanged. */
 .gri-help-button .gri-face,.painter .header .gri-help-button .gri-face,.gri-help-heading .gri-face{
  width:100%;height:100%;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;
  box-shadow:none;background:none;display:grid;place-items:center;
@@ -50,45 +110,3 @@
  transform:none;filter:drop-shadow(0 1px 1px #42270e30);
 }
 .gri-help-heading .gri-face{width:57px;height:54px;flex:none}
-@media(orientation:portrait){
- .painter .tool-case{padding:2px 6px}
- .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
- .painter .painted-palette .paint-pans{padding:2px 6px}
-}
-@media(orientation:landscape) and (min-width:620px){
- .painter .tool-case{width:100%;align-self:start;padding:3px 6px}
- .painter .painted-palette{align-content:start}
-}
-@media(orientation:landscape) and (max-width:619px){
- .painter .paint-grid{grid-template-columns:minmax(0,1fr) minmax(142px,29vw);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"art modes" "art palette" "actions actions";gap:2px 4px}
- .painter .tool-case{align-self:start;padding:2px 4px;}
- .painter .painted-palette{align-content:start;padding:1px}
- .painter .painted-palette .paint-pans{padding:2px 4px}
- .painter .mode.paint-tool{height:28px}
- .painter .tool-case .paint-size{height:25px}
-}
-@media(orientation:landscape) and (max-height:380px){
- .painter .tool-case{padding:2px 4px}
- .painter .painted-palette .paint-pans{padding:2px 4px;gap:1px}
- .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
-}
-@media(orientation:portrait) and (max-height:600px){
- .painter .tool-case{padding:1px 4px}
- .painter .painted-palette .paint-pans{padding:1px 4px}
-}
-/* Keep the painted lip and brass hardware visible; pans sit down inside the box,
-   not across its rim. Extra breathing room is bounded on short displays. */
-.painter .painted-palette .paint-pans{
- padding:clamp(5px,.8dvh,8px) 9px;
-}
-.painter .painted-palette .paint-pans::before{inset:-1px -2px}
-@media(orientation:landscape) and (max-height:380px){
- .painter .painted-palette .paint-pans{padding:5px 7px}
- .painter .painted-palette .paint-pan{max-width:24px}
- .painter .custom-saved-list .paint-pan{max-width:none}
-}
-@media(orientation:portrait) and (max-height:600px){
- .painter .painted-palette .paint-pans{padding:5px 7px}
- .painter .painted-palette .paint-pan{max-width:31px}
- .painter .custom-saved-list .paint-pan{max-width:none}
-}
