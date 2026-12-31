@@ -118,3 +118,34 @@
  transform:none;filter:drop-shadow(0 1px 1px #42270e30);
 }
 .gri-help-heading .gri-face{width:57px;height:54px;flex:none}
+/* Keep actual swatches circular-square rather than squeezing their raster art.
+   The content-box width is known, and the tray's fixed native ratio gives the
+   usable content height. Choose the smaller track dimension for both axes. */
+.painter .painted-palette .paint-pans{
+ --palette-ratio:1.1875;--palette-cols:5;--palette-rows:4;
+ --rim-x:clamp(7px,1dvh,13px);--rim-y:clamp(7px,1.2dvh,14px);
+ --pan-gap:clamp(1px,.32dvh,3px);
+ container-type:inline-size;
+ padding:var(--rim-y) var(--rim-x);gap:var(--pan-gap);
+}
+.painter .painted-palette .paint-pans .paint-pan{
+ --pan-by-width:calc((100cqw - (var(--palette-cols) - 1) * var(--pan-gap)) / var(--palette-cols));
+ --pan-by-height:calc(((100cqw + 2 * var(--rim-x)) / var(--palette-ratio) - 2 * var(--rim-y) - (var(--palette-rows) - 1) * var(--pan-gap)) / var(--palette-rows));
+ width:min(100%,var(--pan-by-width),var(--pan-by-height));
+ height:auto;max-height:none;aspect-ratio:1;
+}
+@media(orientation:portrait){
+ .painter .painted-palette .paint-pans{--palette-ratio:2.494226;--palette-cols:7;--palette-rows:3;--rim-x:clamp(8px,1.1dvh,13px);--rim-y:clamp(7px,1dvh,12px)}
+}
+@media(orientation:portrait) and (max-width:419px) and (min-height:780px) and (max-aspect-ratio:1/2){
+ .painter .painted-palette .paint-pans{--palette-ratio:1.1875;--palette-cols:5;--palette-rows:4;--rim-x:clamp(7px,1dvh,13px);--rim-y:clamp(7px,1.2dvh,14px)}
+}
+@media(orientation:portrait) and (min-width:420px){
+ .painter .painted-palette .paint-pans{--palette-ratio:4.408163;--palette-cols:10;--palette-rows:2;--rim-x:clamp(8px,1.1dvh,14px);--rim-y:clamp(6px,1dvh,12px)}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .painter .painted-palette .paint-pans{--rim-x:6px;--rim-y:5px;--pan-gap:1px}
+}
+@media(orientation:portrait) and (max-height:600px){
+ .painter .painted-palette .paint-pans{--rim-x:7px;--rim-y:6px}
+}
