@@ -1,0 +1,76 @@
+/* Artwork-based physical supplies. The ornamental rim uses a nine-slice so its
+   corners stay intact on narrow phones, foldable screens and landscape tablets. */
+.tool-case,.painter .paint-pans{
+ position:relative;isolation:isolate;
+}
+.tool-case::before,.painter .paint-pans::before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ border:7px solid transparent;
+ border-image:url(./assets/ui/gris-wood-tray.webp) 32 fill / 7px stretch;
+ filter:drop-shadow(0 1px 1px #79502e44);
+}
+.painter .tool-case{
+ grid-area:modes;display:grid;grid-template-columns:minmax(0,1fr);
+ align-content:start;justify-self:center;width:min(100%,480px);min-width:0;
+ gap:0;padding:3px 6px;
+}
+.painter .tool-case .modes{
+ grid-area:auto;width:100%;min-width:0;padding:0;gap:3px;
+}
+.painter .tool-case .brush-controls{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+ width:100%;min-width:0;gap:3px;margin:1px 0 0;padding:2px 1px 0;
+ border:0;border-top:1px solid #94612d70;border-radius:0;
+ background:transparent;box-shadow:inset 0 1px #fff5d080;
+}
+.painter .tool-case .brush-controls[hidden]{display:none!important}
+.painter .tool-case .paint-size{
+ background:#f8e6be8a;border:1px solid transparent;border-radius:7px;box-shadow:none;
+}
+.painter .tool-case .paint-size[aria-pressed=true],.painter .mode.paint-tool[aria-pressed=true]{
+ background:#fff0bf;border-color:#b88745;box-shadow:inset 0 0 0 1px #fff7e4,0 1px 2px #78472044;
+}
+.painter .painted-palette .paint-pans{
+ padding:3px 6px;gap:2px;align-content:center;
+}
+.painter .painted-palette .paint-pans::before{
+ border-width:8px;border-image-width:8px;
+}
+.painter .painted-palette .paint-pan{z-index:0}
+/* Gri is the original golden teddy bear with a green beret, not a fruit.
+   A painted question mark is part of the isolated asset; no round badge. */
+.gri-help-button .gri-face,.painter .header .gri-help-button .gri-face,.gri-help-heading .gri-face{
+ width:100%;height:100%;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;
+ box-shadow:none;background:none;display:grid;place-items:center;
+}
+.gri-help-button .gri-face img,.gri-help-heading .gri-face img{
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+ transform:none;filter:drop-shadow(0 1px 1px #42270e30);
+}
+.gri-help-heading .gri-face{width:57px;height:54px;flex:none}
+@media(orientation:portrait){
+ .painter .tool-case{padding:2px 6px}
+ .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
+ .painter .painted-palette .paint-pans{padding:2px 6px}
+}
+@media(orientation:landscape) and (min-width:620px){
+ .painter .tool-case{width:100%;align-self:start;padding:3px 6px}
+ .painter .painted-palette{align-content:start}
+}
+@media(orientation:landscape) and (max-width:619px){
+ .painter .paint-grid{grid-template-columns:minmax(0,1fr) minmax(142px,29vw);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"art modes" "art palette" "actions actions";gap:2px 4px}
+ .painter .tool-case{align-self:start;padding:2px 4px;}
+ .painter .painted-palette{align-content:start;padding:1px}
+ .painter .painted-palette .paint-pans{padding:2px 4px}
+ .painter .mode.paint-tool{height:28px}
+ .painter .tool-case .paint-size{height:25px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .painter .tool-case{padding:2px 4px}
+ .painter .painted-palette .paint-pans{padding:2px 4px;gap:1px}
+ .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
+}
+@media(orientation:portrait) and (max-height:600px){
+ .painter .tool-case{padding:1px 4px}
+ .painter .painted-palette .paint-pans{padding:1px 4px}
+}

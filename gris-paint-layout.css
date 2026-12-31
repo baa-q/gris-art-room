@@ -47,11 +47,11 @@
   width:100%;gap:3px;padding:0 1px;align-content:end;
  }
  /* Options form a separate physical tray, with no blank row in fill mode. */
- .painter .painted-palette .brush-controls{
+ .painter .tool-case .brush-controls{
   width:min(100%,480px);padding:2px;gap:3px;
   border:1px solid #c7a77968;border-radius:9px;background:#f4e4c54d;
  }
- .painter .painted-palette .paint-size{
+ .painter .tool-case .paint-size{
   height:clamp(28px,4.0dvh,36px);min-height:0;padding:1px 4px;
   border-radius:6px;
  }
@@ -88,7 +88,7 @@
 @media (orientation:portrait) and (max-height:600px){
  .painter .header:has(.gri-tools) h1{font-size:clamp(15px,4.4vw,22px);padding-block:1px}
  .painter .mode.paint-tool{height:32px}
- .painter .painted-palette .paint-size{height:28px}
+ .painter .tool-case .paint-size{height:28px}
  .painter .painted-palette .paint-pan{max-width:32px}
  .painter .custom-saved-list .paint-pan{max-width:none;flex-basis:28px}
 }
@@ -118,7 +118,7 @@
   width:var(--left-control);height:var(--left-control);min-height:0;
  }
  .painter .header .gri-face{width:clamp(26px,3.5vw,35px)}
- .painter .painted-palette .brush-controls{border:1px solid #c7a77968;border-radius:8px;background:#f4e4c54d;padding:2px}
+ .painter .tool-case .brush-controls{border:1px solid #c7a77968;border-radius:8px;background:#f4e4c54d;padding:2px}
 }
 @media (orientation:portrait){
  .painter .header:has(.gri-tools) h1{justify-self:stretch;width:auto;max-width:100%;font-size:clamp(17px,4.7vw,27px)}

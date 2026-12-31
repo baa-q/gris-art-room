@@ -32,7 +32,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   const get=a=>p.locator('[data-action="'+a+'"]');
   const opts=p.locator(".brush-controls");
   async function geometry(mode){
-   await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
+   await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
    const baseline=await p.evaluate(()=>{
     const css=document.getElementById("paint-layout");if(!css)return null;
     css.sheet.disabled=true;
@@ -41,6 +41,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    });
    const geo=await p.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
+    const tray=document.querySelector(".tool-case"),palette=document.querySelector(".paint-pans"),gri=document.querySelector(".gri-help-button .gri-face"),griImg=gri.querySelector("img"),bell=document.querySelector(".gri-tools [data-action=sound]");
     const board=document.querySelector(".board");const panels=[...document.querySelectorAll(".painter .modes,.painter .paint-pans,.painter .custom-paint-row,.painter .actions,.painter .header")];
     const opts=document.querySelector(".brush-controls");if(!opts.hidden)panels.push(opts);
     const fixed=[...document.querySelectorAll(".paint-tool,.paint-pans .paint-pan,.custom-color,.custom-trash")];
@@ -48,13 +49,18 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
     const title=document.querySelector(".painter .header h1"), style=getComputedStyle(title);
     const controls=[...document.querySelectorAll(".painter .header button")].map(x=>({name:x.getAttribute("aria-label"),...rect(x)}));
     const rows=new Set([...document.querySelectorAll(".paint-pans .paint-pan")].map(x=>Math.round(rect(x).y)));
-    return {w:innerWidth,h:innerHeight,board:rect(board),title:rect(title),titleLine:parseFloat(style.lineHeight),titlePadding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),controls,paletteRows:rows.size,panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
+    return {tray:rect(tray),trayFrame:getComputedStyle(tray,"::before").borderImageSource,paletteFrame:getComputedStyle(palette,"::before").borderImageSource,gri:rect(gri),griImage:griImg.naturalWidth,griSrc:griImg.getAttribute("src"),griBorder:getComputedStyle(gri).borderTopWidth,bell:rect(bell),w:innerWidth,h:innerHeight,board:rect(board),title:rect(title),titleLine:parseFloat(style.lineHeight),titlePadding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),controls,paletteRows:rows.size,panels:panels.map(x=>({class:x.className,...rect(x)})),fixed:fixed.map(x=>({class:x.className,...rect(x)})),images:[...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>({image:rect(x),button:rect(x.closest("button")),natural:x.naturalWidth,src:x.getAttribute("src")})),count:document.querySelectorAll(".paint-pans .paint-pan").length,customScroll:document.querySelector(".custom-saved-list").scrollWidth,customClient:document.querySelector(".custom-saved-list").clientWidth}
    });
    const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1&&a.w>0&&a.h>0;
    const overlap=(a,b)=>a.x<b.r-.5&&a.r>b.x+.5&&a.y<b.d-.5&&a.d>b.y+.5;
    const debug=JSON.stringify({width,height,mode,geo});
    if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-"+mode+".png"),animations:"disabled"});
-   assert.equal(geo.count,20,debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
+   assert.equal(geo.count,20,debug);
+   assert(within(geo.tray)&&geo.trayFrame.includes("gris-wood-tray.webp")&&geo.paletteFrame.includes("gris-wood-tray.webp"),"physical cases: "+debug);
+   assert(geo.griImage>0&&geo.griSrc.includes("gris-gri-help.webp")&&geo.griBorder==="0px"&&geo.gri.w>=geo.bell.w*.85,"uncircled bear help: "+debug);
+   const enclosed=(parent,child)=>child.x>=parent.x-1&&child.y>=parent.y-1&&child.r<=parent.r+1&&child.d<=parent.d+1;
+   assert(geo.panels.filter(v=>["modes","brush-controls"].includes(v.class)).every(v=>enclosed(geo.tray,v)),"tools and options in one case: "+debug);
+   assert(!overlap(geo.board,geo.tray),"art/tool case overlap: "+debug);assert(within(geo.board)&&geo.board.w>=95&&geo.board.h>=95,debug);
    assert(Math.abs(geo.board.w-geo.board.h)<=1,"square board: "+debug);
    assert(geo.controls.every(within)&&within(geo.title),"header bounds: "+debug);
    assert(geo.controls.every((c,i)=>!overlap(c,geo.title)&&!overlap(c,geo.board)&&geo.controls.slice(i+1).every(d=>!overlap(c,d))),"header controls overlap: "+debug);
@@ -139,7 +145,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    const h=document.querySelector(".painter h1"),r=h.getBoundingClientRect(),s=getComputedStyle(h),board=document.querySelector(".board").getBoundingClientRect();
    return {name:h.textContent,width:r.width,lines:Math.round((r.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom))/parseFloat(s.lineHeight)),board:board.width};
   });
-  await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>x.decode())));
+  await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode())));
   console.log("SATURN",JSON.stringify({width,height,...result}));
   assert.equal(result.name,"고리가 예쁜 토성");assert.equal(result.lines,1,JSON.stringify(result));
   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn.png"),animations:"disabled"});
