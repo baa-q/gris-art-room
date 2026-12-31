@@ -1,5 +1,14 @@
 name: New coloring books
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      strict_difficulty:
+        description: "Fail unless every artwork meets the difficulty release gate"
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -16,6 +25,18 @@ jobs:
       - run: node scripts/check-reader-preview.mjs .
       - run: python3 -m pip install pillow numpy scipy
       - run: python3 scripts/check-hd-art.py
+      - name: Difficulty harness (migration gate)
+        run: python3 scripts/check-art-difficulty.py --self-test --report-dir qa-difficulty
+      - name: Full artwork difficulty release gate
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.strict_difficulty }}
+        run: python3 scripts/check-art-difficulty.py --strict --report-dir qa-difficulty
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artwork-difficulty-audit
+          path: qa-difficulty/
+          if-no-files-found: ignore
+          retention-days: 14
   ui:
     runs-on: ubuntu-latest
     steps:

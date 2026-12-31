@@ -1,0 +1,2511 @@
+{
+  "aesop-fables-e01": {
+    "fingerprint": "553f9aa97304d76a7806af81a2b8c5892dc509a1c772861f86d133c806b7dab4",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e02": {
+    "fingerprint": "6bef0d1c2f46181faa76ce6be6af2323b6db9e77cc869c560c5bc337af67e3b8",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e03": {
+    "fingerprint": "b429306c7703c5f8dc6374844549fbd8b2aedffdc7cee1b2399cdc2d68b6ca1f",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e04": {
+    "fingerprint": "1690cad04c635a4649850c45ef970f2bd67a4be994023059142a496a845c9dc0",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e05": {
+    "fingerprint": "cb4138ad83a848fecd6b7c946b0956aa675695e9ea8a9287b8f3cf708523c716",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e06": {
+    "fingerprint": "dbfe263a712f741564fc0c8123089bf5ba3b4b7225f30d3fdca3e13c71c1be2b",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e07": {
+    "fingerprint": "0b17acbb279f475a0f4c4f7019df17525906c4bf81863e0761052e203ad456b5",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e08": {
+    "fingerprint": "fc33426a3c965d7a7593ca5909adfd2f7247b5837cece43c8eebda5e6e77fb98",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e09": {
+    "fingerprint": "40cd675c8fc4791d6da6eda0bc8b716478b126df505f87321c89321f35bf21ca",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-e10": {
+    "fingerprint": "96f0c76a9cacd7cc309de1628615bc4c6326757aa6882b28a503be79ae1e3752",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h01": {
+    "fingerprint": "9ea06b05016e7863c4d4034cdd696e1e6bf7c6855611a8a031ab8964090a34d1",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h02": {
+    "fingerprint": "ff7697bd90d851b320a6cb123e04210cf0353348ef92f4eeaf166369602b46f4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h03": {
+    "fingerprint": "1cf46e1fbce97d2dd3ba912c2eee5b965396115bc9be53fa5e48daf0fa02b370",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h04": {
+    "fingerprint": "7efbdcb88ef2c031834d58a7d057e3eaad358ec427863821c3540cea2239f038",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h05": {
+    "fingerprint": "3bd8ad457747a0158b84c268b6dcc800ec80c3cf0dd7264e646c29ab68857c52",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h06": {
+    "fingerprint": "b81cea4391c896b5dc1cad9cba00bf1270f26c8670b3b8166af25b6c2b2bafbc",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h07": {
+    "fingerprint": "4bf6540b877751da21253c67b3d6e2a90c4a53170621bfbc42345e772aa38445",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h08": {
+    "fingerprint": "a488083de2f8f56780a2122067ce5ee6516bb0838059b0dc850b12489361f43a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h09": {
+    "fingerprint": "c5ded07f72e5f465209488e49895d0a9103270db5abe8f96eba2af0f7561849e",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-h10": {
+    "fingerprint": "27310ca8f959b9e4ed9f71c5c0a52a71d8034c036e62baf7ea6ec77a45e5ac82",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m01": {
+    "fingerprint": "b33e2317cc6cc2ec1adb222c3f429c7a26c31bdd7e53dfc1ab3114a7078a7920",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m02": {
+    "fingerprint": "ea5e42b25e22c7fde09e5d6d0f3838d8768aedf5b51c61ae5a9a00e82be6dbb7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m03": {
+    "fingerprint": "0e107163523bfd535e8b0ca76e9e14ec7b0af18a352bee9f3d8a9af6e3699732",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m04": {
+    "fingerprint": "29bc8f659df259bd7c8e6331cd37adc9f7620c4d0cf8bd16cdfd00522dd46ae8",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m05": {
+    "fingerprint": "6024b9ee4b5b8fffde01840cfb35c5d9f263f84d1018f813a126c1a7ff7ff709",
+    "issues": [
+      "below_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m06": {
+    "fingerprint": "2992e6083a28e43d3d2818c64640884b68475ba1b88acf93d0d20833798044a7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m07": {
+    "fingerprint": "3bcf1c42a19a976dfdf52f75af996ece856ce83dd19e8749026e1abe773b3400",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m08": {
+    "fingerprint": "9b5a70c9e5011757a2293d57c7faa95c3a737522f2e44935dd1768b3fb0f0377",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m09": {
+    "fingerprint": "502dc28370f7f742d34bb1792c3c97fe18e5bf3efcf53e57f12d15110dc2f7f6",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "aesop-fables-m10": {
+    "fingerprint": "4553e785792ef59cf3514c1c42d82135b260d5b9297b2512a77458729a7a84dc",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "animals-1": {
+    "fingerprint": "9d1cd0eb6023631629a6c32f4ca1f9746a20cbd0c4f25ff6b244383684658e11",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "animals-2": {
+    "fingerprint": "80427bda2794593d8d7f42239165d48a0d0b72b9ef9de3817aac702a9307136c",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-3": {
+    "fingerprint": "8ee63a4073ac5024b8c6d3c2828d5744625b60241f2d2840d59a80c06ec831ed",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-4": {
+    "fingerprint": "f20f045a4c6361941facaef61b534591984b5fc487f5149f293b73fe3a237372",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r01": {
+    "fingerprint": "6e6c3077e37d7f18c2a40b2d8ec0d2072b0479871ccf9bc54572087b48a95079",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "animals-r02": {
+    "fingerprint": "7a509ef689cc5e977e7323392626a9f755591efa5c248839c92944d10999fff0",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r03": {
+    "fingerprint": "b4b22f742e8988489dc8dc128435e1505aacce04cd21cac1fb4cc9f5aab6fb61",
+    "issues": []
+  },
+  "animals-r04": {
+    "fingerprint": "a05e9ac4033e0b44388139afdede5773f172f1ea6e8b2a3d73b69a7fed5f2bcc",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r05": {
+    "fingerprint": "41186dc911ca8e8a348886047b98bb7e824fddd745deec2eb1c9da1b0be6bede",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r06": {
+    "fingerprint": "0d3cb36dceaf75e2cc8abde351ed45efbb6b7647fa0d225e787df6216b571534",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r07": {
+    "fingerprint": "1773185afd00071d18fe798d9621ce44ca09d45656ca6fa7279eb6d95c268d43",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r08": {
+    "fingerprint": "e9dae04d757dd00f2b30912ffcd78f8e177e678266db24e0283ec10b3f98bf1b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r09": {
+    "fingerprint": "03d28a6f37fb86ea6bfd43ec36d1fbfb9aa7ec76c58c891a831e98e809172b3e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r10": {
+    "fingerprint": "b1db144272fcdb67a8b28840e55cbb1c7f5fdca1ee792ab40b382972436d929d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r11": {
+    "fingerprint": "99efd54b031a8486609bec2b74bdd92588293393079da250db9e80cf2cbe0e2b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r12": {
+    "fingerprint": "2f6af81af51f732abe133e5794258d7a7f21222af34de8bc11dcd70895c2ff4f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r13": {
+    "fingerprint": "1ca529ef28340ffacc9f3403e0d3fed90a5a0d7ffd69ce7a9d412724063580d5",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r14": {
+    "fingerprint": "033bc8d554e752a4e774fce23c2ac7d62ef5b4b4a8747dc1043426749002e020",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r15": {
+    "fingerprint": "997dad135e192acfd9de936876ea720f133b25b5aea908377ae238e68e86a881",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r16": {
+    "fingerprint": "5663568e95de2abe371308927a66340212434497f8f4c7e2cad23161dea982f6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r17": {
+    "fingerprint": "53484518d28d0aab15a58377f83e2038a46ac2b9f48dfa4744fb090560c738e4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r18": {
+    "fingerprint": "bea96673850c6ec13e46bf62a36086b7c681fdd32a099c64b98df397e6ada40e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r19": {
+    "fingerprint": "d6a234d7dfa16e5f7e5ee462de1ae2570b99ab42e8eae963588ffcd4d4ac9466",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r20": {
+    "fingerprint": "0ddb940ee4de3ee19513bb343c42c1374a9f34eb917578ed8ffcc61f4bff0db4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r21": {
+    "fingerprint": "07654e6451d93d5d86d5bc91e002ffdcd4c7f61753a1a99357c3d1731b059374",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r22": {
+    "fingerprint": "4096002605cd83985cd45198f0cbc2c9d2e3029a5e44f5b8265add362a7e5103",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r23": {
+    "fingerprint": "705fa17ed78ce179519c0c837dd3004a7f16c89af930b3c6c823137c6549fa0b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r24": {
+    "fingerprint": "de05c6ce6501dbc12a84f262f71c4585ffc6130d2e320abc6d74cc052a0249d6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r25": {
+    "fingerprint": "a68d289aaba5c20434c782cfcbcb333d194151d27b08c89690e376029b082fa4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r26": {
+    "fingerprint": "a39a5f6f9abc9a4de498b074171919312d225a5b4767a0f90bdeadf927dd2a5d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r27": {
+    "fingerprint": "dd85f13a64b72441362c8d5d0475084307a1bc3d4397224ff88f8dc609f9e766",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "animals-r28": {
+    "fingerprint": "80975de1b497d372f31d7bbcfc908c8060eddf762506595c0ead1424149ded89",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "animals-r29": {
+    "fingerprint": "b56989c018651882e75474c2e2cd37ffe639ebbb1e4e9e834ed500d80b5e8936",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-1": {
+    "fingerprint": "0b7dc040bc1dfdfb621373facd9aef47f65a780278dae83a2362dc38da808026",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "dino-2": {
+    "fingerprint": "f47789d887ebf5f2eadb9d254be5b71895a09b7ca1e3c08748322f74d0b1d213",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "dino-3": {
+    "fingerprint": "df71a38790666c3045bc5238229063bd2f844388a39d7975bc6c924cd7d2330d",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "dino-4": {
+    "fingerprint": "e521432dd33fa3db1101601ac01ec10068f0fbd51f50d97f6c0ecf7a4c232b6c",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r01": {
+    "fingerprint": "427543f00767240b4bf94ebcb9dfa2c47460043e574203b5b25b7984dfe1a16f",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "dino-r02": {
+    "fingerprint": "916067542f7aa326a25ac5247a67896acfa531237b058eac927c2927428c38e3",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "dino-r03": {
+    "fingerprint": "fdef0eebc3fa080f8122b1399bd0e9273724b96d0554a2c1596b9e6257b988c6",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "dino-r04": {
+    "fingerprint": "743f2ce29cda3d670666b8a705aafde3631066695ed536c9035120077573d247",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "dino-r05": {
+    "fingerprint": "17370a6c74bbe29515df36fae4e25079ef6d284bf42a48e2e42c338688664a74",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "dino-r06": {
+    "fingerprint": "056c634ab145650f897e5e7ba740ee0ffcb665cb939869632cd6ddd0185f66a5",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "dino-r07": {
+    "fingerprint": "f0e2fd754ac7fbf6eb726319b5fd0e756298286f393aca77a76b0f27a34f8276",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "dino-r08": {
+    "fingerprint": "fdd7525f3c13344cf2e4480fc82746509d1c4d65639a543a046e984804d71914",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r09": {
+    "fingerprint": "52f967f2f3f06cd720e41ccfaec2843a9a3cc6deb846392fcac88dabd147144a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r10": {
+    "fingerprint": "af711b8b18df9e08973c15c1b0e47e147e391e3894643b75b8694d8393d184aa",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r11": {
+    "fingerprint": "418863cfb35d3e6179df079e03fd95bff0f7fb3e1fc8f5d76cbe8e3ce9a5b32d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r12": {
+    "fingerprint": "e49d67ef53cfb5b3c9c19092a1098c6726f956577ca70fb8f38ad86dc4a1e710",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r13": {
+    "fingerprint": "66a714f35720f2a6e7494260cd2e1f6417188678c4fb5e5cd0bbf3594cdddd4f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r14": {
+    "fingerprint": "8ca0d469f6be2707e2fdab70acfe7894677dd72cc04911d3f1783cdf5851c34c",
+    "issues": []
+  },
+  "dino-r15": {
+    "fingerprint": "c0501d65744c9851a94c1062e1b5d564433d3464b4a8e47995dcdea9a9966f02",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r16": {
+    "fingerprint": "21efaa3b9e76cd1a621cd2eb09a5da18a58fdb75a449407f5cacc8ccaafc3530",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "dino-r17": {
+    "fingerprint": "fd10386c8ca3db37d8d06509ead6992115839f068fd4eaabc7c265f07bef0518",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r18": {
+    "fingerprint": "bd97144161294d96db4327cc0c97a0042ad8fbbd6ae145ca8851eef27485c102",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r19": {
+    "fingerprint": "3a48e728f8995566527590610b38a08e7f78478851ab7bff12137a2de94995f4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r20": {
+    "fingerprint": "cc73380bc0d0922599421da14870808118af43048191acd3dd00df3bbea8bc7e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r21": {
+    "fingerprint": "8569274d834e7aa4f0dd10dacb83c1e0389f6ef32c5332f60e75b73fe28dcd5a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r22": {
+    "fingerprint": "77ddbf191b91d52588bcc932cd93a0a9fbacddde9c69ff1cc3ca4ed14207e009",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r23": {
+    "fingerprint": "c1fcb4426a184824c7d591bb4134442c84bcbeb9e86e589e383abe56afa20024",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "dino-r24": {
+    "fingerprint": "72a4e4d2482a74ea5d61139964cede4b9ba1906c33971302e8ea9577aa8d658d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r25": {
+    "fingerprint": "fe4f3b01a8e4cc4bba660479794e123e58af9b8de84b8ce8b5ffdd0c31336870",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "dino-r26": {
+    "fingerprint": "9ed281783f96e6f89e9cc56a98d9446a2253b4574d343dc84197deda606cb79a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e01": {
+    "fingerprint": "17e7435bc2e3297916346a3ca2f8815606b9a5b7b8b7d9d63653696ca63f1cff",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e02": {
+    "fingerprint": "9ce80e04206b2b37581a8990d5ec4fbda5c29df7647e14bd4e98ed69d78e4daf",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e03": {
+    "fingerprint": "2abccfbbf858f5a86bcf294d1d1e614580a5f20bca23a7b020eac71ff27d0c6b",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e04": {
+    "fingerprint": "d62b0313063e01f8466b4a13d7c23f97312d4be26c9c5789340d8447847b5642",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e05": {
+    "fingerprint": "36fa51f253ca0da49741a52d354b0442a01d5f05d505ac6b1e24281c83848839",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e06": {
+    "fingerprint": "a39f6d543437abc6f0a1aa1efaef49551d6734abdc73370d92a43b1830f033c7",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "european-folktales-e07": {
+    "fingerprint": "32cd7a981a62ef81a5a4ccb824bee578d68bd1198c225e7326412aa8248a0344",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e08": {
+    "fingerprint": "43af0c1b4a43e2d12bb3fdcef2caa562bfdeef46b405c6b0a44a24e1154cfc33",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-e09": {
+    "fingerprint": "2685734610b7f085a943acf7afc27efef83944e1003a675324738652712d34a5",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "european-folktales-e10": {
+    "fingerprint": "f4c0a8717c6f35a3b9e7007cf4e4eee9481d06ea68b5692b10c44d6fc597189c",
+    "issues": []
+  },
+  "european-folktales-h01": {
+    "fingerprint": "380b8e63ff58ec3d9853ba2f57419239de86d8c931f06433e1b703c5af46a4c9",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h02": {
+    "fingerprint": "3d55542fdc1dcce500f137306fd59b484f9ffae28e29b1223e1a4bd003ab4cef",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h03": {
+    "fingerprint": "c0e867cb7ff3c90e4666ff4f680b493eed3ccd540c63b2f8ed66194cf5a13dc6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h04": {
+    "fingerprint": "6891829de21e148942fb8401dd7580f2cbceacae3fb3069b92b20fb7f2c52e19",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h05": {
+    "fingerprint": "60e59b99eb5b26e75b769b15bebdf4652733bc57163658b172617ffae15a4000",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h06": {
+    "fingerprint": "0259eacbf61384ccfb9a14e40405dd11ad4f67c90aeaf84d275708657910cfa9",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h07": {
+    "fingerprint": "2832438d74d1ee45764779c36164b35710f6ae26dea4ce6fb322ad58f8821d0e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h08": {
+    "fingerprint": "5eb14ffe0e6fd41751bd908aa1f9c96ac336b5daa502e113cf8c661273c5a553",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h09": {
+    "fingerprint": "d9be12e03c32a506d48f5d3a9edbf2a806401c08923754c8ab2f583fb46d91a2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-h10": {
+    "fingerprint": "a1cbafa1d8319b98fb9ae6890444a118d65bffd4d15531e611f4c911a5ad804b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m01": {
+    "fingerprint": "884cba93f181cd935390b4dc78b1afe77c6673e2430b61cd255687a59ec1ce69",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m02": {
+    "fingerprint": "23ca35daeb5693a6a6fceb58a76dcd41712a9f77f3cbd5387d9546877aeb881b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m03": {
+    "fingerprint": "a5a92a9c31b5f307fd006895337f387356540506594ef395b14e55a53e2f4ac0",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m04": {
+    "fingerprint": "630d5ffb794cb54a3714f038780bfda2acf93726545a0e901f3aefd7e3721a96",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m05": {
+    "fingerprint": "f7bd6ac69c5236bb41ad3743bacef72a5ad9882a5a073229349fc53a94d9fd45",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m06": {
+    "fingerprint": "6e276f6ae5664525175a23c44b4f2326b4d949c746ddb35518a96808952a0ef1",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m07": {
+    "fingerprint": "6264ec31fbe8b0b8b9966258affbadb61447bd67f84d22c7ed0f99ff5fb376f2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m08": {
+    "fingerprint": "8ea7cd545c60424d267ac4b1561919feac521fa2de045be4bbb1f5bc8f9ebea0",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m09": {
+    "fingerprint": "d5cfe4ad8ceff04a42c0c75261998e9fc9d7ee24c3fb665da9b0d7028685cdeb",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "european-folktales-m10": {
+    "fingerprint": "1fc10eb9e8aba33bbafceb895eef7a9d03620799fa3b2a61dacde29ad6a93559",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e01": {
+    "fingerprint": "6865abaddcf8af664235449e33b4a2e00d991a863313b000e80bda388d84444a",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e02": {
+    "fingerprint": "ce262f42f7264245b1483f8b7dea7c7ce8076792a8478f7c598ba063f73970c5",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e03": {
+    "fingerprint": "7d43701dcf74a6afd964a017fb7f644c646ec9455d002cbec5c6a622f7f73d1c",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e04": {
+    "fingerprint": "af566805d65b058bdec22097eeacb6d1b222031eafaf846c48cfd029ba07d407",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e05": {
+    "fingerprint": "619d921ded9ccaf4f717ed63d96a316d7e52a24831cac81cf7b9f033861d3d7a",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e06": {
+    "fingerprint": "7f5548ba84ed686f7664cb4d98835aaff0709b98b11ab349aa80ab079748a461",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e07": {
+    "fingerprint": "8a7211cc80e1e895e42ba5c14c0fff683cbd2ebecc30ae34133b301f851c1196",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e08": {
+    "fingerprint": "ff43987c0bf9bbe70ea480cc6a3e454ad7177be68aad6e8ab23d69a4caada748",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e09": {
+    "fingerprint": "2d039b8a62d49a520419b5edf87aa98306ab4083e6199166ed29569c4761429c",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-e10": {
+    "fingerprint": "47dc08fd26c881a143c76d7bbd474b445be86f513826d0fd96018134549bdadd",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h01": {
+    "fingerprint": "d577cbb999b3caf94715ae34bd2707641bc99b7de13108260faad982cb6df071",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h02": {
+    "fingerprint": "7247779091c672815c6a7651568fa3a5e45b54f394d9e123081b849aa0f0a96f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h03": {
+    "fingerprint": "e2df19dd4cf3f8b997ad9f68fc01dc11617ee29796c5d062905834160f7bded6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h04": {
+    "fingerprint": "a98363cde5248a6880c3708cd110f242cdecf14331847cee561b37e355b5dce0",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h05": {
+    "fingerprint": "a4050fbd01c5c5375fb09fb7b402f7f3aade12a35c429d8fd905f688c474b653",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h06": {
+    "fingerprint": "c928f74a5ea5131b14ff3edf7f8566bde9fa156640284bce8bb6db4dcdf004e3",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h07": {
+    "fingerprint": "9fcc95c1701cda85caf1ff5df3f159c1f5490443aceb375393765cda73f5fbef",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h08": {
+    "fingerprint": "832ce2a248bf7cbd271395564d790920eb7645b1fb415ff8a0f3c32eec5f3b50",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h09": {
+    "fingerprint": "48feefcbcaa71804dac3b0d544015144ea65554544ebe95a101a1d0b7b873ed8",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-h10": {
+    "fingerprint": "c5100935457ffc9230acf9fced07ee2bfa785b13275fdcd595715854c7f13bc7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m01": {
+    "fingerprint": "1f72230b8cc42ec8e38fd9168b3401a9b5b3eef6595c0eb5a4a4c080cc9b3355",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m02": {
+    "fingerprint": "bad480544e680dfec032bf3fe71a6a4c497d95a0cb15619c34be61799c513408",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m03": {
+    "fingerprint": "aea58efa521714be7c3320835a1da2f3f06c016333a7a87bb73de7edbaaa31a4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m04": {
+    "fingerprint": "a5618bff66916a3966f7cc7e8d35fec60b68c8eebb8a8f53671ed8a52a6ce493",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m05": {
+    "fingerprint": "43c8d219e93fd224c514d75b514e42f49de7535e7816305a3b33d14132428add",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m06": {
+    "fingerprint": "0ccc7722be02ac7400aa8788b5b78bf9c0abd8735b37cba6740d09f04cc649f7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m07": {
+    "fingerprint": "9f7bce92ca84fec886d3afc951d9916337a3e40e651f660e885560c78aa517ae",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m08": {
+    "fingerprint": "d433a8447d3a31a2b313e09aa7e0a4843226a4a3639a28b255a7c2b3fb9d9217",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m09": {
+    "fingerprint": "5343c36672ab79adc42570606650c1195579a9bb6c4b385db6ab03340678b7ba",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "korean-folktales-m10": {
+    "fingerprint": "d53a57d91e43f8b3fa50a306f583a4515514da6500a75fd104cfc5bfbb2e3301",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-e01": {
+    "fingerprint": "f87a96c5074dfac92cb8e59e00b5f6be7794065011b433443cf63577cd10ab62",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e02": {
+    "fingerprint": "ef67e648e60ec0254f941dc89a5f33bc62d223df1d135eaeab19fa10e627b1bd",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e03": {
+    "fingerprint": "22e12e97cf939065bd3bc076ba3b4cd01380f11c49e5f34bf8c41051acf8a64f",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e04": {
+    "fingerprint": "05b370acf768e6b3b3132777bae0bc54ad7c21ef2437143b2f62c7e7e8fee8fa",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e05": {
+    "fingerprint": "c6b69b6d6932d475ee8c747d74aec6747d9436439e023935819ccf044f01f2a7",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e06": {
+    "fingerprint": "3da25c5381da463bd83becc384b4af56dd8ff1ae8730b81b19621a756690ce73",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e07": {
+    "fingerprint": "366a3ef944d43ba30730b2c11de71cf35d62c0b48349a95cf85964c3706efffe",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e08": {
+    "fingerprint": "f15daf38d9a2571505c475ad63065290f43d5c9b9b9d3c88ecfb0bb18bbb3e52",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e09": {
+    "fingerprint": "111bcf5cb7a199cf76f098eb401b63b506746b8f3130b4ae5b55eed747b24983",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-e10": {
+    "fingerprint": "f1d9e5c4c4655d9bcb1a85187c685764b15fe990f0d526a8e2a2738600047dfc",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "princess-h01": {
+    "fingerprint": "872af01217e5701e3d474128da9e6dd4fc1734a0ca4b1b8118304c3a556f28c3",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h02": {
+    "fingerprint": "fdcfa96b24d5274bbcca5e5aff3c33e3d31dfa527a19be357b008af77ee5311e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h03": {
+    "fingerprint": "dab488396c8ae478f0f207f2699a8f53c390bc768586ac71e0b375da3409a702",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h04": {
+    "fingerprint": "594ed6c5fb73088411d4894551705a221d7b6d8b69965ac5725e641e9a36dcb4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h05": {
+    "fingerprint": "be40c74e09820339e0aeaf61d7872009b73478b49b5dca477650eb3612f9292c",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h06": {
+    "fingerprint": "f9ffbf26e4741659c4b24e1fe879b0a41941dbf1d525514bcc3e2f023967334a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h07": {
+    "fingerprint": "4d76fb9a4857bcdb5a78e509809c2d81f3b3fc0d862239aa63fe5a3c5250cf03",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h08": {
+    "fingerprint": "e0f80293cc0025eaa63b416c1f8d64596baada88b0ce54cf7e61429e9e72b678",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h09": {
+    "fingerprint": "a47024e3b0473b4befadd34429908b0c7f626148b1f6e09275baec3e3338c8cf",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-h10": {
+    "fingerprint": "73a0ed221fe9374bdd867fd45f70203b76c623d301711b9c37bd8c1c2e2f5b2f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m01": {
+    "fingerprint": "0a7c70ffe1c12704adf9afba1541491cf0840fd2c466de98e62e35f7c6fd00e3",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m02": {
+    "fingerprint": "7dbad381638ba048a29ac652295c897e4b036f6ec1399268568acee7bf28d25f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m03": {
+    "fingerprint": "51a32e005e93a600260dceb98c5fd74a2017e211bf4563c57e1e81bb2c693c8a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m04": {
+    "fingerprint": "63b31579fa907567d9b0aca7531e62a724d2dd5f745b9a1916e5a4a60d543f6f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m05": {
+    "fingerprint": "5ed941824ad340749dab41e87710842f7a1c86ff9b3ee0e7cb75de5be017b7dc",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m06": {
+    "fingerprint": "4b0ce0ddbda0d235bd8cb2726d8810690887f7215275f937452e46be6091cff1",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m07": {
+    "fingerprint": "87b39538a7ba511f352dc493f3e587b3fe3740355b1f122a021aee692d2f528d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m08": {
+    "fingerprint": "050d4c620536b87c089c1b382b32d5bd90feb9102a5f5d0ddbf66ad594e982c2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m09": {
+    "fingerprint": "321dcea998ccdc0e890614ffa57abc86aa4f91f43da7c28a63cbe6ac769c7a40",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "princess-m10": {
+    "fingerprint": "7666c76e5c97a20ea9f1ab36b9bf4a8b5a0140f8dd32d7db6cd6bbece327ffd9",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-1": {
+    "fingerprint": "a6c34a3571caf10c3df4ccf5bab97f9d18c3812a458a903b30157bdcdd97ac0a",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "rides-2": {
+    "fingerprint": "3f448f9e5425110c2e58e24a53246fdfc7ef35573da8e5ecb77d766aef607287",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "rides-3": {
+    "fingerprint": "9d7f1095e419b7defd5b2b6ab0b73ee62deb4b6ced2050a7d0c4223b77dcbdb4",
+    "issues": []
+  },
+  "rides-4": {
+    "fingerprint": "266ab69a3a385fb7aff3bcefc91450693d0274fa1d5ca25e15ab5746ddab1009",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r01": {
+    "fingerprint": "ccaf535eea9432baf6a3b60b17d5fbf3faf874b0ead9318d1c8bce825e3565f7",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "rides-r02": {
+    "fingerprint": "e1742064b39eb6e6e0963c4ee265b2ea4803211fc5b89bc205ee470709e8a12a",
+    "issues": [
+      "above_band"
+    ]
+  },
+  "rides-r03": {
+    "fingerprint": "48bae77493ac9f220fd50e234d1eaf99de24d8d322fff223ced0f7202362c010",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "rides-r04": {
+    "fingerprint": "470e35dc5cb4acdf2b9a43d2d33a4513447c47e4d8fad6df7e85268e4fb647bc",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "rides-r05": {
+    "fingerprint": "beef3fa0467d514f2bbd50aad8c4445653891870f7958e17e3c146a0382da568",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "rides-r06": {
+    "fingerprint": "6e68f1fb852841c3ac1b16e962fac4833e71ec25ecd11940f59266b4078bfb15",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "rides-r07": {
+    "fingerprint": "f040d0ac56995a307480ba36ef1d597d514dea9146f98ab052ecc878371efa6e",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "rides-r08": {
+    "fingerprint": "5ae22d6f232641346b369f43a462e25ccef46ef4ba8edf3683683f40caf46144",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r09": {
+    "fingerprint": "7636405b555afa76a3aacbdd2d61d09d9475024bce728a2f960256c24d94ac34",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r10": {
+    "fingerprint": "0e34c1fdcf43819d1a2d61d8b35e8f4a84ad7e1efef669999eb33f7cf1a4efa5",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r11": {
+    "fingerprint": "278329dd5190d6df4d78ee089a4458f0cf5b5cda99fd26588055f38c50983b45",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r12": {
+    "fingerprint": "c9e4c4116ccc91783f16dbe27fc1d861dd080d8b30513106bb46a0c41e00a8f2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r13": {
+    "fingerprint": "97f4655cdabd221cd48493eaf196285d8b9dd3b67b0a65ce71b8031cc3605375",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r14": {
+    "fingerprint": "a11acbf205014593285bf5897354ff961e9904c0ed79b2a8bfa058cf81059dd2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r15": {
+    "fingerprint": "7684dae5707a220b2f6d34d6bf7077848973ad873e8553c414c6c178832c3159",
+    "issues": [
+      "below_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r16": {
+    "fingerprint": "5f6e2f61b476b73b0e57331b98975f85553c44e4d28e2c2a84b9004237c2379e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r17": {
+    "fingerprint": "96e29b3a478128186c196e185e15f10685405661fda6b56b343f2e888aca68ff",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r18": {
+    "fingerprint": "a600303074ce8df3db51048906e1f53b8e159fe69a6d46635e0ebcc826bc3797",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r19": {
+    "fingerprint": "40132271e5bede6b0f36b2c5f9e8a419a41ed8ec18a685d25170954e0ae5c8c7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r20": {
+    "fingerprint": "0893e510009a10b2994d97b04865b5c2c275490f0c3cba4f0eebd65d163f8066",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r21": {
+    "fingerprint": "693f3ace00e8679a56bc95ac8b521851b8dff5113ab8682f7b46503ba9efc0c4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r22": {
+    "fingerprint": "0f93e3505c78600ebdaa65ba638cb7ee2b3cbe91392b404c85b80d64db1362a6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r23": {
+    "fingerprint": "c0f1ac31d758aff2320e673d2f4d63459495bbf03fbd87c70151969a4f020091",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r24": {
+    "fingerprint": "bab325795ff824e1a46cd79e784c88cf7810c86d84a39ad0a07ecbf049139cd6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r25": {
+    "fingerprint": "18dca999bff4649b4295760b58101f634a5bf7af139e5e2c23cc2e3c03b3689f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "rides-r26": {
+    "fingerprint": "0f81d900e660ef87eee8f5b9fe8a24d5cf93d7be9336303b1afd3a6d5e6b7c37",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-1": {
+    "fingerprint": "129187f7b35f58c9064c2401f9d55d90682885a7c12afd76b278f5e49046b773",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "sea-2": {
+    "fingerprint": "5117a8e319080c82866ab413614d2ed0c41207655d724ecf7cb6e6100ca34c4d",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "sea-3": {
+    "fingerprint": "f40b9a9a52f55e97709d4c195ffef7b38094f3faf0cdca64a48d3ed9889e4448",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "sea-4": {
+    "fingerprint": "b32a911750ff27951f93c5b6e313c78acf4d9e4ac890991909b04ae3fa31899c",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r01": {
+    "fingerprint": "e687589e088e089f25e13f8ac30a5a627454b8bea6b4d7f30c482bfbf30992a0",
+    "issues": []
+  },
+  "sea-r02": {
+    "fingerprint": "5d56e0df9ef92a03d29a16c8bbccaa6db81a8d12b11fd9432e2edfc7272a9b1e",
+    "issues": []
+  },
+  "sea-r03": {
+    "fingerprint": "235412cab1dc75c5ba29f5c5856ae6e26b97ac5d84897253648e6bafc46c8373",
+    "issues": []
+  },
+  "sea-r04": {
+    "fingerprint": "5b91574590a9acacdb65ba4d38567c5d44314b5bbcfaf062061db97fbfbdeae7",
+    "issues": [
+      "above_band"
+    ]
+  },
+  "sea-r05": {
+    "fingerprint": "e687d640d4163c747f776ecfb306c31981c149bdfc378267f330101839627a8c",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "sea-r06": {
+    "fingerprint": "5c62fc0a6735576adab193b24d7947a38148f52f094f8bc4b3bcc745e75492d3",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "sea-r07": {
+    "fingerprint": "e959680856c6df58b9e22fd01e32b8f8173a5da87b02c9538411fee963676b22",
+    "issues": []
+  },
+  "sea-r08": {
+    "fingerprint": "5e2a5bc59aaadc784efda194d41d0a1ed5bc98b4501f2337f7c3708dd8e4cfbc",
+    "issues": []
+  },
+  "sea-r09": {
+    "fingerprint": "200e4214a1a71d9d606ffc849a098587299cc2621e17a13d976ccd55e0f21b22",
+    "issues": []
+  },
+  "sea-r10": {
+    "fingerprint": "1f509fbd319adcfa545eff5f6f185ea883e9038eca21a2e97dbbc3f9cf672e2b",
+    "issues": []
+  },
+  "sea-r11": {
+    "fingerprint": "6ed4344043183a143e5f78d2f78b568f557927fe9da29cfdbe9fe1f4e20ed6f1",
+    "issues": []
+  },
+  "sea-r12": {
+    "fingerprint": "ae299ab3c6877041d020ae5e87a0f7f73ce28088cd3a07a6c2af724f751dfb2f",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "sea-r13": {
+    "fingerprint": "56fe1e3546f570e1702a30865d424739f5f3c4a69585a4d22d6fdc50a7a144f1",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r14": {
+    "fingerprint": "439b2b8f98b4300e6158aa11f007c281ca4c0b3c437e2a1b572a26b5cef6600e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r15": {
+    "fingerprint": "6e8bc4366b187b4617a7ee72e664d82827f40b0505deeb4f0b3fa1b7d085a0f8",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r16": {
+    "fingerprint": "366ede97e449d7a96a144675a055dbb655dd23ec53ec03b6bc56965ddfc25aa7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r17": {
+    "fingerprint": "b9efa290a0aef3d9b2e04abd7386656102a68300b7d2a51a1e6623dc08a7a2e3",
+    "issues": [
+      "above_band"
+    ]
+  },
+  "sea-r18": {
+    "fingerprint": "d1bd2e0d30ccf94c4af1e6bf56de2147d600c44fba25d7647793d6c694ba827e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r19": {
+    "fingerprint": "c04f00e754020314611d1871c4f1465b34e2ec03c717aa7a85a2a994bde68252",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r20": {
+    "fingerprint": "7e08c076dcbfc7daed76ee9ff5aa44db19ef21a64f1f2879aad5206bad674485",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "sea-r21": {
+    "fingerprint": "e364ee4564a949c90726c78137b4a405f3830001a0cc49afeeaed5774c149645",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r22": {
+    "fingerprint": "ac8f8ade5f527cda74cf18671e703fa35611b7e34cff7f618f4ae4f309fb1167",
+    "issues": []
+  },
+  "sea-r23": {
+    "fingerprint": "e5e10d0305f3664cd6ec2b5c5d4361ff9dde55276c8673995b6eeaf77c4889b5",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r24": {
+    "fingerprint": "40405c087f15409ebacedcdf0a62f896976da16dbc785fc620716c558a1b7161",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r25": {
+    "fingerprint": "77f9d2b6e823ede4acba5654af8525bac62611c34d0ed292f86d4be598a7a87d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sea-r26": {
+    "fingerprint": "b501986ebd09bd763e759f425d38a9fcc35676f2b4e0fa2d78f691f8ac8d4828",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-1": {
+    "fingerprint": "bbb465648330949062fbd314eba0a3b0495d559a061154451546112fc157a9ad",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "space-2": {
+    "fingerprint": "2fcdc4a7f235549fbef630a0e6e7798ecf504992b562a9670651b362e6856d53",
+    "issues": []
+  },
+  "space-3": {
+    "fingerprint": "1ce1c290725acbf6565784e8238c4a385f7e8b9cad874387597188349a5538b3",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "space-4": {
+    "fingerprint": "bd548610382c202e48a14314e59c687c72fbfeadc44630347b62ba164b91224b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r01": {
+    "fingerprint": "34c487f2fd96946e92af2e0cd7b8766950dc4b154457f7491f2b306fd9c3e4d4",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "space-r02": {
+    "fingerprint": "5e887c9449299be1d4f03ddf4d34309846bb89c5230ad1ec8ee672bfd336832d",
+    "issues": []
+  },
+  "space-r03": {
+    "fingerprint": "11140d508d04e453fff4ab8bb6112a2771d31fb7d79d87bc3fb3c6b299514fdf",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "space-r04": {
+    "fingerprint": "21c84afe5ad55398308a723cb47cd85222884747c3e6b6fabb44316fdf580119",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "space-r05": {
+    "fingerprint": "e1ca4b90d756ea033fec17c8fe3d2997de5749dfd68aca35e02006e56f594303",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "space-r06": {
+    "fingerprint": "6fec39cc40ab9057274163c048f5f476e00d1af3a03fe0c422440aca7ae79d5a",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "space-r07": {
+    "fingerprint": "7aaaca65d259ffd10f9de3c62d76e4f0e522a2dd12c41a5ece10861e86aa6d8d",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "space-r08": {
+    "fingerprint": "2c68876cfbe1b3cc11cfb44ab989aec1cfa93495e16f12742ecf2992f5cf2228",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r09": {
+    "fingerprint": "8bed45125a22710d2860e2497d17d3a9eadcaeea03818d201deaa2caafa26270",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r10": {
+    "fingerprint": "7413e899e45cec99526fa2de5e86a58c658731c379db8985900d49a9a0626b02",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r11": {
+    "fingerprint": "c8cbcafa2c9619dfc4bcd381f198cd16df74c7e2bf57c7a82a3f1d8a2d81a658",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r12": {
+    "fingerprint": "5238eb43e11e73220b45b22ed2c95305679cb28c4cfbdfdf113f916c0b5ada7e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r13": {
+    "fingerprint": "07c7918a063b9cd6ca52ff94ffc93b333781dbdbe42f9d50e52dcf4bf4542a1e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r14": {
+    "fingerprint": "ea4959cddc4afa8b7d420c523f41fdd8723362049efa3d455281b1ec1751e86d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r15": {
+    "fingerprint": "4cf5f1d92e80dfab111ba5c1830092cd321af2ae6273d43c6319f2d33f18062d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r16": {
+    "fingerprint": "edcb9e9fc32b013dc6cc2a207eba396ee5b77949e2108ddff40c94e7fa23b99e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r17": {
+    "fingerprint": "c3baa5c56522a8f5b0cd8a479c04d3dabb5fda6eba32a41543c9bf8ea82853c7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r18": {
+    "fingerprint": "4b59a6d76f96bc6865e0970a0fbee226e34e80b41151d03ae72ad4eb46c1a898",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r19": {
+    "fingerprint": "9a0eb3b9af3d21a2081a5f735469108c12f545f0fed769ceed95dc2e21d5f103",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r20": {
+    "fingerprint": "438dedbd9cd974b649830357cc2c25d397df01bcf4175152e0970d131d784cf8",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r21": {
+    "fingerprint": "b9bec1eced3b8e59ec8619b300d69638d34b86c4b3b20659cfb1f07e6fce5790",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r22": {
+    "fingerprint": "bf30a27b25663a0452d792ed6b19491c0d3b473bc12f76820658712798445af6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r23": {
+    "fingerprint": "33dd11ced888532576d92e2ac6cd7a3a8842bda7b88076e968468dd772a0c826",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r24": {
+    "fingerprint": "e8355f7bf997f1e5dc3be22527c0a9dfda245a4e2b123961ffb1fad05a24fca7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r25": {
+    "fingerprint": "de19f774a04eed74dcb4f0b466a92b245411a12ad46c5c91f7b7721b051ef197",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "space-r26": {
+    "fingerprint": "07838000dc28d55b5afab4edad176379664e98959a20fdff28b1486644f1e68a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-e01": {
+    "fingerprint": "36f05640745992169305e88135407d7605658c49a070082eba5c2e74a0785d9a",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "sports-e02": {
+    "fingerprint": "d6a71b3bc19989f5b0498fcf54fe04edb5e584275dbe9a4110eef828e85be3d7",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "sports-e03": {
+    "fingerprint": "f260d5138305c681222bb62c694210a957f696db24784253672e41121c9406a4",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "sports-e04": {
+    "fingerprint": "99d00c9a008d88acd60396c556ce60989f03da65fad99bc486ca33b32578d689",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "sports-e05": {
+    "fingerprint": "9141b730ed76963cb32b0b6bc3add22b1d0e4cbc930a9180971e4ee770560c63",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "sports-e06": {
+    "fingerprint": "1cafc17f86fe11466cc4d92ce8809f9067b1f66894e5ddd047faeaa6a7161b86",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "sports-e07": {
+    "fingerprint": "1c57264bdb5143849ec3cd78a62f732acc25455ddd3baf31860f5cd20875c9e3",
+    "issues": []
+  },
+  "sports-e08": {
+    "fingerprint": "3a7124488a3ed084a0a817f722946b7808c3b2c6a49b840d8f55e125c39f1106",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "sports-e09": {
+    "fingerprint": "75560ca48a0c075158f9c13d3c5991c3f2e2368259b0fd29a6a315295a9b43fa",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "sports-e10": {
+    "fingerprint": "bb1e928cc3e9f068e26f9b87b25f0371e1b269db677265594efabb1995805722",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "sports-h01": {
+    "fingerprint": "1b5fda73d8bdef07038c7f7c72aedb10ee7d938c91ddb32bcbae22a1204163bc",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h02": {
+    "fingerprint": "12ab0105e5ce5a6f95a827a29145f4af93bfffba4a8036ac554ad1b305fc67d7",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h03": {
+    "fingerprint": "e9a8071b80562fc9aac9aa4bd67bb7530715ea71a37a35b21eac0b7c065e9b7e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h04": {
+    "fingerprint": "da74e2842576e622dca7db39f89893d4f902a59a8db697bb5d175daf8027ba6b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h05": {
+    "fingerprint": "85be3a4012f0bfb64276def9b8862146df8dcbfc43bc1dcfac444e4f03fa825e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h06": {
+    "fingerprint": "a013f06d86ad1fd63bc97bd249cf6655206b63be37c835d28f0322e3714f93cd",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h07": {
+    "fingerprint": "b8a8a645c75991bec9c898a8ec99772f3ec468273e9ccdfa8f4f39d78149088d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h08": {
+    "fingerprint": "ee7caa2f7ac15da6490da152cb2a6575aa432151b6dc56c118f3df4cbcc49f9e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h09": {
+    "fingerprint": "fa40cca2d56d854cfb603f4f4f3a9b32035ac4cdfb7186f0439a0d7abaf0199e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-h10": {
+    "fingerprint": "800f77383d9ef4a55c695edd49f9eea93cd1a7b16f3a4bcab7fa9a755a4f5906",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m01": {
+    "fingerprint": "8d9d924398f526c6989dcfebc6ebf4d13f8e55345dbd8bf8beb759ebb14be966",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m02": {
+    "fingerprint": "bbf8fb73d96939130ed653cc7b6e2d2b71e5e423a6fa315acf6000fd81a88222",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m03": {
+    "fingerprint": "ecb7b200d03e32ef46502c8930aafd71bdc49aee6567106098e41be1ebb583d5",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m04": {
+    "fingerprint": "648a9e2b4562c26124641b5af11f32e86c37577f2c764cfb91d2725553b6f0b9",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m05": {
+    "fingerprint": "e1e4d684f9566c6a8122af9149ebe56a5b1709385d0c4f30f1e458a4a8cc990f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m06": {
+    "fingerprint": "6a9f5eaa0877fdc615c30332ef9ec0be340d2aa58a913b73d16ef186c1ba4650",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m07": {
+    "fingerprint": "7459b0c61672cc2e907ed3bd5927fca348ac926181cad09c8c7b462a2d52da2f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m08": {
+    "fingerprint": "be22ef0eaa30bfd0f9511ef0e8d042d9918a0d62d32afecd7ac07acdd71697a4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m09": {
+    "fingerprint": "72a7ee84b320e799012ede7727e56e164f958c8533d2faf6e3bf6c425b6096ad",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "sports-m10": {
+    "fingerprint": "142bdfe866c6c18fb8dab338ecb8f6ae1419935798637120b20f514b6f4a1ec4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-e01": {
+    "fingerprint": "b2f02f4bf5946ccb2d04a41f9a06260cb27ed2492de09d0e9cf0d42edb5f7d65",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e02": {
+    "fingerprint": "97ffda80d6d4b8946a9683d4c90a1c76387229c308966de0246a4646c5a943ff",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e03": {
+    "fingerprint": "64f29223ff3f31bbfab8442fdbcfbcd8bcf563a17292fb4a94df88cd58dbcee3",
+    "issues": []
+  },
+  "travel-e04": {
+    "fingerprint": "934437d430f15d30578dfee61324fec4313548cbe8e9ce00813037842b94e0f8",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e05": {
+    "fingerprint": "a52f813c4b10c2cc238407a806503f288a87c9cd26f0c8eff38ab4c07ae19e2e",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e06": {
+    "fingerprint": "b15bb136c01c39835928e9021ab1593cb3c3d0bf4be5ded9958b39473e0ef609",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e07": {
+    "fingerprint": "ae23ad22663d4edaf9d1fa7b035cb87689e65c30b6bc6d7107e985b1cbaf845e",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e08": {
+    "fingerprint": "00440228b43d87a1834c8aca7748dce2b76dec184bb4b1aaee0fdfd91286cdaa",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "travel-e09": {
+    "fingerprint": "4d4de2b1e877b57fe005032f5c4c39419ce46b9caf1c88ce89cec3b92f7f04e3",
+    "issues": [
+      "above_band",
+      "easy_small_targets"
+    ]
+  },
+  "travel-e10": {
+    "fingerprint": "74acb1039ac5025d112f21a372a692f5030cfab949455e70914825012afccf4e",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "travel-h01": {
+    "fingerprint": "647e01f355c2bbe3a286a7763587ad9c48190f65ec1b1955a0a05117a0286cef",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h02": {
+    "fingerprint": "c0077101c08a65b713aa8f3bce861c2076c9bea89ab196fff98de84d792df2e2",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h03": {
+    "fingerprint": "afa9535043ee88964e864bd044d48c9455ed3f0e261cc9bb559cc9e422f5bfb8",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h04": {
+    "fingerprint": "f90eaef32e970ab15a680f826384bf117779a946dff76fc7ca7cb7d2cae6a477",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h05": {
+    "fingerprint": "08f2d2e18156e15bb608c91a2707656b7506ea682d24a321b229ec00d8c575dc",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h06": {
+    "fingerprint": "d995198b5307632f541cf75e16325b2c157743a4fc6028545aa0e93e8e6ed272",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h07": {
+    "fingerprint": "e49d68e1ae07139970ba657d8102c0a4d9e560035e8546df4028b918eb760bfb",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h08": {
+    "fingerprint": "54b3538e912aaf9483385b4408dc148d44d1146c0d9c3f90469f69b33a0d097d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h09": {
+    "fingerprint": "f3725e76ce245c79f08e9fcb3aa2cd86bed1022477bdffc89fb53d24ddb89559",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-h10": {
+    "fingerprint": "bcc7ab22e784f6538de79655bdf0843a398e4566c707a4a77b26787e76b5d185",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m01": {
+    "fingerprint": "fae9f8619a57f66a54b85541b16b7d62c4e54b4bb07251e2b8ff5537374b20a6",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m02": {
+    "fingerprint": "37e1f797cd09ead5bb6c0cdd407dddc577e5e7f8d7f57af377333a48f1f19675",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m03": {
+    "fingerprint": "b590a32f6d4fadf427feb4f3dbf890493b750624a33dd56ed89d33271e11c941",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m04": {
+    "fingerprint": "9dfa1489f75c72f87ef21110164443179d8c66d3eaca6e6651a855e058129e3d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m05": {
+    "fingerprint": "3735d3f66d5b6c0c025d64e2d88f9aafefa42b07ddd35dc93848d016cf5940c4",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m06": {
+    "fingerprint": "a609b83aa40a721b30d2ab1317f6900d4559922e850337088ac35e052b1577d1",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m07": {
+    "fingerprint": "dc0aa4f37d4da24e9b3ad03a45bf4ece238958ab375728d5eba91fd6ad2601ff",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m08": {
+    "fingerprint": "2660e87a288019bf63c92aa5cea3ae9b3d05c986d39de7be88ed78cc19b29fbb",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m09": {
+    "fingerprint": "40f92e3ba24dad71b73396f8e738437f28148df2651299586c4698bde41ce52f",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "travel-m10": {
+    "fingerprint": "77845ee16d83f3e2ad1e70d66b546bf8095cd6814ff0d5ce86867895d16f890a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-1": {
+    "fingerprint": "6d2264e1b85ff61b17e65df1d378bb91db445d5dbd153259ca6097ee117404a2",
+    "issues": []
+  },
+  "treats-2": {
+    "fingerprint": "6e44ea1552c81baac6955eca98129f828c29fba9c2d9a957c7f636dc9cc9f0da",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "treats-3": {
+    "fingerprint": "82316fb896d7d541122544110f20b4982c4ef9e4479afbe7070281faf23c5a3e",
+    "issues": [
+      "above_band",
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "treats-4": {
+    "fingerprint": "985ee60d338365312f3ad0c0750106ae6586fb1a49e0d58dd25c12d15d226657",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r01": {
+    "fingerprint": "5d8b383e7567219ed3f4881a4416049be6910aecf89ea357903d9eb5cf623f0c",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "treats-r02": {
+    "fingerprint": "03d76a0d6d37d42e4877be27df6a11ba5f5addb97d825c77ef6d076726d85964",
+    "issues": []
+  },
+  "treats-r03": {
+    "fingerprint": "a119d3390ad05badf487e691586b0676ffe61808e72b2936cecbcbeab89de07d",
+    "issues": [
+      "easy_small_targets",
+      "critical_targets"
+    ]
+  },
+  "treats-r04": {
+    "fingerprint": "c3fbf9e9f4890762250010dec61bc792732a19dfc6fbad2d1c830def0ea34478",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "treats-r05": {
+    "fingerprint": "736d86fd8cd1a122faf80bd4d5ed58e69274808eb6f934e70b7fec5e11df0aca",
+    "issues": []
+  },
+  "treats-r06": {
+    "fingerprint": "6c2415c8bce4fe0829d87402610d4531bca4a61594065327d87e740d59896b35",
+    "issues": [
+      "easy_small_targets"
+    ]
+  },
+  "treats-r07": {
+    "fingerprint": "8532b847cad7fbc289d5304f0d3a230d3a294f8d317818f338ba7bc394dbb27e",
+    "issues": []
+  },
+  "treats-r08": {
+    "fingerprint": "e44c217fcdd2cc78529dd608062df869f0695e5924cc7e8b136e0770fc348c21",
+    "issues": [
+      "above_band"
+    ]
+  },
+  "treats-r09": {
+    "fingerprint": "43b4e94391fd1f7ef1db8c98e7cef88532c6c414297bc9c3be451f287b2e26d5",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r10": {
+    "fingerprint": "7251dc421d81452a2dd427b5256db1d837bfb6d0443c1be723b8405517cbbb9c",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r11": {
+    "fingerprint": "8b6910c34f041fd0f890f0b244a4da11655dc6adc965d40413a79969ef08253d",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r12": {
+    "fingerprint": "f97ea4f08db82e137cb7850c6e7e5b937d0ef8ddb0cdeb8b570646be6682e798",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r13": {
+    "fingerprint": "96ef3deb40a3667a9b5508e86538f0e9c7329d8dd009c16029c582027f5362bb",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r14": {
+    "fingerprint": "8446970892fcfeaf22044cf7d40df4641a254f4aa5c5cdcef3ed84698a6b5d38",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r15": {
+    "fingerprint": "e1891bc156fa4074c44764c4acee3a9a84d360fdf0b6ef03dbe9af3824bc57e6",
+    "issues": [
+      "critical_targets"
+    ]
+  },
+  "treats-r16": {
+    "fingerprint": "79f6a1bec9975648f975c33435b9dd0b1d530f9caa2daaf0dd99e02f4aa8310c",
+    "issues": []
+  },
+  "treats-r17": {
+    "fingerprint": "e4e2233681121676fafc771fe583212dd0b6669fac8af316c5f47f9e79936195",
+    "issues": [
+      "above_band"
+    ]
+  },
+  "treats-r18": {
+    "fingerprint": "22ebdd4d85732ff1d26b749de1c66d72e95c2be8fb2048ac9430447066a6ee0e",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r19": {
+    "fingerprint": "64dc38f616cd75b77aa70a89e7072cfd89bb6d2dc550c50f45232ebe1035b814",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r20": {
+    "fingerprint": "1d6377e4d915ae6e70fd572f83993c8deb989b44dbe7bc77c984a8c528d04f8b",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r21": {
+    "fingerprint": "c215ff4aa58e5884b551821c2171e431807ee39b6f99f36c56cc3cd3731fd249",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r22": {
+    "fingerprint": "381c25f3f3a5104e864d8cda0d62afc113cb04072ec1d75040fa2f92d4c7eb88",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r23": {
+    "fingerprint": "343225d5442a5b58a370417ec04e445b0e51413ea6817b262023e34a8328483a",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r24": {
+    "fingerprint": "25ce72b5b94db981d74fdebbd78b4e89dc5bb39e31013c00a298b5943ef00137",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r25": {
+    "fingerprint": "d1789c362b559bb968804cf8ebcae8ec972b6accf2366130b77d981fedc850ca",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  },
+  "treats-r26": {
+    "fingerprint": "0176cdfac45248c1a0e140ab1472f2c510e7983282399c537a5790fa24729b59",
+    "issues": [
+      "above_band",
+      "critical_targets"
+    ]
+  }
+}
