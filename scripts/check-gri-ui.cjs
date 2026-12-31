@@ -35,12 +35,33 @@ const assert=require('node:assert/strict');
  }
  await p.goto(process.argv[2]||'http://127.0.0.1:8814/',{waitUntil:'domcontentloaded'});
  await p.getByRole('button',{name:'책 고르기'}).click();
- await font('.shelf-more-plaque span'); await font('.gallery-link span');
- await clearLeaves('.gallery-link span');
+ await font('.shelf-peek-tag');
  await clearLeaves('.illustrated-room .header h1');
  await help('책 고르기');
- await p.getByRole('button',{name:'책 '+expectedMore+'권 더 보기'}).click();
- await clearLeaves('.shelf-pager output');
+ const shelf=p.getByRole('region',{name:'그림책 책장'});
+ const scrapbook=p.getByRole('button',{name:'내 그림책 열기'});
+ const nextShelf=p.getByRole('button',{name:'오른쪽 책장 · '+expectedMore+'권'});
+ const prevShelf=p.getByRole('button',{name:'왼쪽 책장 · 6권'});
+ async function verifyShelf(count,side) {
+   await p.locator('.shelf-carousel:not(.shelf-in-motion)').waitFor();
+   assert.equal(await shelf.locator('button.book').count(),count);
+   assert.equal(await scrapbook.count(),1);
+   assert.equal(await nextShelf.count(),side==='right'?1:0);
+   assert.equal(await prevShelf.count(),side==='left'?1:0);
+   await scrapbook.locator('img').evaluate(img=>img.decode());
+   assert.equal(await p.locator('.gallery-link,.shelf-pager,.shelf-more-plaque').count(),0);
+ }
+ await verifyShelf(6,'right');
+ await scrapbook.click();
+ await p.getByRole('heading',{name:'내 그림책'}).waitFor();
+ await p.getByRole('button',{name:'뒤로'}).click();
+ await verifyShelf(6,'right');
+ await nextShelf.click();
+ await verifyShelf(expectedMore,'left');
+ await prevShelf.click();
+ await verifyShelf(6,'right');
+ await nextShelf.click();
+ await verifyShelf(expectedMore,'left');
  await p.evaluate(()=>{
  const a=document.getAnimations; window.motion=[];
  for(const E of [Element]) {const old=E.prototype.animate;E.prototype.animate=function(k,o){window.motion.push([this.className,o?.duration]);return old.call(this,k,o)}}
