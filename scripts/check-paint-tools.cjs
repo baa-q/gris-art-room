@@ -35,9 +35,14 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    await p.evaluate(async()=>{await Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img,.gri-help-button img")].filter(x=>x.getClientRects().length).map(x=>x.decode()));});
    const baseline=await p.evaluate(()=>{
     const css=document.getElementById("paint-layout");if(!css)return null;
+    // The pre-layout UI had no restart control. Hide it in the synthetic baseline only,
+    // otherwise disabling its stylesheet creates an unstyled extra flex item and measures overflow.
+    const restart=document.querySelector(".restart-paint-action"),oldDisplay=restart?.style.display;
+    if(restart)restart.style.display="none";
     css.sheet.disabled=true;
     const b=document.querySelector(".board").getBoundingClientRect(),h=document.querySelector(".painter .header h1").getBoundingClientRect();
-    const r={board:b.width,title:h.width};css.sheet.disabled=false;return r;
+    const r={board:b.width,title:h.width};css.sheet.disabled=false;
+    if(restart)restart.style.display=oldDisplay;return r;
    });
    const geo=await p.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,r:r.right,d:r.bottom}};
