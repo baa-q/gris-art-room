@@ -1,4 +1,5 @@
 import {canDisplayBook} from "./book-release.js";
+import {READER_PREVIEW_BOXES} from "./gris-reader-preview.mjs";
 import {strokeSample,paintSegment,canonicalPaintColor,addCustomPaint} from "./gris-paint-strokes.mjs";
 const EXTRA={
  "animals": [
@@ -1838,7 +1839,11 @@ function readerBase(theme){
  return readerSpread.matches?Math.floor(i/2)*2:i;
 }
 function readerLeaf(p){
- return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'"><img class="leaf-ink" src="'+asset("assets/art/"+p.id+"-ink.png")+'" alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
+ // Only the reader view is normalized; the ink, maps, drafts, and paint coordinates stay original.
+ const [x,y,side]=READER_PREVIEW_BOXES[p.id]||[0,0,N];
+ const pct=v=>(100*v/N).toFixed(5)+"%";
+ const style="--reader-size:"+((86*N/side).toFixed(5))+"%;--reader-tx:"+pct(-x-side/2)+";--reader-ty:"+pct(-y-side/2)+";--reader-clip:inset("+pct(y)+" "+pct(N-x-side)+" "+pct(N-y-side)+" "+pct(x)+")";
+ return '<button type="button" class="leaf-page" data-action="paint" data-key="'+p.id+'" aria-label="'+p.title+'" data-reader-preview="true" style="'+style+'"><img class="leaf-ink" src="'+asset("assets/art/"+p.id+"-ink.png")+'" alt="" draggable="false"><i class="crease" aria-hidden="true"></i><i class="fold" aria-hidden="true"></i></button>';
 }
 let readerWarmImages=[];
 function warmReaderNeighbors(list,index,step){
