@@ -6,7 +6,7 @@ const output=process.env.GRI_PAINT_READY_QA_DIR;if(output)fs.mkdirSync(output,{r
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
  for(const [width,height] of [[390,844],[844,390],[1280,800]]){
   const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});let errors=[];
-  p.on('pageerror',e=>errors.push(e.message));
+  p.on('pageerror',e=>errors.push(e.message));const hdRequests=[];p.on("request",r=>{if(r.url().includes("/assets/hd/"))hdRequests.push(r.url())});
   await p.goto(base,{waitUntil:'domcontentloaded'});
   await p.getByRole('button',{name:'책 고르기'}).click();
   await p.getByRole('button',{name:'동물 마을'}).click();
@@ -16,6 +16,7 @@ const output=process.env.GRI_PAINT_READY_QA_DIR;if(output)fs.mkdirSync(output,{r
   for(let i=0;i<12&&!(await target.isVisible());i++){await p.getByRole('button',{name:'다음 장'}).click();await p.locator('.open-leaves:not([aria-busy])').waitFor();}
   let release,request;const released=new Promise(r=>release=r),requested=new Promise(r=>request=r);
   await p.route('**/assets/revised/animals.mjs',async route=>{request();await released;await route.continue();});
+  assert.equal(hdRequests.length,0,"no HD requests while browsing pages");
   await target.click();await p.locator('.board[data-paint-state=loading]').waitFor();await requested;
   const inspect=()=>p.locator('.board').evaluate(b=>{
    const c=b.querySelector('canvas'),img=b.querySelector('img'),r=b.getBoundingClientRect(),ink=img.getBoundingClientRect();
@@ -25,7 +26,7 @@ const output=process.env.GRI_PAINT_READY_QA_DIR;if(output)fs.mkdirSync(output,{r
   assert(Math.abs(loading.board[0]-loading.board[1])<1);
   if(output)await p.screenshot({path:path.join(output,width+'x'+height+'-loading.png')});
   release();await p.locator('.board[data-paint-state=ready]').waitFor();
-  const ready=await inspect();assert.equal(ready.crop,'true');assert.equal(ready.visible,'visible');assert.equal(ready.canvasVisible,'visible');assert.equal(ready.natural,640);assert.equal(ready.save,true);assert.equal(ready.status,true);assert.deepEqual(ready.board,loading.board);
+  const ready=await inspect();assert.equal(ready.crop,'true');assert.equal(ready.visible,'visible');assert.equal(ready.canvasVisible,'visible');assert.equal(ready.natural,1280);assert(hdRequests.length===1&&hdRequests.every(url=>/\/assets\/hd\/animals-\d+\.mjs/.test(url)),"load only selected HD art");assert.equal(ready.save,true);assert.equal(ready.status,true);assert.deepEqual(ready.board,loading.board);
   if(output)await p.screenshot({path:path.join(output,width+'x'+height+'-ready.png')});
   await p.getByRole('button',{name:'뒤로'}).click();await p.locator('.reader:not(.is-book-arriving)').waitFor();await target.click();await p.locator('.board[data-paint-state=ready]').waitFor();
   assert.deepEqual(await inspect(),ready);

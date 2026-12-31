@@ -1,5 +1,12 @@
 import {canDisplayBook} from "./book-release.js";
 import {READER_PREVIEW_BOXES} from "./gris-reader-preview.mjs";
+import {HD_ART_PACKS} from "./gris-hd-art.mjs";
+const hdPackCache=new Map();
+async function loadHighResInk(id){
+ const pack=HD_ART_PACKS[id];if(!pack)return null;
+ if(!hdPackCache.has(pack))hdPackCache.set(pack,import("./assets/hd/"+pack+"?rev=1280-v1").catch(e=>{hdPackCache.delete(pack);throw e}));
+ const module=await hdPackCache.get(pack);return loadImage(module.default[id]);
+}
 import {strokeSample,paintSegment,canonicalPaintColor,addCustomPaint} from "./gris-paint-strokes.mjs";
 const EXTRA={
  "animals": [
@@ -2181,11 +2188,21 @@ function showPaint(p,serial){
   // Determine the exact saved/new revision and apply final geometry before any ink is visible.
   // The canvas remains at original 640 coordinates: only its viewport placement is adjusted.
   if(revision)applyNativeCrop(board,p.id);
-  ink.src=revision&&s.revisedInk?s.revisedInk.toDataURL("image/png"):s.ink.src;
+  // Do not replace legacy art on pages using their pre-correction paint map.
+  // High resolution is a separately lazy-loaded visual layer. Coordinates and maps stay 640.
+  const hdEligible=Boolean(HD_ART_PACKS[p.id])&&(!BOUNDARY_REVISIONS[p.id]||revision);
+  let hd=null;
+  if(hdEligible){
+   try{hd=await loadHighResInk(p.id);if(hd.naturalWidth!==1280||hd.naturalHeight!==1280)hd=null;}
+   catch{hd=null;}
+  }
+  if(!current())return;
+  ink.src=hd?hd.src:revision&&s.revisedInk?s.revisedInk.toDataURL("image/png"):s.ink.src;
   await ink.decode();
   if(!current())return;
   e.scene=s;e.ops=ops.slice();e.boundaryRevision=revision?1:0;
   renderOps(e.ctx,e.scene,e.ops);
+  board.dataset.inkResolution=hd?"1280":"640";
   board.dataset.paintState="ready";board.setAttribute("aria-busy","false");status.hidden=true;
   syncTools();
  }).catch(()=>{

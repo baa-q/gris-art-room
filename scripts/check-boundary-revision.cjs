@@ -26,7 +26,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
     q.onerror=()=>rej(q.error);
    }));
   }
-  await enter();assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");
+  await enter();assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),"true");assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"1280");
   const canvas=p.locator(".board canvas");const at=(x,y)=>canvas.evaluate((c,[a,b])=>[...c.getContext("2d").getImageData(a,b,1,1).data],[x,y]);
   async function hit(x,y){const r=await canvas.boundingBox();await p.mouse.click(r.x+(x+.3)*r.width/640,r.y+(y+.3)*r.height/640);}
   const rgb=[71,143,197,255];
@@ -55,7 +55,7 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   assert.equal(exportPreview.w,640);assert.equal(exportPreview.h,640);
   // Existing works/drafts retain their original map and 640 coordinates (including previously painted margin).
   await storeLegacy();await p.reload({waitUntil:"domcontentloaded"});await enter();
-  assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),null);
+  assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),null);assert.equal(await p.locator(".board").getAttribute("data-ink-resolution"),"640");
   for(const xy of [[284,509],[121,255],[509,252],[20,20]])assert.deepEqual(await at(...xy),[17,34,51,255]);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy.png")});
   // Save and reopen the legacy draft with no revision marker, then export the original 640x640 view.
