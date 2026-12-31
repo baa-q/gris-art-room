@@ -149,6 +149,43 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   await p.reload({waitUntil:"domcontentloaded"});await enter();
   assert.deepEqual(await read(),normal);
   assert.deepEqual(await at(121,255),[0,0,0,0]);
+  if(dims[0]===390){
+   // Reproduce the precise reported chain with a one-shot storage write failure.
+   // No application code or actual user browser data is modified.
+   await p.getByRole("button",{name:"파랑",exact:true}).click();await hit(284,509);
+   let durable=await read();
+   for(let attempt=0;attempt<30&&durable.draft.ops.length!==1;attempt++){await p.waitForTimeout(50);durable=await read();}
+   assert.deepEqual(durable.draft.ops.map(o=>o.region),[87]);
+   await p.evaluate(()=>{
+    const original=IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put=function(...args){
+     if(this.name==="drafts"){IDBObjectStore.prototype.put=original;throw new DOMException("QA one-shot simulated write failure","UnknownError");}
+     return original.apply(this,args);
+    };
+   });
+   await p.getByRole("button",{name:"초록",exact:true}).click();await hit(121,255);
+   await p.waitForFunction(()=>document.querySelector("#toast").textContent.includes("자동 저장하지 못했어요"));
+   assert.deepEqual(await at(121,255),[64,141,100,255],"failed save remains visible in memory");
+   assert.deepEqual(await read(),durable,"failed autosave altered durable draft or gallery");
+   await restart.click();await confirm.click();
+   await p.waitForFunction(()=>document.querySelector("#toast").textContent.includes("지우지 못했어요"));
+   assert.deepEqual(await read(),durable,"failed restart mutated previously saved data");
+   assert.deepEqual(await at(121,255),[64,141,100,255],"failed restart erased in-memory work");
+   await p.getByRole("button",{name:"그대로 색칠",exact:true}).click();
+   await p.reload({waitUntil:"domcontentloaded"});await enter();
+   assert.deepEqual(await at(284,509),rgb,"previously durable color must survive reload");
+   assert.deepEqual(await at(121,255),[0,0,0,0],"failed unsaved color is absent after reload");
+   assert.deepEqual(await read(),durable);
+   await p.getByRole("button",{name:"초록",exact:true}).click();await hit(121,255);
+   let recovered=await read();
+   for(let attempt=0;attempt<30&&recovered.draft.ops.length!==2;attempt++){await p.waitForTimeout(50);recovered=await read();}
+   assert.deepEqual(recovered.draft.ops.map(o=>o.region),[87,86]);
+   await restart.click();await confirm.click();
+   await p.waitForFunction(()=>document.querySelector(".board")?.dataset.paintState==="ready"&&document.querySelector('[data-action="undo"]')?.disabled);
+   const recoveredReset=await read();
+   assert.deepEqual(recoveredReset.works,durable.works);assert.deepEqual(recoveredReset.draft.ops,[]);
+   console.log("AUTOSAVE_RESTART_CHAIN",JSON.stringify({injected:"UnknownError (synthetic)",autosaveToast:true,restartRefused:true,previousDurableColorPreserved:true,unsavedColorLostOnReload:true,normalRetryAndRestart:true,galleryPreserved:true}));
+  }
   // Already saved gallery work, including the legacy red otter, remains intact.
   await p.getByRole("button",{name:"뒤로"}).click();await p.getByRole("button",{name:"뒤로"}).click();
   await p.getByRole("button",{name:"내 그림책 열기"}).click();
