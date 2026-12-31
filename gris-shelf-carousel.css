@@ -117,3 +117,34 @@
 @media(orientation:landscape) and (max-height:480px){
  .home .shelf-carousel .painted-shelf{--shelf-top-reserve:40px}
 }
+
+/* Extend the painting itself instead of leaving letterbox bars on narrow tall screens.
+   The extension is an object-free crop of the watercolor plate (wall and wood floor). */
+@media(orientation:portrait) and (max-aspect-ratio:11/20){
+ .home .shelf-carousel-panel{
+  background:#efd8a0 url(./assets/ui/gris-room-portrait-extension.webp) center bottom/100% 100% no-repeat;
+ }
+ .home .shelf-carousel-panel .painted-shelf-scene img{
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+ }
+}
+/* No second personal scrapbook on the sliver of a neighboring cabinet. */
+.shelf-carousel .shelf-peek .scrapbook-prop{display:none}
+@media(max-width:360px){
+ .page.home.illustrated-room .header h1{font-size:clamp(13px,4.5vw,16px)}
+}
+@media(orientation:landscape) and (max-height:660px){
+ /* Crop only the unadorned middle of the hand-painted room extension:
+    do not duplicate the actual window, easel or tree from the active plate. */
+ .home .shelf-carousel-panel{background-size:300% 100%}
+ .home .shelf-carousel-panel .painted-shelf-scene img{
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 7%),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+  mask-composite:intersect;
+ }
+ .home .shelf-carousel .painted-shelf{--shelf-top-reserve:22px}
+}
+@media(orientation:landscape) and (max-height:340px){
+ .home .shelf-carousel .painted-shelf{--shelf-top-reserve:38px}
+}
