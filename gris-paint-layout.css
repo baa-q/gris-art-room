@@ -139,8 +139,7 @@
 
 /* Keep the physical paper stationary. The final map/ink/crop are committed
    together before first reveal, never show the uncropped draft and then zoom. */
-.painter .board[data-paint-state]:not([data-paint-state="ready"]) > canvas,
-.painter .board[data-paint-state]:not([data-paint-state="ready"]) > img {
+.painter .board[data-paint-state]:not([data-paint-state="ready"]) > .paint-zoom-layer {
  visibility:hidden;
  pointer-events:none;
 }
@@ -174,4 +173,16 @@
   font-size:clamp(14px,calc(14px + (var(--tools-width) - 177px)*.085),21px);
   white-space:nowrap;
  }
+}
+
+/* Only the ink and pigment move. The square clipping frame and all controls
+   stay fixed. Transform percentages retain the viewport on resize/rotation. */
+.painter .paint-zoom-layer{
+ position:absolute;inset:0;transform-origin:0 0;touch-action:none;
+}
+.painter .paint-zoom-reset{
+ position:absolute;z-index:2;top:6px;right:6px;
+ min-height:42px;min-width:92px;padding:6px 13px;font:clamp(15px,3.8vw,19px)/1.1 Jua,sans-serif;
+ background:var(--storybook-wood) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;
+ color:#442d20;white-space:nowrap;touch-action:manipulation;
 }

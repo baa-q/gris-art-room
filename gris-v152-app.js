@@ -1,4 +1,5 @@
 import {canDisplayBook} from "./book-release.js";
+import {attachPaintZoom} from "./gris-paint-zoom.mjs?rev=canvas-zoom-20270101";
 import {READER_PREVIEW_BOXES} from "./gris-reader-preview.mjs?rev=easy-symbols-20270101";
 import {HD_ART_PACKS} from "./gris-hd-art.mjs";
 const hdPackCache=new Map();
@@ -1600,7 +1601,7 @@ const GRI_HELP={
  },
  paint:{
   title:"같이 색칠해요",
-  tips:[["채우기","색을 고른 뒤 그림을 톡 누르면 그 안이 채워져요."],["그리는 도구","붓은 천천히 굵게, 빠르게 가늘게 그려져요. 펜은 일정한 선, 색연필은 종이에 쓱쓱 그려져요."],["내 색","물감 짜는 그림을 눌러 내 색을 만들어요. 내 색은 옆으로 밀어서 보고, 휴지통을 눌러 버릴 색을 골라요."],["그림 저장","‘그림 저장’을 누르면 내 그림책에 담겨요."]]
+  tips:[["채우기","색을 고른 뒤 그림을 톡 누르면 그 안이 채워져요."],["그리는 도구","붓은 천천히 굵게, 빠르게 가늘게 그려져요. 펜은 일정한 선, 색연필은 종이에 쓱쓱 그려져요."],["내 색","물감 짜는 그림을 눌러 내 색을 만들어요. 내 색은 옆으로 밀어서 보고, 휴지통을 눌러 버릴 색을 골라요."],["그림 크게 보기","두 손가락을 벌리면 그림만 커져요. 두 손가락으로 옮기고, 한 손가락으로 색칠해요. ‘원래 크기’를 누르면 처음처럼 보여요."],["그림 저장","‘그림 저장’을 누르면 내 그림책에 담겨요."]]
  },
  gallery:{
   title:"내 그림책",
@@ -2049,6 +2050,7 @@ function action(e){
  if(a==="undo"||a==="redo")stepHistory(a==="undo");
  if(a==="save")openSave();
  if(a==="restart-paint")openRestartPaint();
+ if(a==="reset-zoom")editor?.zoom?.reset();
  if(a==="new-color"&&editor){editor.deletePaintMode=false;syncTools();openPicker();}
  if(a==="edit-text")editCaption();
  if(a==="export")exportArt();
@@ -2068,7 +2070,7 @@ for(const root of [app,dialog])for(const type of ["selectstart","contextmenu","d
 function blockPinch(ev){
  if((ev.touches?.length||0)>1||ev.type.startsWith("gesture")){
   readerPointer=null;
-  if(editor){editor.pendingFill=null;if(editor.stroke)cancelStroke();}
+  if(editor&&(editor.pendingFill||editor.stroke))editor.zoom?.cancelPaint();
   if(ev.cancelable)ev.preventDefault();
  }
 }
@@ -2189,10 +2191,10 @@ function openCustomPaintDelete(color){
 }
 function showPaint(p,serial){
  const modes=TOOL_DEFS.map(([key,label,assetKey])=>'<button type="button" class="mode paint-tool" data-action="mode" data-key="'+key+'" aria-label="'+label+'">'+toolImage("tool-"+assetKey)+'</button>').join("");
- page(p.title,'<div class="paint-grid"><div class="tool-case" aria-label="화구함"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안" data-paint-state="loading" aria-busy="true"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false"><span class="paint-board-status" role="status">그림을 준비하는 중이에요.</span></div></div><div class="palette painted-palette" aria-label="물감 팔레트"><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button><button type="button" class="wood icon restart-paint-action" data-action="restart-paint" aria-label="새로 그리기" title="새로 그리기" disabled></button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
+ page(p.title,'<div class="paint-grid"><div class="tool-case" aria-label="화구함"><div class="modes" aria-label="색칠 도구">'+modes+'</div><div class="brush-controls" aria-label="도구 옵션" hidden>'+optionMarkup()+'</div></div><div class="canvas-zone"><div class="board" aria-label="'+p.title+' 도안" data-paint-state="loading" aria-busy="true"><div class="paint-zoom-layer"><canvas width="640" height="640" aria-label="색칠판"></canvas><img alt="" draggable="false"></div><button type="button" class="wood paint-zoom-reset" data-action="reset-zoom" aria-label="원래 크기" hidden>원래 크기</button><span class="paint-board-status" role="status">그림을 준비하는 중이에요.</span></div></div><div class="palette painted-palette" aria-label="물감 팔레트"><div class="paint-pans" aria-label="기본 물감">'+PALETTE.map(([name,color],i)=>paintPan("color",i,name,color)).join("")+'</div><div class="custom-paint-row" aria-label="내 색"><button type="button" class="custom-color" data-action="new-color" aria-label="내 색 만들기">'+toolImage("tool-add-paint")+'</button><div class="custom-saved-list" role="group" aria-label="내가 만든 물감">'+customPaintMarkup()+'</div><button type="button" class="custom-trash" data-action="custom-trash" aria-label="내 색 지우기" aria-pressed="false">'+toolImage("tool-trash")+'</button></div></div><div class="actions"><div class="undo-pair"><button class="wood icon" data-action="undo" aria-label="되돌리기" disabled>'+svg("undo")+'</button><button class="wood icon" data-action="redo" aria-label="다시 적용" disabled>'+svg("redo")+'</button><button type="button" class="wood icon restart-paint-action" data-action="restart-paint" aria-label="새로 그리기" title="새로 그리기" disabled></button></div><button class="wood" data-action="save" disabled>그림 저장</button></div></div>',"painter");
  const el=$(".board canvas");const e=editor={p,el,ctx:el.getContext("2d"),scene:null,ops:[],redo:[],mode:"fill",color:PALETTE[6][1],size:28,toolSizes:{brush:28,pen:28,pencil:28},deletePaintMode:false,stroke:null,strokeState:null,pointer:null};
  syncTools();
- const board=el.parentElement,ink=board.querySelector("img"),status=board.querySelector(".paint-board-status");
+ const board=el.closest(".board"),ink=board.querySelector("img"),status=board.querySelector(".paint-board-status");
  const current=()=>serial===visit&&editor===e&&board.isConnected;
  Promise.all([scene(p.id),paintingDraft(p.id)]).then(async ([s,ops])=>{
   if(!current())return;
@@ -2223,7 +2225,7 @@ function showPaint(p,serial){
   board.dataset.paintState="error";board.setAttribute("aria-busy","false");
   status.textContent="그림을 불러오지 못했어요.";tell("뒤로 갔다가 그림을 다시 열어 주세요.");
  });
- for(const [event,fn] of [["pointerdown",pointerDown],["pointermove",pointerMove],["pointerup",pointerUp],["pointercancel",cancelStroke],["lostpointercapture",cancelStroke]])el.addEventListener(event,fn);
+ e.zoom=attachPaintZoom({element:el,board,layer:board.querySelector(".paint-zoom-layer"),reset:board.querySelector(".paint-zoom-reset"),ready:()=>current()&&Boolean(e.scene),paint:{down:pointerDown,move:pointerMove,up:pointerUp,cancel:cancelStroke}});
 }
 function syncTools(){
  const ed=editor;if(!ed)return;
