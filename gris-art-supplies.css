@@ -1,40 +1,42 @@
-/* Artwork-based physical supplies. The ornamental rim uses a nine-slice so its
-   corners stay intact on narrow phones, foldable screens and landscape tablets. */
+/* The whole hand-painted object is the background, rather than a CSS panel.
+   Separate one- and two-compartment artwork retains its sculpted edges. */
 .tool-case,.painter .paint-pans{
  position:relative;isolation:isolate;
 }
 .tool-case::before,.painter .paint-pans::before{
  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
- border:7px solid transparent;
- border-image:url(./assets/ui/gris-wood-tray.webp) 32 fill / 7px stretch;
- filter:drop-shadow(0 1px 1px #79502e44);
+ border:0;background:var(--physical-case) center / 100% 100% no-repeat;
+ filter:drop-shadow(0 1px 1px #79502e26);
 }
 .painter .tool-case{
+ --physical-case:url(./assets/ui/gris-tool-case-single.webp);
  grid-area:modes;display:grid;grid-template-columns:minmax(0,1fr);
  align-content:start;justify-self:center;width:min(100%,480px);min-width:0;
  gap:0;padding:3px 6px;
 }
+.painter .tool-case:has(.brush-controls:not([hidden])){--physical-case:url(./assets/ui/gris-tool-case-double.webp)}
 .painter .tool-case .modes{
  grid-area:auto;width:100%;min-width:0;padding:0;gap:3px;
 }
 .painter .tool-case .brush-controls{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
  width:100%;min-width:0;gap:3px;margin:1px 0 0;padding:2px 1px 0;
- border:0;border-top:1px solid #94612d70;border-radius:0;
- background:transparent;box-shadow:inset 0 1px #fff5d080;
+ border:0;border-radius:0;
+ background:transparent;box-shadow:none;
 }
 .painter .tool-case .brush-controls[hidden]{display:none!important}
 .painter .tool-case .paint-size{
- background:#f8e6be8a;border:1px solid transparent;border-radius:7px;box-shadow:none;
+ background:transparent;border:1px solid transparent;border-radius:12px;box-shadow:none;
 }
 .painter .tool-case .paint-size[aria-pressed=true],.painter .mode.paint-tool[aria-pressed=true]{
- background:#fff0bf;border-color:#b88745;box-shadow:inset 0 0 0 1px #fff7e4,0 1px 2px #78472044;
+ background:#fff0c6d9;border-color:#f9e2b2a8;border-radius:13px;box-shadow:inset 0 0 0 1px #fff7e4aa,0 1px 2px #78472044;
 }
 .painter .painted-palette .paint-pans{
+ --physical-case:url(./assets/ui/gris-watercolor-case.webp);
  padding:3px 6px;gap:2px;align-content:center;
 }
 .painter .painted-palette .paint-pans::before{
- border-width:8px;border-image-width:8px;
+ inset:-2px -2px -2px;
 }
 .painter .painted-palette .paint-pan{z-index:0}
 /* Gri is the original golden teddy bear with a green beret, not a fruit.
