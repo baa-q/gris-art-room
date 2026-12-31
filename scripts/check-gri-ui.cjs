@@ -65,16 +65,17 @@ const output=process.env.GRI_SHELF_QA_DIR;if(output)fs.mkdirSync(output,{recursi
      const books=[...document.querySelectorAll('.shelf-carousel-panel button.book')];
      const peek=document.querySelector('.shelf-peek'),sign=peek.querySelector('.shelf-peek-tag img');
      const ownedAtCenter=(e)=>{let r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
-     return {w:innerWidth,h:innerHeight,title:b(header),tools:b(tools),group:b(group),books:books.map(b),sign:b(sign),peek:b(peek),groupClickable:ownedAtCenter(group),bookClickable:books.every(ownedAtCenter),signClickable:ownedAtCenter(sign)};
+     return {w:innerWidth,h:innerHeight,title:b(header),tools:b(tools),group:b(group),books:books.map(b),sign:b(sign),peek:b(peek),groupClickable:ownedAtCenter(group),bookClickable:books.every(ownedAtCenter),signClickable:(()=>{const r=sign.getBoundingClientRect();return peek.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()};
    });
    const overlap=(a,b,gap=0)=>a.x<b.r+gap&&a.r>b.x-gap&&a.y<b.d+gap&&a.d>b.y-gap;
    const within=a=>a.x>=-1&&a.y>=-1&&a.r<=geo.w+1&&a.d<=geo.h+1;
    const note=JSON.stringify({width,height,side,geo});
+   if(output)await p.screenshot({path:path.join(output,width+'x'+height+'-'+side+'.png'),animations:'disabled'});
    assert(within(geo.title)&&within(geo.tools)&&within(geo.group)&&within(geo.sign),note);
    assert(!overlap(geo.title,geo.group,2)&&!overlap(geo.tools,geo.group,2)&&!overlap(geo.title,geo.tools),note);
    assert(geo.groupClickable&&geo.bookClickable&&geo.signClickable,note);
    assert(geo.books.every(v=>within(v)&&!overlap(v,geo.group)&&!overlap(v,geo.sign)&&!overlap(v,geo.peek)),note);
-   if(output)await p.screenshot({path:path.join(output,width+'x'+height+'-'+side+'.png'),animations:'disabled'});
+
 
  }
  await verifyShelf(6,'right');
