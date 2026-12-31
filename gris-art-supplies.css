@@ -76,3 +76,19 @@
  .painter .tool-case{padding:1px 4px}
  .painter .painted-palette .paint-pans{padding:1px 4px}
 }
+/* Keep the painted lip and brass hardware visible; pans sit down inside the box,
+   not across its rim. Extra breathing room is bounded on short displays. */
+.painter .painted-palette .paint-pans{
+ padding:clamp(5px,.8dvh,8px) 9px;
+}
+.painter .painted-palette .paint-pans::before{inset:-1px -2px}
+@media(orientation:landscape) and (max-height:380px){
+ .painter .painted-palette .paint-pans{padding:5px 7px}
+ .painter .painted-palette .paint-pan{max-width:24px}
+ .painter .custom-saved-list .paint-pan{max-width:none}
+}
+@media(orientation:portrait) and (max-height:600px){
+ .painter .painted-palette .paint-pans{padding:5px 7px}
+ .painter .painted-palette .paint-pan{max-width:31px}
+ .painter .custom-saved-list .paint-pan{max-width:none}
+}
