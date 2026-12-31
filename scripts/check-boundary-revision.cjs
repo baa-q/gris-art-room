@@ -40,12 +40,58 @@ if(capture)fs.mkdirSync(capture,{recursive:true});
   await p.getByRole("button",{name:"그림 저장",exact:true}).click();await p.getByRole("button",{name:"내 그림책에 저장",exact:true}).click();await p.locator("dialog").waitFor({state:"hidden"});
   const works=await p.evaluate(()=>new Promise((res,rej)=>{const q=indexedDB.open("saek7nol2",1);q.onsuccess=()=>{const d=q.result;const r=d.transaction("works").objectStore("works").getAll();r.onsuccess=()=>{d.close();res(r.result)};r.onerror=()=>rej(r.error)};q.onerror=()=>rej(q.error)}));
   assert.equal(works.length,1);assert.equal(works[0].boundaryRevision,1);assert.deepEqual(works[0].ops.map(o=>o.region),[87,86,88]);assert(works[0].ops.every(o=>o.boundaryRevision===1));
+  // Gallery and PNG export must use the same revised ink and native crop.
+  await p.getByRole("button",{name:"뒤로"}).click();
+  await p.getByRole("button",{name:"뒤로"}).click();
+  await p.getByRole("button",{name:"내 그림책 열기"}).click();
+  await p.getByRole("button",{name:"수달이 지키는 연못의 아기 오리",exact:true}).click();
+  await p.getByRole("button",{name:"기기에 저장",exact:true}).waitFor();
+  await p.waitForFunction(()=>document.querySelector('[data-action=export]')?.disabled===false);
+  const exportPreview=await p.locator(".work-art canvas").evaluate(c=>({w:c.width,h:c.height,url:c.toDataURL()}));
+  const download=p.waitForEvent("download");
+  await p.getByRole("button",{name:"기기에 저장",exact:true}).click();
+  const exported=await download;const png=fs.readFileSync(await exported.path());
+  assert.equal(png.readUInt32BE(16),640);assert.equal(png.readUInt32BE(20),640);
+  assert.equal(exportPreview.w,640);assert.equal(exportPreview.h,640);
   // Existing works/drafts retain their original map and 640 coordinates (including previously painted margin).
   await storeLegacy();await p.reload({waitUntil:"domcontentloaded"});await enter();
   assert.equal(await p.locator(".board").getAttribute("data-boundary-crop"),null);
   for(const xy of [[284,509],[121,255],[509,252],[20,20]])assert.deepEqual(await at(...xy),[17,34,51,255]);
   if(capture)await p.screenshot({path:path.join(capture,dims.join("x")+"-legacy.png")});
   assert.deepEqual(errors,[]);await p.close();console.log(dims.join("x"),"new native view separated, old saved region/pixels retained");
+ }
+ // New map bundles are genuinely loaded for non-pilot drawings, including a manual
+ // visible contour repair, an uncropped map-only repair, and square native crop.
+ const audits=require("../assets/revised/audit.json");
+ const samples=[
+  ["space-1","우주 탐험","쉬움","달에 내린 로켓",false],
+  ["european-folktales-m02","유럽 옛이야기","보통","나무집 앞의 늑대",true],
+  ["aesop-fables-m10","이솝우화","보통","물병에 넣는 첫 돌",true],
+  ["travel-h07","세계 문화 여행","어려움","이집트 · 기자의 피라미드",true]
+ ];
+ for(const [id,book,level,title,next] of samples){
+  const a=audits.find(x=>x.id===id),pair=a.manualReview?a.checks.at(-1):a.checks.sort((x,y)=>Math.min(...y.areas)-Math.min(...x.areas))[0];
+  const p=await b.newPage({viewport:{width:768,height:1024},reducedMotion:"reduce"});let errors=[];p.on("pageerror",e=>errors.push(e.message));
+  await p.goto(base,{waitUntil:"domcontentloaded"});await p.getByRole("button",{name:"책 고르기"}).click();
+  if(next){await p.getByRole("button",{name:/오른쪽 책장/}).click();await p.locator(".shelf-carousel:not(.shelf-in-motion)").waitFor();}
+  await p.getByRole("button",{name:book,exact:true}).click();
+  await p.locator(".reader:not(.is-book-arriving)").waitFor();
+  await p.getByRole("button",{name:level,exact:true}).click();
+  await p.waitForTimeout(350);
+  const target=p.getByRole("button",{name:title,exact:true});
+  for(let i=0;i<15&&!(await target.isVisible());i++){await p.getByRole("button",{name:"다음 장"}).click();await p.waitForTimeout(130);}
+  await target.click();await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+  const canvas=p.locator(".board canvas"),at=(x,y)=>canvas.evaluate((c,[a,b])=>[...c.getContext("2d").getImageData(a,b,1,1).data],[x,y]);
+  const hit=async([x,y])=>{const r=await canvas.boundingBox();await p.mouse.click(r.x+(x+.5)*r.width/640,r.y+(y+.5)*r.height/640);};
+  if(a.patchPixels>0)await p.locator(".board img").evaluate(img=>img.decode());
+  await p.getByRole("button",{name:"파랑",exact:true}).click();await hit(pair.points[0]);
+  assert.deepEqual(await at(...pair.points[0]),[71,143,197,255],id);
+  assert.deepEqual(await at(...pair.points[1]),[0,0,0,0],id+" leaked fill");
+  await p.getByRole("button",{name:"초록",exact:true}).click();await hit(pair.points[1]);
+  assert.deepEqual(await at(...pair.points[1]),[64,141,100,255],id);
+  assert.deepEqual(await at(...pair.points[0]),[71,143,197,255],id);
+  if(capture)await p.screenshot({path:path.join(capture,id+".png")});
+  assert.deepEqual(errors,[]);await p.close();console.log(id,"independent visible revision map regions");
  }
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});

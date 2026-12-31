@@ -12,6 +12,7 @@ jobs:
           node-version: 22
       - run: node scripts/check-book-release.mjs --self-test .
       - run: node scripts/check-paint-strokes.mjs
+      - run: node scripts/check-art-boundaries.mjs .
   ui:
     runs-on: ubuntu-latest
     steps:
