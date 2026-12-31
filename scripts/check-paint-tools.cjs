@@ -153,13 +153,13 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
  }
 
  // Targeted evidence for the actual review, without changing the app or touching real artwork.
- const enterReview=async p=>{
+ const enterReview=async (p,title="우산 쓴 오리")=>{
   await p.goto(base,{waitUntil:"domcontentloaded"});
   await p.getByRole("button",{name:"책 고르기",exact:true}).click();
   await p.getByRole("button",{name:"동물 마을",exact:true}).click();
-  await p.getByRole("button",{name:"토끼의 당근밭",exact:true}).waitFor({state:"visible"});
+  await p.getByRole("button",{name:title,exact:true}).waitFor({state:"visible"});
   await p.waitForTimeout(350);
-  await p.getByRole("button",{name:"토끼의 당근밭",exact:true}).click();
+  await p.getByRole("button",{name:title,exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
  };
  for(const [width,height] of [[844,390],[320,568],[1363,936],[1920,959]]){
@@ -201,7 +201,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
     return original.call(this,names,mode,...rest);
    };
   });
-  await enterReview(p);
+  await enterReview(p,"토끼의 당근밭");
   const board=p.locator(".board canvas"),px=()=>board.evaluate(c=>c.toDataURL());
   const original=await px(),bb=await board.boundingBox();
   await p.mouse.click(bb.x+bb.width*.48,bb.y+bb.height*.43);
@@ -209,7 +209,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   await p.waitForTimeout(180);
   const changed=await px();assert.notEqual(changed,original,"QA click did not color");
   const toast=await p.locator("#toast").innerText();
-  await p.reload({waitUntil:"domcontentloaded"});await enterReview(p);
+  await p.reload({waitUntil:"domcontentloaded"});await enterReview(p,"토끼의 당근밭");
   const durable=(await px())===changed;
   console.log("AUTOSAVE_FAULT",JSON.stringify({scenario,toast,durable}));
   if(dir)await p.screenshot({path:path.join(dir,"autosave-"+scenario+".png")});
