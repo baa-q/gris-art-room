@@ -151,5 +151,74 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn.png"),animations:"disabled"});
   await p.close();
  }
+
+ // Targeted evidence for the actual review, without changing the app or touching real artwork.
+ const enterReview=async p=>{
+  await p.goto(base,{waitUntil:"domcontentloaded"});
+  await p.getByRole("button",{name:"책 고르기",exact:true}).click();
+  await p.getByRole("button",{name:"동물 마을",exact:true}).click();
+  await p.getByRole("button",{name:"토끼의 당근밭",exact:true}).waitFor({state:"visible"});
+  await p.waitForTimeout(350);
+  await p.getByRole("button",{name:"토끼의 당근밭",exact:true}).click();
+  await p.waitForFunction(()=>document.querySelector('[data-action="save"]')?.disabled===false);
+ };
+ for(const [width,height] of [[844,390],[320,568],[1363,936],[1920,959]]){
+  const p=await b.newPage({viewport:{width,height}});
+  await p.addInitScript(()=>localStorage.setItem("saek7-custom-colors-v1",JSON.stringify(["#0ababc","#b1a2f0","#f4a511","#79bd4a"])));
+  await enterReview(p);
+  await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".custom-paint-row img")].map(x=>x.decode())));
+  const geometry=()=>p.evaluate(()=>{
+   const list=document.querySelector(".custom-saved-list"),swatch=list.querySelector("button:nth-child(4)"),basket=document.querySelector(".custom-trash"),basketImg=basket.querySelector("img");
+   const r=e=>{const x=e.getBoundingClientRect();return {l:x.left,t:x.top,r:x.right,b:x.bottom,w:x.width,h:x.height}};
+   const s=r(swatch),l=r(list),t=r(basket),ti=r(basketImg);
+   const overlap=(a,b)=>a.l<b.r-.5&&a.r>b.l+.5&&a.t<b.b-.5&&a.b>b.t+.5;
+   const visible=Math.max(0,Math.min(s.r,l.r)-Math.max(s.l,l.l));
+   const center=document.elementFromPoint((s.l+s.r)/2,(s.t+s.b)/2);
+   return {s,l,t,ti,visible,scroll:list.scrollLeft,maxScroll:list.scrollWidth-list.clientWidth,hit:center?.closest("button")===swatch,rawBasketOverlap:overlap(s,ti),listBasketOverlap:overlap(l,ti)};
+  });
+  const before=await geometry();
+  if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-four-colors-before.png")});
+  // Scroll the actual list rather than moving the basket; then hit-test and select the revealed color.
+  await p.locator(".custom-saved-list button").last().scrollIntoViewIfNeeded();
+  const after=await geometry();
+  if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-four-colors-after.png")});
+  console.log("FOUR_COLORS",JSON.stringify({width,height,before,after}));
+  assert(!before.listBasketOverlap&&!after.listBasketOverlap,"basket intrudes into scroll area");
+  assert(after.visible>=after.s.w-1&&after.hit&&!after.rawBasketOverlap,"4th color inaccessible after scroll");
+  await p.locator(".custom-saved-list button").last().click();
+  assert.equal(await p.locator(".custom-saved-list button").last().getAttribute("aria-pressed"),"true");
+  await p.close();
+ }
+ for(const scenario of ["normal","open-unavailable","write-failed"]){
+  const p=await b.newPage({viewport:{width:844,height:390}});
+  if(scenario==="open-unavailable")await p.addInitScript(()=>{
+   IDBFactory.prototype.open=function(){throw new DOMException("QA simulated inaccessible storage","SecurityError")};
+  });
+  if(scenario==="write-failed")await p.addInitScript(()=>{
+   const original=IDBDatabase.prototype.transaction;
+   IDBDatabase.prototype.transaction=function(names,mode,...rest){
+    if(mode==="readwrite"&&(names==="drafts"||Array.isArray(names)&&names.includes("drafts")))throw new DOMException("QA simulated failed write","QuotaExceededError");
+    return original.call(this,names,mode,...rest);
+   };
+  });
+  await enterReview(p);
+  const board=p.locator(".board canvas"),px=()=>board.evaluate(c=>c.toDataURL());
+  const original=await px(),bb=await board.boundingBox();
+  await p.mouse.click(bb.x+bb.width*.48,bb.y+bb.height*.43);
+  await p.waitForFunction(()=>!document.querySelector('[data-action="undo"]').disabled);
+  await p.waitForTimeout(180);
+  const changed=await px();assert.notEqual(changed,original,"QA click did not color");
+  const toast=await p.locator("#toast").innerText();
+  await p.reload({waitUntil:"domcontentloaded"});await enterReview(p);
+  const durable=(await px())===changed;
+  console.log("AUTOSAVE_FAULT",JSON.stringify({scenario,toast,durable}));
+  if(dir)await p.screenshot({path:path.join(dir,"autosave-"+scenario+".png")});
+  assert.equal(durable,scenario==="normal");
+  if(scenario==="write-failed")assert(toast.includes("자동 저장하지 못했어요"));
+  // Known weakness is intentionally recorded, not repaired by this evidence-only candidate.
+  if(scenario==="open-unavailable")assert(!toast.includes("자동 저장하지 못했어요"));
+  await p.close();
+ }
+
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});
