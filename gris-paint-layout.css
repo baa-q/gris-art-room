@@ -131,3 +131,8 @@
   left:max(6px,env(safe-area-inset-left),calc((100vw - 1600px)/2 + 6px));
  }
 }
+@media (orientation:portrait){
+ /* On a broad portrait screen use the space the title needs without stretching
+    the illustrated strip all the way across the room. */
+ .painter .header:has(.gri-tools) h1{justify-self:center;width:min(100%,350px)}
+}

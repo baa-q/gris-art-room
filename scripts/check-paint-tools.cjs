@@ -139,6 +139,7 @@ const base=process.argv[2]||"http://127.0.0.1:8814/";
    const h=document.querySelector(".painter h1"),r=h.getBoundingClientRect(),s=getComputedStyle(h),board=document.querySelector(".board").getBoundingClientRect();
    return {name:h.textContent,width:r.width,lines:Math.round((r.height-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom))/parseFloat(s.lineHeight)),board:board.width};
   });
+  await p.evaluate(async()=>Promise.all([...document.querySelectorAll(".paint-tool img,.paint-size img,.custom-paint-row img")].filter(x=>x.getClientRects().length).map(x=>x.decode())));
   console.log("SATURN",JSON.stringify({width,height,...result}));
   assert.equal(result.name,"고리가 예쁜 토성");assert.equal(result.lines,1,JSON.stringify(result));
   if(dir)await p.screenshot({path:path.join(dir,width+"x"+height+"-saturn.png"),animations:"disabled"});
