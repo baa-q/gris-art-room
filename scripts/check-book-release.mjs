@@ -73,7 +73,7 @@ function validateMeta(b){
   if(b.review?.[k]!==true)fail(b.id+': '+k+' 검수를 마쳐야 합니다');
  if(!(/^[a-f0-9]{64}$/).test(b.review.previewSha256||''))fail(b.id+': 비교 시안 파일의 해시가 필요합니다');
  const pages=b.pages;
- if(!pages||Object.keys(pages).length!==3||LEVELS.some(l=>!Array.isArray(pages[l])||pages[l].length!==10))fail(b.id+': 쉬움·중간·어려움 각 10장이 필요합니다');
+ if(!pages||Object.keys(pages).length!==3||LEVELS.some(l=>!Array.isArray(pages[l]))||LEVELS.reduce((sum,l)=>sum+pages[l].length,0)!==30)fail(b.id+': 전체 30장이 필요합니다 (난이도별 수량은 자유)');
  if(b.cover!=='assets/ui/gris-cover-'+b.id+'.png')fail(b.id+': 가로·세로가 공유하는 표지 경로를 사용하세요');
  return pages;
 }
@@ -115,7 +115,8 @@ if(process.argv.includes('--self-test')){
  assert.doesNotThrow(()=>validateMeta(valid));
  assert.throws(()=>validateMeta({...valid,state:'draft'}),/승인 전/);
  assert.throws(()=>validateMeta({...valid,review:{...valid.review,watercolorComparedWithExisting:false}}),/watercolor/);
- assert.throws(()=>validateMeta({...valid,pages:{...valid.pages,easy:[]}}),/10장/);
+ assert.throws(()=>validateMeta({...valid,pages:{...valid.pages,easy:[]}}),/30장/);
+ assert.doesNotThrow(()=>validateMeta({...valid,pages:{easy:[],medium:[],hard:LEVELS.flatMap(l=>valid.pages[l])}}));
  const cfg=process.argv[process.argv.indexOf('--self-test')+1];
  if(cfg)verify(resolve(cfg));
 }else verify(resolve(process.argv[2]||process.cwd()));
