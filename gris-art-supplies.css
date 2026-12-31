@@ -46,9 +46,14 @@
 .painter .tool-case .mode.paint-tool[aria-pressed=true]::before,
 .painter .tool-case .paint-size[aria-pressed=true]::before{
  content:"";position:absolute;z-index:-1;pointer-events:none;
- top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1;max-width:100%;
- border-radius:22%;background:#ffe8b5da;border:2px solid #fff7da;
- box-shadow:0 1px 2px #80512c52,inset 0 0 4px #fff3d2;
+ box-sizing:border-box;top:5%;left:50%;transform:translateX(-50%);height:90%;width:86%;max-width:100%;
+ border:0;border-radius:50%;box-shadow:none;
+ background:radial-gradient(ellipse at center,#fff5b9ed 0%,#ffe18cca 31%,#f3bd5a6c 52%,transparent 76%);
+}
+.painter .tool-case .mode.paint-tool[aria-pressed=true] img,
+.painter .tool-case .paint-size[aria-pressed=true] img{
+ filter:drop-shadow(0 1px 1px #70431f45) drop-shadow(0 0 2px #ffd45b) drop-shadow(0 0 4px #fff1b9);
+ transform:scale(1.035);
 }
 .painter .painted-palette{align-content:start;padding:2px;gap:3px}
 .painter .painted-palette .paint-pans {
@@ -71,8 +76,8 @@
  max-width:100%;max-height:none;min-width:0;min-height:0;aspect-ratio:1;
 }
 .painter .painted-palette .paint-pan[aria-pressed=true]{
- outline:2px solid #a47b3a;outline-offset:0;border-radius:19%;
- box-shadow:0 0 0 1px #fff3be,0 0 5px #ffc85b9c;
+ outline:2px solid #d9a33e;outline-offset:0;border-radius:19%;
+ box-shadow:0 0 0 1px #fff3be,0 0 5px #ffc85bc9;
 }
 .painter .custom-paint-row{width:min(100%,var(--kit-width));}
 @media(orientation:portrait){
