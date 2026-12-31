@@ -1453,6 +1453,18 @@ const asset=p=>globalThis.__SAEK_ASSETS?.[p]||p;
 const $=(q,el=document)=>el.querySelector(q);
 const app=$("#app"), dialog=$("#modal"), toast=$("#toast");
 const N=640, PAPER="#fffaf0";
+// Native-pixel crop windows, on explicitly reviewed pages only. The original ink
+// and old map remain unchanged; all stored coordinates remain 640-based.
+const BOUNDARY_REVISIONS=Object.freeze({"animals-r20":{x:78,y:79,w:484,h:481,version:1}});
+function useBoundaryRevision(id,ops){return !!BOUNDARY_REVISIONS[id]&&(!ops.length||ops.every(op=>op.boundaryRevision===1));}
+function nativeCropBox(id){const b=BOUNDARY_REVISIONS[id];if(!b)return null;const side=Math.max(b.w,b.h);return {x:Math.floor(b.x-(side-b.w)/2),y:Math.floor(b.y-(side-b.h)/2),side};}
+function applyNativeCrop(board,id){
+ const b=nativeCropBox(id);if(!board||!b)return;
+ board.dataset.boundaryCrop="true";
+ for(const el of board.querySelectorAll("canvas,img")){
+  Object.assign(el.style,{inset:"auto",width:(N/b.side*100)+"%",height:(N/b.side*100)+"%",left:(-b.x/b.side*100)+"%",top:(-b.y/b.side*100)+"%",maxWidth:"none",maxHeight:"none"});
+ }
+}
 const LEVELS=[["easy","쉬움"],["medium","보통"],["hard","어려움"]];
 // Newly drawn pages may be listed only after the owner approves the actual rendered proof.
 const APPROVED_ADDITIONS = Object.freeze([]);
@@ -2064,14 +2076,15 @@ function scene(id){
   loadImage(asset("assets/art/"+id+"-ink.png")),
   loadImage(asset("assets/art/"+id+"-map.png")),
   historicalMasks.has(id)?loadImage(asset("assets/legacy/"+id+"-map.png")):null,
-  id==="animals-2"?loadImage(asset("assets/legacy/animals-2-ink.png")):null
- ]).then(([ink,map,previous,legacyInk])=>({ink,legacyInk,...regionMasks(map),legacy:previous?regionMasks(previous).bounds:null
+  id==="animals-2"?loadImage(asset("assets/legacy/animals-2-ink.png")):null,
+  BOUNDARY_REVISIONS[id]?loadImage("assets/revised/"+id+"-map.png").catch(()=>null):null
+ ]).then(([ink,map,previous,legacyInk,revisedMap])=>({id,ink,legacyInk,...regionMasks(map),legacy:previous?regionMasks(previous).bounds:null,revised:revisedMap?regionMasks(revisedMap):null
  })).catch(e=>{if(sceneCache.get(id)===promise)sceneCache.delete(id);throw e;});
  return evictLRU(sceneCache,id,promise,8);
 }
 const tint=canvas(), tc=tint.getContext("2d");
 function fillOp(ctx,s,op){
- const b=(op.legacy?s.legacy:s.bounds)?.get(op.region);if(!b)return;
+ const b=(op.legacy?s.legacy:op.boundaryRevision===1?s.revised?.bounds:s.bounds)?.get(op.region);if(!b)return;
  const {width:w,height:h}=b.mask;
  if(tint.width!==w)tint.width=w;if(tint.height!==h)tint.height=h;
  tc.globalCompositeOperation="source-over";tc.clearRect(0,0,w,h);tc.drawImage(b.mask,0,0);
@@ -2128,7 +2141,8 @@ function showPaint(p,serial){
  syncTools();
  Promise.all([scene(p.id),paintingDraft(p.id)]).then(([s,ops])=>{
   if(serial!==visit||editor!==e)return;
-  e.scene=s;e.ops=ops.slice();
+  if(ops.some(op=>op.boundaryRevision===1)&&!s.revised){tell("이 그림의 색칠 데이터를 불러오지 못했어요. 뒤로 갔다가 다시 열어 주세요.");return;}
+  e.scene=s;e.ops=ops.slice();e.boundaryRevision=useBoundaryRevision(p.id,ops)&&s.revised?1:0;if(e.boundaryRevision)applyNativeCrop(el.parentElement,p.id);
   renderOps(e.ctx,e.scene,e.ops);syncTools();
  }).catch(()=>tell("그림을 불러오지 못했어요. 뒤로 갔다가 다시 열어 주세요."));
  for(const [event,fn] of [["pointerdown",pointerDown],["pointermove",pointerMove],["pointerup",pointerUp],["pointercancel",cancelStroke],["lostpointercapture",cancelStroke]])el.addEventListener(event,fn);
@@ -2159,15 +2173,15 @@ function pointerDown(ev){
  const e=editor;if(!e?.scene||e.pointer!==null||ev.button!==0||ev.isPrimary===false)return;
  const pt=coord(e.el,ev);
  if(e.mode==="fill"){
-  const id=e.scene.ids[pt[1]*N+pt[0]];
+  const id=(e.boundaryRevision?e.scene.revised.ids:e.scene.ids)[pt[1]*N+pt[0]];
   if(!id)return;
-  const op={type:"fill",region:id,color:e.color};
+  const op={type:"fill",region:id,color:e.color,...(e.boundaryRevision?{boundaryRevision:1}:{})};
   if(ev.pointerType==="touch"){e.pendingFill={id:ev.pointerId,op};return;}
   fillOp(e.ctx,e.scene,op);commit(op);return;
  }
  e.pointer=ev.pointerId;e.el.setPointerCapture(ev.pointerId);
  e.strokeState={};const sample=strokeSample(pt,ev.timeStamp,ev.pressure,ev.pointerType,e.mode,e.size,e.strokeState);
- e.stroke={type:"brush",tool:e.mode,color:e.color,size:e.size,points:[sample]};paintSegment(e.ctx,e.stroke,sample,sample);
+ e.stroke={type:"brush",tool:e.mode,color:e.color,size:e.size,points:[sample],...(e.boundaryRevision?{boundaryRevision:1}:{})};paintSegment(e.ctx,e.stroke,sample,sample);
 }
 function pointerMove(ev){
  const e=editor;if(!e?.stroke||ev.pointerId!==e.pointer)return;
@@ -2195,9 +2209,14 @@ function stepHistory(undo){
  if(undo&&e.ops.length)e.redo.push(e.ops.pop());else if(!undo&&e.redo.length)e.ops.push(e.redo.pop());else return;
  renderOps(e.ctx,e.scene,e.ops);persist(e);syncTools();
 }
-function art(s,ops,side=N,previousInk=false){
+function art(s,ops,side=N,previousInk=false,crop=false){
  const p=canvas(),ctx=p.getContext("2d");renderOps(ctx,s,ops);
- const result=canvas(side,side),r=result.getContext("2d");r.fillStyle=PAPER;r.fillRect(0,0,side,side);r.drawImage(p,0,0,side,side);r.drawImage(previousInk&&s.legacyInk?s.legacyInk:s.ink,0,0,side,side);return result;
+ const result=canvas(side,side),r=result.getContext("2d");r.fillStyle=PAPER;r.fillRect(0,0,side,side);
+ const b=!previousInk&&(crop||ops.some(op=>op.boundaryRevision===1))?nativeCropBox(s.id):null;
+ const im=previousInk&&s.legacyInk?s.legacyInk:s.ink;
+ if(b){r.drawImage(p,b.x,b.y,b.side,b.side,0,0,side,side);r.drawImage(im,b.x,b.y,b.side,b.side,0,0,side,side);}
+ else{r.drawImage(p,0,0,side,side);r.drawImage(im,0,0,side,side);}
+ return result;
 }
 function openCaption(head,initial,preview,allowBlank,ok){
  resetDialog();dialog.innerHTML='<div class="caption-sheet"><div class="caption-heading"><h2 id="modal-title" tabindex="-1" autofocus>'+head+'</h2><button class="sheet-x" type="button" data-action="modal-cancel" aria-label="저장 창 닫기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div><div class="sheet-grid"><div class="sheet-art"><div class="sheet-image"></div><p class="art-caption" hidden></p></div><div><label class="caption-label" for="caption">그림 아래에 쓸 한마디'+(allowBlank?' <small>(선택)</small>':'')+'</label><input id="caption" maxlength="42" autocomplete="off" placeholder="글씨를 써 볼까요?"><div class="dialog-actions"><button class="sheet-cancel" type="button" data-action="modal-cancel">닫기</button><button class="sheet-save'+(allowBlank?" sheet-save-gallery":"")+'" type="button" data-action="modal-ok">'+(allowBlank?'내 그림책에 저장':'변경 저장')+'</button></div></div></div></div>';
@@ -2214,9 +2233,9 @@ function openCaption(head,initial,preview,allowBlank,ok){
 }
 function openSave(){
  const e=editor;if(!e?.scene||e.stroke)return;const ops=e.ops.slice();
- openCaption("그림 저장","",art(e.scene,ops,300),true,async caption=>{
+ openCaption("그림 저장","",art(e.scene,ops,300,false,!!e.boundaryRevision),true,async caption=>{
   const id=globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
-  await io("works","put",{id,page:e.p.id,ops,caption,created:Date.now(),format:2});
+  await io("works","put",{id,page:e.p.id,ops,caption,created:Date.now(),format:2,...(e.boundaryRevision?{boundaryRevision:1}:{})});
   tell(db?"내 그림책에 담았어요!":"이번에 연 동안 내 그림책에 담았어요!");
  });
 }
@@ -2237,7 +2256,7 @@ function showGallery(serial){
    grid.append(el);
    const cache=thumbs.get(w.id);
    if(cache)img.src=cache;
-   else scene(w.page).then(s=>{if(serial!==visit)return;const data=art(s,readOps(w.page,w),200,previousWork(w.page,w)).toDataURL("image/jpeg",.82);thumbs.set(w.id,data);img.src=data;}).catch(()=>{});
+   else scene(w.page).then(s=>{if(serial!==visit)return;const data=art(s,readOps(w.page,w),200,previousWork(w.page,w),w.boundaryRevision===1).toDataURL("image/jpeg",.82);thumbs.set(w.id,data);img.src=data;}).catch(()=>{});
   }
  }).catch(()=>tell("내 그림책을 열지 못했어요."));
 }
@@ -2247,12 +2266,12 @@ function showWork(id,serial){
  io("works","get",id).then(async w=>{
   if(serial!==visit)return;if(!w||!PAGES.has(w.page)){go("gallery",null,false);return;}
   const s=await scene(w.page);if(serial!==visit)return;shownWork={w,s};
-  $(".work-art").append(art(s,readOps(w.page,w),N,previousWork(w.page,w)));const c=$(".drawing-view .art-caption");c.textContent=w.caption;c.hidden=!w.caption;
+  $(".work-art").append(art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1));const c=$(".drawing-view .art-caption");c.textContent=w.caption;c.hidden=!w.caption;
   for(const a of ["edit-text","export","delete"])$('[data-action="'+a+'"]').disabled=false;
  }).catch(()=>tell("그림을 열지 못했어요."));
 }
 function editCaption(){if(!shownWork)return;const {w,s}=shownWork;
- openCaption("글씨 수정",w.caption,art(s,readOps(w.page,w),300,previousWork(w.page,w)),false,async caption=>{
+ openCaption("글씨 수정",w.caption,art(s,readOps(w.page,w),300,previousWork(w.page,w),w.boundaryRevision===1),false,async caption=>{
   await io("works","put",{...w,caption});go("work",w.id,false);tell("글씨를 바꿨어요.");
  });
 }
@@ -2265,7 +2284,7 @@ let exporting=false;
 async function exportArt(){
  if(!shownWork||exporting)return;const {w,s}=shownWork;exporting=true;
  try{
-  const im=art(s,readOps(w.page,w),N,previousWork(w.page,w)),h=w.caption?88:0,out=canvas(N,N+h),ctx=out.getContext("2d");ctx.fillStyle=PAPER;ctx.fillRect(0,0,N,N+h);ctx.drawImage(im,0,0);
+  const im=art(s,readOps(w.page,w),N,previousWork(w.page,w),w.boundaryRevision===1),h=w.caption?88:0,out=canvas(N,N+h),ctx=out.getContext("2d");ctx.fillStyle=PAPER;ctx.fillRect(0,0,N,N+h);ctx.drawImage(im,0,0);
   if(w.caption){
    await document.fonts?.load("40px Gamja",w.caption).catch(()=>{});
    let size=41;ctx.font=size+"px Gamja, sans-serif";while(ctx.measureText(w.caption).width>588&&size>15){size--;ctx.font=size+"px Gamja, sans-serif";}
