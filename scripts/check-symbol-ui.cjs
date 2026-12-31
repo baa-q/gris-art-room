@@ -10,7 +10,7 @@ async function enter(p,a){
  const book=p.getByRole('button',{name:books[a.theme],exact:true});
  if(!(await book.isVisible())){await p.getByRole('button',{name:/오른쪽 책장/}).click();await p.locator('.shelf-carousel:not(.shelf-in-motion)').waitFor();}
  await book.click();await p.locator('.reader:not(.is-book-arriving)').waitFor();const target=await selectDrawing(p,a.id);
- await target.locator('img').evaluate(img=>img.decode());await target.click();await p.locator('.board[data-paint-state=ready]').waitFor();
+ await target.locator('.leaf-ink').evaluate(img=>img.decode());await target.click();await p.locator('.board[data-paint-state=ready]').waitFor();
  assert.equal(await p.locator('.board').getAttribute('data-ink-resolution'),'1280');
  assert.equal(await p.locator('.board img').evaluate(i=>i.naturalWidth),1280);
 }
