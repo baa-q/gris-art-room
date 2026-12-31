@@ -1,46 +1,114 @@
-/* The whole hand-painted object is the background, rather than a CSS panel.
-   Separate one- and two-compartment artwork retains its sculpted edges. */
-.tool-case,.painter .paint-pans{
- position:relative;isolation:isolate;
-}
-.tool-case::before,.painter .paint-pans::before{
- content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
- border:0;background:var(--physical-case) center / 100% 100% no-repeat;
- filter:drop-shadow(0 1px 1px #79502e26);
-}
-.painter .tool-case{
- --physical-case:url(./assets/ui/gris-tool-case-single.webp);
+/* One watercolor wooden set; each physical box has its own native photograph-free
+   illustration. Geometry follows the illustration, never the other way around. */
+.painter .tool-case {
  grid-area:modes;display:grid;grid-template-columns:minmax(0,1fr);
- align-content:start;justify-self:center;width:min(100%,480px);min-width:0;
- gap:0;padding:3px 6px;
+ align-content:start;align-self:start;justify-self:center;min-width:0;
+ width:min(100%,clamp(138px,21dvh,238px));padding:0;gap:3px;
 }
-.painter .tool-case:has(.brush-controls:not([hidden])){--physical-case:url(./assets/ui/gris-tool-case-double.webp)}
-.painter .tool-case .modes{
- grid-area:auto;width:100%;min-width:0;padding:0;gap:3px;
+.painter .tool-case .modes,.painter .tool-case .brush-controls {
+ position:relative;isolation:isolate;grid-area:auto;width:100%;min-width:0;
+ margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+ aspect-ratio:1080 / 287;grid-template-rows:minmax(0,1fr);
+ padding:clamp(4px,.65dvh,7px) clamp(5px,.8dvh,9px);
+ gap:clamp(2px,.5dvh,5px);
 }
-.painter .tool-case .brush-controls{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
- width:100%;min-width:0;gap:3px;margin:1px 0 0;padding:2px 1px 0;
- border:0;border-radius:0;
- background:transparent;box-shadow:none;
+.painter .tool-case .modes {
+ --tray-art:url(./assets/ui/gris-wood-tools-four.webp);
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.painter .tool-case .brush-controls {
+ --tray-art:url(./assets/ui/gris-wood-tools-three.webp);
+ width:88%;aspect-ratio:1080 / 288;justify-self:center;
+ grid-template-columns:repeat(3,minmax(0,1fr));
 }
 .painter .tool-case .brush-controls[hidden]{display:none!important}
-.painter .tool-case .paint-size{
- background:transparent;border:1px solid transparent;border-radius:12px;box-shadow:none;
+.painter .tool-case .modes::before,.painter .tool-case .brush-controls::before,
+.painter .painted-palette .paint-pans::before {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:var(--tray-art) center/contain no-repeat;
+ filter:drop-shadow(0 1px 1px #79502e26);
 }
-.painter .tool-case .paint-size[aria-pressed=true],.painter .mode.paint-tool[aria-pressed=true]{
- background:#fff0c6d9;border-color:#f9e2b2a8;border-radius:13px;box-shadow:inset 0 0 0 1px #fff7e4aa,0 1px 2px #78472044;
+.painter .tool-case .mode.paint-tool,.painter .tool-case .paint-size{
+ border:0;border-image:none;background:none;border-radius:0;box-shadow:none;
+ margin:0;padding:2px;height:100%;min-height:0;width:100%;min-width:0;
 }
-.painter .painted-palette .paint-pans{
- --physical-case:url(./assets/ui/gris-watercolor-case.webp);
- padding:3px 6px;gap:2px;align-content:center;
+.painter .tool-case .mode.paint-tool[aria-pressed=true],
+.painter .tool-case .paint-size[aria-pressed=true]{
+ border:0;border-image:none;border-radius:0;box-shadow:none;
+ background:radial-gradient(ellipse at center,#fff5b9f5 0%,#fee2a8b3 44%,transparent 76%);
 }
-.painter .painted-palette .paint-pans::before{
- inset:-2px -2px -2px;
+.painter .tool-case .mode.paint-tool[aria-pressed=true] img,
+.painter .tool-case .paint-size[aria-pressed=true] img{
+ filter:drop-shadow(0 1px 1px #59381d55) drop-shadow(0 0 3px #fff2a7);
 }
-.painter .painted-palette .paint-pan{z-index:0}
-/* Gri is the original golden teddy bear with a green beret, not a fruit.
-   A painted question mark is part of the isolated asset; no round badge. */
+.painter .tool-case .mode.paint-tool img{max-height:none;}
+/* Exact native-ratio palettes by row count. Paint cakes are inset from the lip.
+   Each color still has the identical live color and independent hit target. */
+.painter .painted-palette{align-content:start}
+.painter .painted-palette .paint-pans {
+ --tray-art:url(./assets/ui/gris-wood-palette-five.webp);
+ position:relative;isolation:isolate;justify-self:center;
+ width:min(100%,clamp(124px,38dvh,248px));min-width:0;
+ aspect-ratio:912 / 768;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ grid-template-rows:repeat(4,minmax(0,1fr));
+ align-content:stretch;align-items:center;justify-items:center;
+ padding:clamp(7px,1.05dvh,12px) clamp(6px,.9dvh,11px);
+ gap:clamp(1px,.32dvh,3px);
+}
+.painter .painted-palette .paint-pans .paint-pan{
+ width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;
+ aspect-ratio:1;
+}
+.painter .painted-palette .paint-pan[aria-pressed=true]{
+ outline:2px solid #a47b3a;outline-offset:0;border-radius:19%;
+ box-shadow:0 0 0 1px #fff3be,0 0 5px #ffc85b9c;
+}
+/* Responsive variants use artwork with native proportions, not stretched wood. */
+@media(orientation:portrait){
+ .painter .tool-case{width:min(100%,clamp(148px,21dvh,252px))}
+ .painter .painted-palette .paint-pans{
+  --tray-art:url(./assets/ui/gris-wood-palette-seven.webp);
+  width:min(100%,clamp(226px,39dvh,350px));
+  aspect-ratio:1080 / 433;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  padding:clamp(6px,.9dvh,9px) clamp(7px,1.1dvh,12px);
+ }
+ .painter .painted-palette{align-content:end}
+ .painter .custom-paint-row{width:min(100%,350px)}
+}
+@media(orientation:portrait) and (max-width:419px) and (min-height:780px) and (max-aspect-ratio:1/2){
+ .painter .painted-palette .paint-pans {
+  --tray-art:url(./assets/ui/gris-wood-palette-five.webp);
+  width:min(100%,clamp(196px,26dvh,242px));aspect-ratio:912 / 768;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(0,1fr));
+ }
+}
+@media(orientation:portrait) and (min-width:420px){
+ .painter .painted-palette .paint-pans {
+  --tray-art:url(./assets/ui/gris-wood-palette-ten.webp);
+  width:min(100%,clamp(330px,53dvh,490px));aspect-ratio:1080 / 245;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  padding:clamp(6px,.9dvh,11px) clamp(8px,1.1dvh,14px);
+ }
+ .painter .custom-paint-row{width:min(100%,490px)}
+}
+@media(orientation:landscape) and (max-width:619px){
+ .painter .paint-grid{grid-template-columns:minmax(0,1fr) minmax(142px,29vw);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"art modes" "art palette" "actions actions";gap:2px 4px}
+ .painter .painted-palette{padding:1px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .painter .tool-case{width:min(100%,138px);gap:1px}
+ .painter .painted-palette .paint-pans{width:min(100%,clamp(116px,36dvh,146px));padding:5px 6px;gap:1px}
+}
+@media(orientation:portrait) and (max-height:600px){
+ .painter .tool-case{width:min(100%,145px);gap:1px}
+ .painter .painted-palette .paint-pans{padding:5px 7px}
+}
+/* Keep the original bear, and do not change other screen furniture. */
 .gri-help-button .gri-face,.painter .header .gri-help-button .gri-face,.gri-help-heading .gri-face{
  width:100%;height:100%;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;
  box-shadow:none;background:none;display:grid;place-items:center;
@@ -50,45 +118,3 @@
  transform:none;filter:drop-shadow(0 1px 1px #42270e30);
 }
 .gri-help-heading .gri-face{width:57px;height:54px;flex:none}
-@media(orientation:portrait){
- .painter .tool-case{padding:2px 6px}
- .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
- .painter .painted-palette .paint-pans{padding:2px 6px}
-}
-@media(orientation:landscape) and (min-width:620px){
- .painter .tool-case{width:100%;align-self:start;padding:3px 6px}
- .painter .painted-palette{align-content:start}
-}
-@media(orientation:landscape) and (max-width:619px){
- .painter .paint-grid{grid-template-columns:minmax(0,1fr) minmax(142px,29vw);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"art modes" "art palette" "actions actions";gap:2px 4px}
- .painter .tool-case{align-self:start;padding:2px 4px;}
- .painter .painted-palette{align-content:start;padding:1px}
- .painter .painted-palette .paint-pans{padding:2px 4px}
- .painter .mode.paint-tool{height:28px}
- .painter .tool-case .paint-size{height:25px}
-}
-@media(orientation:landscape) and (max-height:380px){
- .painter .tool-case{padding:2px 4px}
- .painter .painted-palette .paint-pans{padding:2px 4px;gap:1px}
- .painter .tool-case .brush-controls{margin-top:0;padding-top:1px}
-}
-@media(orientation:portrait) and (max-height:600px){
- .painter .tool-case{padding:1px 4px}
- .painter .painted-palette .paint-pans{padding:1px 4px}
-}
-/* Keep the painted lip and brass hardware visible; pans sit down inside the box,
-   not across its rim. Extra breathing room is bounded on short displays. */
-.painter .painted-palette .paint-pans{
- padding:clamp(5px,.8dvh,8px) 9px;
-}
-.painter .painted-palette .paint-pans::before{inset:-1px -2px}
-@media(orientation:landscape) and (max-height:380px){
- .painter .painted-palette .paint-pans{padding:5px 7px}
- .painter .painted-palette .paint-pan{max-width:24px}
- .painter .custom-saved-list .paint-pan{max-width:none}
-}
-@media(orientation:portrait) and (max-height:600px){
- .painter .painted-palette .paint-pans{padding:5px 7px}
- .painter .painted-palette .paint-pan{max-width:31px}
- .painter .custom-saved-list .paint-pan{max-width:none}
-}
